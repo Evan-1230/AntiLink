@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer orbital ring (tilted ellipse approximated with smooth cubic curves) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,62 C18,46 33,30 56,31 C79,32 90,48 84,64 C78,79 53,83 34,74 C28,71 25,67 24,62 Z"
+        android:strokeWidth="2.4"
+        android:strokeColor="#6690B8FF" />
+
+    <!-- Secondary cross orbital ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,34 C46,24 68,31 76,50 C84,69 75,84 58,82 C41,80 28,62 29,45 C30,40 31,36 34,34 Z"
+        android:strokeWidth="2.0"
+        android:strokeColor="#55EA6C4D" />
+
+    <!-- Stylised Antigravity 'A' chevron / levitation core -->
+    <path android:pathData="M54,33 L70,69 L61.5,69 L54,51 L46.5,69 L38,69 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="40"
+                android:startY="33"
+                android:endX="68"
+                android:endY="72"
+                android:type="linear">
+                <item android:color="#A7C4FF" android:offset="0.0" />
+                <item android:color="#6495FF" android:offset="0.55" />
+                <item android:color="#EA6C4D" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Orbital node dot 1 -->
+    <path
+        android:fillColor="#3DDB85"
+        android:pathData="M78,39 A3.8,3.8 0 1,1 77.99,39 Z" />
+
+    <!-- Orbital node dot 2 -->
+    <path
+        android:fillColor="#F9A8D4"
+        android:pathData="M29,67 A3.2,3.2 0 1,1 28.99,67 Z" />
+</vector>

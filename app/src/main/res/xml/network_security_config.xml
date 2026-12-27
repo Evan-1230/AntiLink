@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- v0.2.5 COMPATIBILITY BOUNDARY: Keep cleartext HTTP enabled globally for Legacy LAN HTTP Companion Bridges
+         (192.168.x.x), Tailscale (100.x.y.z), and Android Emulator host (10.0.2.2).
+         Note: UI warnings for non-HTTPS URLs do not block cleartext requests or HTTPS->HTTP redirects at the OS layer.
+         v1.0.0 TODO: Flip <base-config cleartextTrafficPermitted="false" />, scope 10.0.2.2/localhost/127.0.0.1 to
+         src/debug/res/xml/ via <domain-config>, and require HTTPS (Tailscale HTTPS or pinned TLS) for LAN bridges. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Legacy Python Bridge / LAN Direct Compatibility Strings -->
+    <string name="quick_bridge_global_legacy_subtitle">僅支援本地連線（套用至全部帳號）</string>
+    <string name="quick_bridge_legacy_title">全域舊版相容模式（區網直連 / Python Bridge）</string>
+    <string name="quick_bridge_legacy_sub_on">已全域啟用（不受切換帳號影響）：允許同 Wi-Fi 區網 HTTP 與 UDP 探索</string>
+    <string name="quick_bridge_legacy_sub_off">已關閉（新版模式）：依各帳號使用 Cloudflare HTTPS Relay 或 USB 轉發</string>
+    <string name="quick_bridge_paste_needs_relay">目前為新版模式，僅接受 Cloudflare HTTPS Relay 或 USB 轉發配對碼；純區網請先開啟下方舊版相容模式。</string>
+    <string name="quick_bridge_busy_pin">正在驗證 PIN 並建立加密連線...</string>
+    <string name="quick_bridge_legacy_manage_title">舊版配對管理</string>
+    <string name="quick_bridge_legacy_manage_configured">已配對</string>
+    <string name="quick_bridge_legacy_manage_unconfigured">未配對</string>
+    <string name="quick_bridge_legacy_dialog_desc">全域區網直連／Python Bridge 配對細節（不綁定任何帳號，切換帳號時維持不變）。</string>
+    <string name="quick_bridge_legacy_url_label">舊版 Bridge 位址（區網 / USB）</string>
+    <string name="quick_bridge_legacy_url_invalid">請輸入有效的 http:// 或 https:// Bridge 位址。</string>
+    <string name="quick_bridge_legacy_lan_cache_title">已快取的區網備援位址</string>
+    <string name="quick_bridge_legacy_channel_hash_label">已釘選通道指紋：%1$s</string>
+    <string name="quick_bridge_legacy_clear_hash_btn">清除釘選</string>
+    <string name="quick_bridge_legacy_clear_btn">清除配對</string>
+    <string name="quick_bridge_nearby_title">Python Bridge 模式裝置搜尋</string>
+    <string name="quick_bridge_rescan">重新搜尋</string>
+    <string name="quick_bridge_searching">正在搜尋區網 Wi-Fi、USB 轉發與本機模擬器 Bridge...</string>
+    <string name="quick_bridge_pin_label">輸入電腦端 6 位數 PIN 碼</string>
+    <string name="quick_bridge_pin_placeholder">例如 246810</string>
+    <string name="quick_bridge_pair_btn">配對並連線</string>
+    <string name="quick_bridge_pair_failed">配對失敗</string>
+    <string name="quick_bridge_health_failed">驗證通過但健康檢查失敗</string>
+    <string name="quick_bridge_none_title">尚未偵測到執行中的電腦端 Bridge</string>
+    <string name="bridge_src_usb">USB 本機轉發</string>
+    <string name="bridge_src_lan">區網 Wi-Fi</string>
+    <string name="bridge_src_emu">電腦本機 (10.0.2.2)</string>
+    <string name="log_bridge_legacy_on">已開啟區網 HTTP 與 UDP 探索相容模式</string>
+    <string name="log_bridge_legacy_off">已切換為 Cloudflare Workers 路由</string>
+    <string name="log_bridge_legacy_cleared">已清除 Python Bridge 配對設定。</string>
+    <string name="pc_account_python_unsupported">Python 傳統橋接器不支援電腦端切號功能，請改用電腦端 AntiLink Bridge。</string>
+    <string name="bridge_err_legacy_lan_disabled">已關閉舊版內網 HTTP 相容模式，請改用 HTTPS、USB 轉發或重新開啟舊版相容模式</string>
+    <string name="perm_legacy_unsupported_banner">舊版 Python Bridge 模式僅支援 Token 統計、模型用量與懸浮球（不含權限控制）。此功能不支援，請關閉舊版相容模式並改連電腦端 AntiLink Bridge。</string>
+    <string name="sidecar_legacy_unsupported_title">舊版 Python Bridge 模式不支援</string>
+    <string name="sidecar_legacy_unsupported_body">舊版 Python Bridge 模式僅支援 Token 統計、模型用量與懸浮球（不含權限）。本機檔案檢視不支援，請關閉舊版相容模式並改連電腦端 AntiLink Bridge。</string>
+    <string name="tutorial_rail_python">Python</string>
+    <string name="tutorial_title_python">Python Bridge 相容模式</string>
+    <string name="tutorial_sub_python">零依賴 Python 腳本配對流程與功能範圍</string>
+    <string name="tutorial_caption_python">使用 companion/antigravity_bridge.py 時，需先於「外掛程式管理平台 → 右下角 + → 填入示範範本」匯入並啟用示範外掛，再於電腦連線展開配對管理。</string>
+    <string name="tutorial_body_python">1. 於電腦執行 `python companion/antigravity_bridge.py`（若 Windows 預設埠遭佔用，腳本會自動切換可用埠並同步更新 QR 與 6 位驗證碼）。\n2. 手機端前往「管理外掛程式 → 右下角 + → 填入示範範本」匯入並開啟 Python Bridge 示範外掛。\n3. 進入「電腦連線」（或外掛設定中的管理鈕）開啟全域相容模式，輸入 6 位碼或掃描 QR 綁定。\n4. 此模式支援功能：Token 消耗統計、雙池模型用量及懸浮球基本狀態（不含遠端權限切換、Sidecar 本機檔案檢視、電腦切號與遠端喚醒）。</string>
+    <string name="tutorial_tip_python">若跨網段掃描 QR Code 逾時，請直接使用網頁 `/pair` 上顯示的 6 位驗證碼配對，或改用電腦端 AntiLink Bridge。</string>
+    <string name="tutorial_preview_py_ok">Token · 模型用量 · 懸浮球</string>
+    <string name="tutorial_preview_py_no">不含權限／檔案／切號</string>
+    <string name="tutorial_preview_py_footer">companion/antigravity_bridge.py</string>
+
+    <!-- Legacy Python Bridge Demo Plugin (905–916) -->
+    <string name="builtin_legacy_py_name">Python Bridge 舊版相容（示範外掛）</string>
+    <string name="builtin_legacy_py_desc">完整示範 .agplugin v1 格式的外掛範本（可於管理平台右上「+」一鍵填入匯入或隨時刪除）。開啟後將於「電腦連線」還原舊版 Python Bridge 開關、舊版配對管理與區網裝置搜尋按鈕，亦可直接於外掛設定開啟舊版配對管理頁面。</string>
+    <string name="builtin_legacy_py_set_mode_active">啟用全域舊版相容模式（Python Bridge）</string>
+    <string name="builtin_legacy_py_set_transport">舊版裝置探測方式</string>
+    <string name="builtin_legacy_py_set_timeout">探測與配對逾時（秒）</string>
+    <string name="builtin_legacy_py_set_port">預設 Python Bridge 連接埠</string>
+    <string name="builtin_legacy_py_opt_auto">自動（區網 UDP ＋ USB ADB）</string>
+    <string name="builtin_legacy_py_opt_lan_udp">僅區網 Wi-Fi UDP 廣播</string>
+    <string name="builtin_legacy_py_opt_usb_adb">僅 USB ADB 轉發／模擬器</string>
+    <string name="builtin_legacy_py_manage_section_title">舊版 Python Bridge 配對管理</string>
+    <string name="builtin_legacy_py_manage_btn">開啟舊版配對管理頁面</string>
+    <string name="builtin_legacy_py_manage_hint">可直接於此編輯、掃描或測試 antigravity_bridge.py 的區網位址、Bearer Token 與備援清單。</string>
+
+    <!-- Legacy Python Bridge PIN Pairing, Device Search Tips & LAN Discovery Sources -->
+    <string name="quick_bridge_busy_health">正在測試 Telemetry 同步...</string>
+    <string name="quick_bridge_tip_wifi">• AntiLink Bridge：於電腦執行 AntiLink Bridge 主程式，透過系統匣顯示整合型 QR Code</string>
+    <string name="quick_bridge_tip_usb">• USB 免防火牆：開啟 USB 偵錯並執行 USB_Bridge_Connect.bat（自動建立 adb reverse tcp:18765）</string>
+    <string name="quick_bridge_tip_tunnel">• 4G/5G 遠端與喚醒：於電腦端 AntiLink Bridge 綁定或一鍵部署 Cloudflare Relay</string>
+    <string name="bridge_err_enter_pin">請輸入電腦端顯示的 6 位數 PIN 配對碼</string>
+    <string name="bridge_err_pin_invalid">配對碼不正確，請確認電腦端顯示的 6 位數 PIN</string>
+    <string name="bridge_err_pin_disabled_remote">外網 Tunnel / Relay 已停用 PIN 配對，請使用 QR Code 掃描</string>
+    <string name="bridge_err_pin_rate_limited">嘗試次數過多，請稍後再試</string>
+    <string name="bridge_err_pair_failed_http">配對失敗 (HTTP %1$d)</string>
+    <string name="bridge_err_pair_failed">配對失敗</string>
+    <string name="bridge_source_usb">USB 本機轉發</string>
+    <string name="bridge_source_emulator">電腦本機 (10.0.2.2)</string>
+    <string name="bridge_source_lan_wifi">區網 Wi-Fi</string>
+</resources>

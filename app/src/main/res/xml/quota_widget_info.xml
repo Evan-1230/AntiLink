@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horizontal quota strip: default 4x1, strictly horizontal resize between 3x1 and 4x1 only -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.antigravity.remote.shell.widget.QuotaWidgetConfigActivity"
+    android:description="@string/widget_strip_description"
+    android:initialLayout="@layout/widget_quota_4x1"
+    android:maxResizeHeight="60dp"
+    android:maxResizeWidth="290dp"
+    android:minHeight="40dp"
+    android:minResizeHeight="40dp"
+    android:minResizeWidth="190dp"
+    android:minWidth="250dp"
+    android:previewLayout="@layout/widget_quota_4x1"
+    android:resizeMode="horizontal"
+    android:targetCellHeight="1"
+    android:targetCellWidth="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Legacy Python Bridge / LAN Direct Compatibility Strings -->
+    <string name="quick_bridge_global_legacy_subtitle">Local connection only (applies to all accounts)</string>
+    <string name="quick_bridge_legacy_title">Global Legacy LAN Compatibility Mode</string>
+    <string name="quick_bridge_legacy_sub_on">Enabled globally (unaffected by account switching): allows LAN HTTP &amp; UDP discovery</string>
+    <string name="quick_bridge_legacy_sub_off">Off (Cloud / New Mode): uses per-account Cloudflare HTTPS Relay or USB loopback</string>
+    <string name="quick_bridge_paste_needs_relay">New Mode only accepts Cloudflare HTTPS Relay or USB loopback pairing codes. Turn on Legacy Mode below for plain LAN HTTP.</string>
+    <string name="quick_bridge_busy_pin">Verifying PIN and establishing encrypted link...</string>
+    <string name="quick_bridge_legacy_manage_title">Legacy Pairing Management</string>
+    <string name="quick_bridge_legacy_manage_configured">Configured</string>
+    <string name="quick_bridge_legacy_manage_unconfigured">Not set</string>
+    <string name="quick_bridge_legacy_dialog_desc">Global LAN HTTP / Python Bridge pairing details (not bound to any account; switching accounts will not change this).</string>
+    <string name="quick_bridge_legacy_url_label">Legacy Bridge URL (LAN / USB)</string>
+    <string name="quick_bridge_legacy_url_invalid">Enter a valid http:// or https:// Bridge URL.</string>
+    <string name="quick_bridge_legacy_lan_cache_title">Cached LAN Backup Endpoints</string>
+    <string name="quick_bridge_legacy_channel_hash_label">Pinned Channel ID: %1$s</string>
+    <string name="quick_bridge_legacy_clear_hash_btn">Clear Pin</string>
+    <string name="quick_bridge_legacy_clear_btn">Clear Pairing</string>
+    <string name="quick_bridge_nearby_title">Python Bridge Mode Device Search</string>
+    <string name="quick_bridge_rescan">Rescan</string>
+    <string name="quick_bridge_searching">Searching LAN Wi-Fi, USB forward, and local emulator Bridge...</string>
+    <string name="quick_bridge_pin_label">Enter 6-digit PIN shown on PC</string>
+    <string name="quick_bridge_pin_placeholder">e.g. 246810</string>
+    <string name="quick_bridge_pair_btn">Pair &amp; Connect</string>
+    <string name="quick_bridge_pair_failed">Pairing failed</string>
+    <string name="quick_bridge_health_failed">Paired, but health check failed</string>
+    <string name="quick_bridge_none_title">No running PC Bridge detected yet</string>
+    <string name="bridge_src_usb">USB Local Forward</string>
+    <string name="bridge_src_lan">LAN Wi-Fi</string>
+    <string name="bridge_src_emu">Host PC (10.0.2.2)</string>
+    <string name="log_bridge_legacy_on">Enabled legacy LAN HTTP &amp; UDP discovery compatibility</string>
+    <string name="log_bridge_legacy_off">Switched to Cloudflare Workers route</string>
+    <string name="log_bridge_legacy_cleared">Cleared Python Bridge pairing settings.</string>
+    <string name="pc_account_python_unsupported">Python Legacy Bridge does not support PC account switching. Switch to AntiLink Bridge to use this feature.</string>
+    <string name="bridge_err_legacy_lan_disabled">Legacy LAN HTTP compatibility mode is off. Use HTTPS, USB forward, or re-enable Legacy Mode.</string>
+    <string name="perm_legacy_unsupported_banner">Legacy Python Bridge mode only supports Token stats, Model Usage, and the Floating HUD. Remote permission switching is not supported—turn off Legacy Mode and pair with AntiLink Bridge on PC.</string>
+    <string name="sidecar_legacy_unsupported_title">Not Supported in Legacy Python Bridge Mode</string>
+    <string name="sidecar_legacy_unsupported_body">Legacy Python Bridge mode only supports Token stats, Model Usage, and the Floating HUD. Local file viewing is not supported—turn off Legacy Compatibility Mode and pair with AntiLink Bridge on PC to browse files.</string>
+    <string name="tutorial_rail_python">Python</string>
+    <string name="tutorial_title_python">Python Bridge Compatibility Mode</string>
+    <string name="tutorial_sub_python">Zero-dependency Python script pairing &amp; supported scope</string>
+    <string name="tutorial_caption_python">To connect companion/antigravity_bridge.py, import &amp; enable the Demo Plugin via Plugins → bottom-right + → Fill Demo Template, then expand pairing management in PC Connection.</string>
+    <string name="tutorial_body_python">1. Start `python companion/antigravity_bridge.py` on PC (if port 18765 is blocked on Windows, the server automatically falls back to another free port and updates the pairing QR &amp; PIN).\n2. On Android, open Manage Plugins → bottom-right + → Fill Demo Template to install and enable Python Bridge.\n3. Open PC Connection (or tap the manager button inside plugin settings), enable Python Bridge Compatibility Mode, and pair via 6-digit PIN or LAN QR.\n4. Supported in this mode: Token stats, Dual-Pool Model Quota, and Floating HUD (excluding remote permission switching, Sidecar files, PC Google account switching, and remote wake).</string>
+    <string name="tutorial_tip_python">If LAN QR scanning times out across strict Wi-Fi routers, enter the 6-digit PIN from `/pair` or switch to AntiLink Bridge on PC.</string>
+    <string name="tutorial_preview_py_ok">Tokens · Quota · HUD</string>
+    <string name="tutorial_preview_py_no">No Perms / Files / Switch</string>
+    <string name="tutorial_preview_py_footer">companion/antigravity_bridge.py</string>
+
+    <!-- Legacy Python Bridge Demo Plugin (905–916) -->
+    <string name="builtin_legacy_py_name">Legacy Python Bridge (Demo Plugin)</string>
+    <string name="builtin_legacy_py_desc">Complete .agplugin v1 format demo plugin (import/remove via +). Enable it to restore the legacy Python Bridge toggle, Legacy Pairing Manager, and LAN device search buttons in PC Connection, or open Legacy Pairing Manager directly from Plugin Settings.</string>
+    <string name="builtin_legacy_py_set_mode_active">Enable Global Legacy Python Bridge Mode</string>
+    <string name="builtin_legacy_py_set_transport">Legacy Device Discovery Transport</string>
+    <string name="builtin_legacy_py_set_timeout">Discovery &amp; Pairing Timeout (sec)</string>
+    <string name="builtin_legacy_py_set_port">Default Python Bridge Port</string>
+    <string name="builtin_legacy_py_opt_auto">Auto (LAN UDP + USB ADB)</string>
+    <string name="builtin_legacy_py_opt_lan_udp">LAN Wi-Fi UDP Broadcast Only</string>
+    <string name="builtin_legacy_py_opt_usb_adb">USB ADB Reverse / Emulator Only</string>
+    <string name="builtin_legacy_py_manage_section_title">Legacy Python Bridge Pairing Manager</string>
+    <string name="builtin_legacy_py_manage_btn">Open Legacy Pairing Manager</string>
+    <string name="builtin_legacy_py_manage_hint">Configure or test your antigravity_bridge.py LAN endpoint, Bearer Token, and cached LAN addresses directly here.</string>
+
+    <!-- Legacy Python Bridge PIN Pairing, Device Search Tips & LAN Discovery Sources -->
+    <string name="quick_bridge_busy_health">Testing telemetry sync...</string>
+    <string name="quick_bridge_tip_wifi">• AntiLink Bridge: Run AntiLink Bridge on PC and open the QR Code from the system tray</string>
+    <string name="quick_bridge_tip_usb">• USB (No Firewall): Enable USB Debugging and run USB_Bridge_Connect.bat (adb reverse tcp:18765)</string>
+    <string name="quick_bridge_tip_tunnel">• Remote (4G/5G): Bind or 1-click deploy Cloudflare Relay inside AntiLink Bridge</string>
+    <string name="bridge_err_enter_pin">Enter the 6-digit pairing PIN shown on PC</string>
+    <string name="bridge_err_pin_invalid">Incorrect pairing PIN. Please verify the 6-digit PIN on PC.</string>
+    <string name="bridge_err_pin_disabled_remote">PIN pairing is disabled on remote Tunnel / Relay. Please scan the QR code instead.</string>
+    <string name="bridge_err_pin_rate_limited">Too many attempts. Please try again later.</string>
+    <string name="bridge_err_pair_failed_http">Pairing failed (HTTP %1$d)</string>
+    <string name="bridge_err_pair_failed">Pairing failed</string>
+    <string name="bridge_source_usb">USB Local Forward</string>
+    <string name="bridge_source_emulator">Host Localhost (10.0.2.2)</string>
+    <string name="bridge_source_lan_wifi">LAN Wi-Fi</string>
+</resources>

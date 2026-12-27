@@ -1,0 +1,851 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AntiLink</string>
+
+    <!-- Language & Localization -->
+    <string name="lang_short_system">System (%1$s)</string>
+    <string name="lang_short_zh_tw">zh-TW</string>
+    <string name="lang_short_en">en</string>
+    <string name="lang_dialog_title">AntiLink Interface Language</string>
+    <string name="lang_dialog_subtitle">Switch AntiLink\'s interface language immediately without interrupting your active web workspace session.</string>
+    <string name="lang_option_system_title">Follow System</string>
+    <string name="lang_option_system_desc">Currently resolved: %1$s</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_save">Save Settings</string>
+    <string name="action_confirm_delete">Delete</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_manifest">Manifest</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_copy_json">Copy JSON</string>
+
+    <!-- Workspace & Top Bar -->
+    <string name="menu_open_custom_tab">Open in Chrome Custom Tab</string>
+    <string name="menu_fullscreen_mode">Toggle Fullscreen Mode</string>
+    <string name="menu_safe_mode_off">Disable Safe Mode</string>
+    <string name="menu_safe_mode_on">Enable Safe Mode</string>
+    <string name="menu_reinject_plugins">Restart Plugins</string>
+    <string name="menu_quick_bridge">PC Connection</string>
+    <string name="menu_accounts_manager">Accounts &amp; Permissions</string>
+    <string name="banner_open_custom_tab">Open Custom Tab</string>
+    <string name="web_disallowed_useragent_banner">Embedded Google sign-in is restricted (disallowed_useragent). Tap Open Custom Tab on the right to complete sign-in.</string>
+    <string name="web_load_failed_banner">Failed to load page. Try reloading or switching accounts. (%1$s)</string>
+    <string name="web_load_failed_default_reason">check network or URL</string>
+
+    <!-- Top Pull-Down Drawer -->
+    <string name="drawer_switch_account_btn">Switch</string>
+    <string name="drawer_tile_plugins_title">Plugins</string>
+    <string name="drawer_plugin_sub_safe">Safe Mode Active</string>
+    <string name="drawer_plugin_sub_count">%1$d Enabled</string>
+    <string name="drawer_plugin_sub_none">None Active</string>
+    <string name="drawer_tile_bridge_title">PC Link</string>
+    <string name="drawer_bridge_connected">LAN Direct Syncing</string>
+    <string name="drawer_bridge_connected_relay">Cloud Relay</string>
+    <string name="drawer_bridge_pc_online_closed">PC Ready · App Closed</string>
+    <string name="drawer_bridge_pc_offline">PC Offline</string>
+    <string name="drawer_bridge_connecting">Connecting...</string>
+    <string name="drawer_bridge_error">Failed</string>
+    <string name="drawer_bridge_pair">Quick Pair</string>
+    <string name="drawer_tile_reload_title">Reload</string>
+    <string name="drawer_tile_reload_sub">Refresh Page</string>
+    <string name="drawer_tile_accounts_title">Accounts &amp; Perms</string>
+    <string name="drawer_tile_accounts_sub">Accounts &amp; Device Perms</string>
+    <string name="drawer_chip_custom_tab">Custom Tab</string>
+    <string name="drawer_chip_safe_mode_on">Exit Safe Mode</string>
+    <string name="drawer_chip_safe_mode_off">Safe Mode</string>
+    <string name="drawer_chip_reinject">Restart Plugins</string>
+    <string name="drawer_chip_top_bar">Toggle Top Bar Mode</string>
+
+    <!-- Account Switcher Sheet -->
+    <string name="account_sheet_title">Switch Antigravity Account</string>
+    <string name="account_sheet_multi_profile">Each account uses an isolated WebView Profile\n(separate cookies)</string>
+    <string name="account_sheet_single_profile">Device does not support Multi-Profile; cookies are shared</string>
+    <string name="account_sheet_sort">Sort</string>
+    <string name="account_sheet_sort_restore">Restore</string>
+    <string name="account_sheet_sort_save">Save Order</string>
+    <string name="account_sheet_sort_hint">Long-press and drag to reorder accounts.</string>
+
+    <!-- Status Bar & Token Details -->
+    <string name="token_card_title">Token Usage Breakdown</string>
+    <string name="token_source_live">PC · %1$s</string>
+    <string name="token_source_offline">PC Not Connected</string>
+    <string name="token_scope_session">Current Chat</string>
+    <string name="token_scope_today">Today</string>
+    <string name="token_scope_all">All Time</string>
+    <string name="token_total_label">Total Tokens</string>
+    <string name="token_bridge_error_hint">Connection failed: Tap to set up PC Bridge sync</string>
+    <string name="token_bridge_prompt_hint">Tap to quickly enable PC Bridge sync</string>
+    <string name="token_calls_subagents_fmt">Calls: %1$d  ·  Subagents: %2$d</string>
+    <string name="token_row_prompt_uncached">Prompt Tokens (Uncached)</string>
+    <string name="token_row_cached_content">Cached Content Tokens</string>
+    <string name="token_row_candidates">Candidates Tokens</string>
+    <string name="token_row_thoughts">Thoughts Tokens</string>
+    <string name="token_row_cache_creation">Cache Creation Tokens</string>
+    <string name="token_row_latest_context">Latest Context</string>
+
+    <!-- Plugins Screen & Categories -->
+    <string name="plugins_title">Plugin Management Platform</string>
+    <string name="plugins_subtitle">%1$d / %2$d plugins enabled</string>
+    <string name="plugins_safe_mode_title">Safe Mode</string>
+    <string name="plugins_safe_mode_on_desc">All plugins are paused; turn off Safe Mode to resume</string>
+    <string name="plugins_safe_mode_off_desc">Pause all plugins with one tap while keeping your settings</string>
+    <string name="plugins_filter_all">All (%1$d)</string>
+    <string name="plugins_badge_builtin">Built-in</string>
+    <string name="plugins_badge_custom">Custom</string>
+    <string name="plugins_import_title">Import Custom Plugin</string>
+    <string name="plugins_import_desc">Choose a local .json (Agent Plugins v1.0.0) file or paste Manifest JSON for permission review and installation.</string>
+    <string name="plugins_choose_file">Choose File</string>
+    <string name="plugins_manifest_json_label">Plugin Manifest JSON</string>
+    <string name="plugins_valid_preview">Verified: %1$s (%2$s v%3$s)</string>
+    <string name="plugins_declared_perms">Permissions: %1$s</string>
+    <string name="plugins_no_special_perms">No special permissions</string>
+    <string name="plugins_confirm_install">Install Plugin</string>
+    <string name="plugins_installed_toast">Installed plugin %1$s</string>
+    <string name="plugins_copied_toast">Copied Manifest JSON</string>
+    <string name="plugins_file_read_error">Failed to read file: %1$s</string>
+    <string name="plugins_file_read_default_err">permission or format error</string>
+    <string name="plugins_uninstall_title">Remove Custom Plugin?</string>
+    <string name="plugins_uninstall_msg">Remove \"%1$s\" (%2$s)?</string>
+    <string name="plugins_logs_title">Host Runtime Logs</string>
+    <string name="plugins_logs_empty">No runtime logs yet.</string>
+
+    <!-- Plugin Categories & Permissions -->
+    <string name="cat_theme">Theme</string>
+    <string name="cat_telemetry">Telemetry</string>
+    <string name="cat_utility">Utility</string>
+    <string name="cat_overlay">Overlay</string>
+    <string name="perm_css_inject">Inject CSS</string>
+    <string name="perm_js_inject">Inject JS</string>
+    <string name="perm_overlay_hud">Overlay HUD</string>
+    <string name="perm_pc_telemetry">PC Bridge Telemetry</string>
+
+    <!-- Built-in Plugin Metadata & Settings L10n -->
+    <string name="builtin_liquid_glass_name">Liquid Glass</string>
+    <string name="builtin_liquid_glass_desc">Applies frosted translucent glass with backdrop blur and subtle rim highlights to menus and panels while keeping the main reading area opaque for clarity.</string>
+    <string name="builtin_liquid_glass_set_variant">Glass Material Variant</string>
+    <string name="builtin_liquid_glass_set_refraction">Enable WebView Optical Edge Refraction</string>
+    <string name="builtin_liquid_glass_set_strength">Edge Refraction Strength</string>
+    <string name="builtin_liquid_glass_set_chromatic">Subtle Edge Chromatic Dispersion</string>
+    <string name="builtin_liquid_glass_set_native">Apply to AntiLink Native UI</string>
+    <string name="builtin_liquid_glass_set_reduced_transparency">High-Contrast Eye Comfort Mode (Reduced Transparency)</string>
+    <string name="builtin_liquid_glass_opt_regular">Regular (Adaptive Frosted)</string>
+    <string name="builtin_liquid_glass_opt_clear">Clear (Light Translucent)</string>
+
+    <string name="builtin_token_name">Token Counter Widget</string>
+    <string name="builtin_token_desc">Displays live total token usage in the top status bar, with pull-down breakdowns for current chat, all-time totals, and subagents including uncached prompt, cache hit, output, thoughts, and request counts.</string>
+    <string name="builtin_token_set_scope">Statistics Scope</string>
+    <string name="builtin_token_set_subagents">Include Subagents (+Subagents)</string>
+    <string name="builtin_token_set_statusbar_side">Status Bar Side (Front Camera)</string>
+    <string name="builtin_token_set_statusbar_side_hint">Display total tokens on the left or right side of the status bar</string>
+    <string name="builtin_token_opt_side_left">Left</string>
+    <string name="builtin_token_opt_side_right">Right</string>
+    <string name="builtin_token_set_poll">PC Sync Interval (sec)</string>
+
+    <string name="builtin_tr_name">Translation Module</string>
+    <string name="builtin_tr_desc">Translates the Antigravity web UI live into your selected language. Supports importing open-source or custom JSON translation packs and stays disabled until installed.</string>
+    <string name="builtin_tr_set_pack">Language Selection</string>
+    <string name="builtin_tr_set_attrs">Translate Input Hints &amp; ARIA Labels\n (placeholder / aria-label)</string>
+    <string name="builtin_tr_set_observer">Live Page Content Updates\n (SPA MutationObserver)</string>
+    <string name="builtin_tr_set_isolate">Preserve Original: Ignore Code &amp; Chat Messages</string>
+    <string name="builtin_tr_opt_off">Disabled</string>
+    <string name="builtin_tr_opt_off_hint">Keep original web UI text</string>
+    <string name="tr_module_quick_import_btn">Import</string>
+    <string name="tr_packs_empty_hint">No translation packs installed yet. Tap Import to add a JSON translation pack.</string>
+    <string name="tr_module_lang_picker_title">Select Translation Language</string>
+    <string name="tr_module_settings_sub">Select active language, interactive options, and manage installed translation modules</string>
+    <string name="tr_packs_header">Installed Translation Modules</string>
+    <string name="tr_packs_entries">%1$d entries · %2$s · %3$s</string>
+    <string name="tr_packs_entries_no_license">%1$d entries · %2$s</string>
+    <string name="tr_packs_import_btn">Import (.json)</string>
+    <string name="tr_packs_sort_btn">Sort</string>
+    <string name="tr_packs_sort_restore_btn">Restore</string>
+    <string name="tr_packs_sort_hint">Drag the ≡ handle to reorder. Tap ✓ to save and exit, or Restore to return to the previous order.</string>
+    <string name="tr_packs_import_hint">See compatible translation packs at this link.</string>
+    <string name="tr_packs_import_ok">Imported pack \"%1$s\" (%2$d entries)</string>
+    <string name="tr_packs_license_fallback">Declared license: %1$s\n\nNo full license text was embedded in this JSON file.</string>
+    <string name="tr_packs_err_empty">Selected JSON file is empty.</string>
+    <string name="tr_packs_err_invalid">Invalid JSON format: %1$s</string>
+    <string name="tr_packs_err_reserved">Pack ID \"%1$s\" is reserved for built-in packs.</string>
+    <string name="tr_packs_err_no_entries">No valid string-to-string translation entries found.</string>
+
+    <!-- Accounts Screen -->
+    <string name="accounts_title">Accounts &amp; Remote Profiles</string>
+    <string name="accounts_tab_accounts">Accounts</string>
+    <string name="accounts_tab_permissions">Permissions</string>
+    <string name="accounts_sub_permissions">Manage AntiLink app permissions</string>
+    <string name="accounts_sub_multi">WebView Multi-Profile web isolation enabled</string>
+    <string name="accounts_sub_single">Single Profile mode (device WebView lacks Multi-Profile)</string>
+    <string name="accounts_new_default_name">New Account %1$d</string>
+    <string name="accounts_encryption_note">Each saved account is stored separately and protected by built-in device encryption so accounts never interfere with each other. If embedded Google login is blocked, use Chrome Custom Tab from the menu.</string>
+    <string name="accounts_active_badge">Active</string>
+    <string name="accounts_remote_url_row">Remote URL: %1$s</string>
+    <string name="accounts_profile_id_row">Profile ID: %1$s</string>
+    <string name="accounts_bridge_on">AntiLink Bridge enabled: %1$s</string>
+    <string name="accounts_bridge_off">AntiLink Bridge Disabled</string>
+    <string name="accounts_bridge_auto_wake_title">Auto-Wake Antigravity when Closed</string>
+    <string name="accounts_bridge_auto_wake_desc">Automatically launch Antigravity once via AntiLink Bridge when opening AntiLink while PC is awake but Antigravity is closed</string>
+    <string name="accounts_btn_switch">Switch</string>
+    <string name="accounts_btn_edit">Edit / Connection</string>
+    <string name="accounts_delete_title">Delete \"%1$s\"?</string>
+    <string name="accounts_delete_msg">This removes the account settings and its isolated WebView Profile cookies and sign-in data.\n(ID: %1$s)</string>
+    <string name="accounts_editor_title">Account &amp; Connection</string>
+    <string name="accounts_field_name">Account Display Name</string>
+    <string name="accounts_field_hint">Note / Hint (Optional)</string>
+    <string name="accounts_field_hint_placeholder">e.g. Email address / Work Account</string>
+    <string name="accounts_field_url">Antigravity Remote Control URL</string>
+    <string name="accounts_reset_official_url">Reset Official URL</string>
+    <string name="accounts_scan_qr_btn">Scan QR Code</string>
+    <string name="accounts_https_recommend">HTTPS recommended</string>
+    <string name="accounts_accent_label">Accent Color</string>
+    <string name="accounts_accent_custom_btn">Palette</string>
+    <string name="color_picker_title">Account Accent Color</string>
+    <string name="color_picker_hint">Hold or drag on the palette for a floating magnifier preview</string>
+    <string name="color_picker_hex_label">HEX Color</string>
+    <string name="color_picker_presets">Quick Swatches</string>
+    <string name="color_picker_apply">Apply Color</string>
+    <string name="accounts_bridge_section_title">Enable PC Bridge Sync</string>
+    <string name="accounts_bridge_section_desc">Securely sync data and browsing info via AntiLink Bridge</string>
+    <string name="accounts_pairing_paste_label">Paste Pairing String (agbridge://12.34.56.789:00000)</string>
+    <string name="accounts_parse_btn">Parse</string>
+    <string name="accounts_parse_error">Unable to parse pairing format. Paste the pairing code shown by AntiLink Bridge.</string>
+    <string name="accounts_bridge_relay_url_label">Cloudflare Workers Tunnel URL</string>
+    <string name="accounts_bridge_token_label">Pairing Bearer Token</string>
+    <string name="accounts_testing_bridge">Testing connection...</string>
+    <string name="accounts_test_bridge">Test AntiLink Bridge Connection</string>
+    <string name="accounts_test_ok">Connected! Host: %1$s (%2$d ms)</string>
+    <string name="accounts_switch_on_save">Switch to this account after saving</string>
+    <string name="accounts_qr_url_ok">Scanned &amp; filled URL: %1$s</string>
+    <string name="accounts_qr_bridge_ok">Scanned &amp; applied PC Bridge: %1$s</string>
+    <string name="default_account_primary_name">Primary Account</string>
+    <string name="default_account_primary_hint">Personal or main workspace</string>
+    <string name="default_account_unnamed">Unnamed Account</string>
+
+    <!-- Quick Bridge Connect Sheet -->
+    <string name="quick_bridge_title">Quick Remote Pairing</string>
+    <string name="quick_bridge_account">Secure connection anywhere via Cloudflare</string>
+    <string name="quick_bridge_live">Syncing live: %1$s</string>
+    <string name="quick_bridge_live_relay">Cloudflare Relay active: %1$s</string>
+    <string name="quick_bridge_pc_closed_banner">AntiLink Bridge on PC is online, but Antigravity is not open yet.\n(%1$s)</string>
+    <string name="quick_bridge_pc_offline_banner">PC is offline or AntiLink Bridge is not running.</string>
+    <string name="quick_bridge_wake_btn">Launch Antigravity on PC</string>
+    <string name="quick_bridge_waking_btn">Sending wake command...</string>
+    <string name="quick_bridge_cur_err">Current error: %1$s</string>
+    <string name="quick_bridge_scan_cta">Scan PC Pairing QR Code</string>
+    <string name="quick_bridge_scan_hint">Run AntiLink Bridge on PC and scan the pairing QR code (or paste the pairing code below if scanning fails).</string>
+    <string name="quick_bridge_paste_label">Paste PC Pairing Code</string>
+    <string name="quick_bridge_paste_placeholder">agbridge://...?token=...</string>
+    <string name="quick_bridge_paste_connect_btn">Parse &amp; Connect</string>
+    <string name="quick_bridge_busy_default">Verifying connection...</string>
+    <string name="quick_bridge_busy_qr">Read pairing QR, testing %1$s...</string>
+    <string name="quick_bridge_save_anyway">Save configuration anyway (%1$s)</string>
+    <string name="quick_bridge_qr_unreachable">QR decoded, but cannot reach %1$s (check firewall or Wi-Fi)</string>
+    <string name="quick_bridge_qr_wrong_type">This QR code contains a web URL, not an AntiLink Bridge pairing code. Please scan the pairing QR code on PC.</string>
+    <string name="quick_bridge_advanced">Manual Setup / All Accounts</string>
+
+    <!-- QR Scanner Dialog -->
+    <string name="qr_title_remote_url">Scan URL QR Code</string>
+    <string name="qr_title_bridge_pair">Scan PC Pairing QR Code</string>
+    <string name="qr_cam_err_title">Unable to start camera</string>
+    <string name="qr_cam_perm_title">Camera permission needed to scan</string>
+    <string name="qr_cam_perm_desc">Grant camera permission to scan QR codes live, or tap \"Choose from Gallery\" below to decode a screenshot.</string>
+    <string name="qr_cam_grant_btn">Grant Camera</string>
+    <string name="qr_cam_preview_err">Cannot start camera preview</string>
+    <string name="qr_scan_hint">Align QR code inside the frame, or import an image from your gallery</string>
+    <string name="qr_gallery_decoding">Decoding gallery image...</string>
+    <string name="qr_gallery_btn">Choose from Gallery</string>
+    <string name="qr_gallery_not_found">No recognizable QR code found in that image. Try another image or use the camera.</string>
+    <string name="qr_err_empty">QR Code content is empty.</string>
+    <string name="qr_err_invalid_bridge">This QR code is not a valid AntiLink Bridge pairing format.</string>
+    <string name="qr_err_invalid_url">QR Code is not a valid URL: %1$s</string>
+
+    <!-- ViewModel Logs -->
+    <string name="log_host_started">Plugin Host started\n(Multi-Profile=%1$s, %2$d plugins loaded)</string>
+    <string name="log_multi_profile_on">Enabled</string>
+    <string name="log_multi_profile_off">Unsupported</string>
+    <string name="log_account_switched">Switched account to \"%1$s\" (Profile: %2$s)</string>
+    <string name="log_account_saved">Saved account settings \"%1$s\"</string>
+    <string name="log_account_deleted">Removed account %1$s and cleared isolated profile</string>
+    <string name="log_bridge_quick_ok">Quick-paired &amp; connected to PC Bridge (%1$s)</string>
+    <string name="log_safe_mode_on">Safe Mode enabled: paused all plugin injection &amp; Bridge sync</string>
+    <string name="log_safe_mode_off">Safe Mode disabled: restored enabled plugins &amp; Bridge sync</string>
+    <string name="log_plugin_enabled">Plugin enabled</string>
+    <string name="log_plugin_disabled">Plugin disabled</string>
+    <string name="log_plugin_reset">Reset to default settings</string>
+    <string name="log_plugin_updated">Updated imported plugin %1$s</string>
+    <string name="log_plugin_installed">Installed custom plugin %1$s</string>
+    <string name="log_plugin_uninstalled">Uninstalled custom plugin</string>
+    <string name="log_reinject_manual">Manually re-injected all enabled web plugins</string>
+    <string name="log_bridge_reconnected">Reconnected to PC Bridge (%1$s)</string>
+    <string name="log_lang_changed">Switched app language to %1$s</string>
+    <string name="log_tr_pack_imported">Imported translation pack \"%1$s\" (%2$d entries)</string>
+    <string name="log_web_quota_captured">Auto-captured model quota %% and reset timers</string>
+    <string name="log_bridge_auto_failover">Switched Bridge route automatically to %1$s (%2$s)</string>
+    <string name="log_bridge_wake_result">Remote Wake [%1$s]: %2$s</string>
+
+    <!-- API Value & Weekly Usage Plugin -->
+    <string name="builtin_api_quota_name">Model Usage &amp; API Value</string>
+    <string name="builtin_api_quota_desc">Automatically detects Antigravity data to show model quota water-level cards and session API cost (USD) in the pull-down menu. Tap to inspect 5-hour/weekly reset countdowns, per-model costs, and cache hit rates.</string>
+    <string name="builtin_api_set_show_value">Show API Value</string>
+    <string name="builtin_api_set_subagents">Include Subagents in API Value (+Subagents)</string>
+    <string name="api_quota_session_value_label">Session API Value</string>
+    <string name="api_quota_claude_gpt">Claude &amp; GPT</string>
+    <string name="api_quota_gemini">Gemini</string>
+    <string name="api_quota_detail_subtitle_tokens">Weekly consumed: %1$s tok</string>
+    <string name="api_quota_detail_weekly_section">Weekly Quota</string>
+    <string name="api_quota_detail_weekly_used_label">Weekly Used</string>
+    <string name="api_quota_detail_weekly_reset_label">Weekly Reset In</string>
+    <string name="api_quota_detail_5h_section">5-Hour Quota</string>
+    <string name="api_quota_detail_5h_used_label">5-Hour Used</string>
+    <string name="api_quota_detail_5h_reset_label">5-Hour Reset In</string>
+    <string name="api_quota_reset_not_detected">Not detected</string>
+    <string name="api_quota_reset_unused">Unused</string>
+    <string name="api_quota_reset_soon">Resetting soon</string>
+    <string name="api_quota_unit_day">d</string>
+    <string name="api_quota_unit_hour">h</string>
+    <string name="api_quota_unit_min">m</string>
+    <string name="api_quota_refreshing_label">Auto-detecting quota...</string>
+    <string name="api_quota_detail_offline_note">Not connected to AntiLink Bridge. Usage and quota show 0.</string>
+    <string name="api_quota_detail_no_cache_note">Connected to AntiLink Bridge. Model usage and reset timers are detected automatically in the background, or tap refresh to detect immediately.</string>
+    <string name="api_quota_detail_close">Close</string>
+
+    <!-- Pull-Down Widget Slider & Drag Reorder -->
+    <string name="pull_tab_token">Token Details</string>
+    <string name="pull_tab_api_quota">Model Usage</string>
+    <string name="pull_order_title">Pull-Down Plugin Order</string>
+    <string name="pull_order_hint">Long-press and drag vertically to reorder the menu display priority.</string>
+    <string name="pull_order_restore_prev_btn">Restore Previous</string>
+    <string name="pull_order_done_btn">Done</string>
+    <string name="pull_order_rename_title">Customize Slider Name</string>
+    <string name="pull_order_rename_field_label">Display Name</string>
+    <string name="pull_order_rename_default_hint">Default name: %1$s</string>
+    <string name="pull_order_restore_default_name_btn">Restore Default Name</string>
+    <string name="pull_order_save_name_btn">Save</string>
+    <string name="pull_order_custom_tag">Custom</string>
+
+    <!-- Notifications, Bridge Toggle & Runtime Permissions -->
+    <string name="quick_bridge_toggle_title">Enable PC Bridge Sync</string>
+    <string name="quick_bridge_toggle_sub_on">Sync detailed PC telemetry and unlock more features</string>
+    <string name="quick_bridge_toggle_sub_off">Currently off; connects automatically when turned on</string>
+    <string name="quick_bridge_safe_mode_banner">Safe Mode is active: PC connection is disabled.</string>
+    <string name="drawer_bridge_disabled_off">Disabled</string>
+    <string name="drawer_bridge_disabled_safe">Off (Safe Mode)</string>
+    <string name="menu_notif_perms">Notification Settings...</string>
+    <string name="notif_chip_prefix">Alerts: %1$s</string>
+    <string name="notif_mode_short_all">All</string>
+    <string name="notif_mode_short_fg">FG Only</string>
+    <string name="notif_mode_short_bg">BG Only</string>
+    <string name="notif_mode_short_off">Off</string>
+    <string name="notif_ch_completed_name">Task Completed</string>
+    <string name="notif_ch_completed_desc">Alerts when Antigravity finishes running a task</string>
+    <string name="notif_ch_question_name">Agent Questions &amp; Input</string>
+    <string name="notif_ch_question_desc">Alerts when Antigravity asks a question or waits for input</string>
+    <string name="notif_ch_permission_name">Permission &amp; Approval</string>
+    <string name="notif_ch_permission_desc">Alerts when permission or approval is required</string>
+    <string name="notif_title_completed">Antigravity Completed · %1$s</string>
+    <string name="notif_title_question">Antigravity Needs Input · %1$s</string>
+    <string name="notif_title_permission">Approval Required · %1$s</string>
+    <string name="notif_title_test">Test Notification · %1$s</string>
+    <string name="notif_body_completed_default">Agent execution finished. Tap to review the conversation.</string>
+    <string name="notif_body_question_default">Antigravity has a question or is waiting for your input. Tap to respond.</string>
+    <string name="notif_body_permission_default">Agent is waiting for your permission approval before continuing. Tap to respond.</string>
+    <string name="notif_body_test">Notifications are enabled and will alert you for completions, questions, and permission requests based on your timing rule.</string>
+    <string name="notif_sheet_title">Notification Settings</string>
+    <string name="notif_sheet_subtitle">Configure alerts when Antigravity completes, asks for input, or requests approval</string>
+    <string name="notif_sec_mode">Notification Timing</string>
+    <string name="notif_mode_all_label">Always Notify (Foreground &amp; Background)</string>
+    <string name="notif_mode_all_desc">Send alerts both while viewing the app and while in background</string>
+    <string name="notif_mode_fg_label">Foreground Only</string>
+    <string name="notif_mode_fg_desc">Only notify while the app is open on screen</string>
+    <string name="notif_mode_bg_label">Background Only</string>
+    <string name="notif_mode_bg_desc">Stay quiet while viewing on screen; notify when app is backgrounded</string>
+    <string name="notif_mode_off_label">Turn Off All Notifications</string>
+    <string name="notif_mode_off_desc">Mute all completion, question, and permission alerts</string>
+    <string name="notif_sec_triggers">Trigger Events</string>
+    <string name="notif_trig_completed">When Antigravity completes a task</string>
+    <string name="notif_trig_question">When agent asks or waits for input</string>
+    <string name="notif_trig_permission">When Antigravity requests permission</string>
+    <string name="notif_test_btn">Send Test Notification</string>
+    <string name="notif_test_sent">Test notification posted.</string>
+    <string name="notif_test_missing_perm">Notification permission is not granted yet.</string>
+    <string name="perm_sec_title">App Permissions</string>
+    <string name="perm_request_all_btn">Request All Missing</string>
+    <string name="perm_open_settings_btn">System App Settings</string>
+    <string name="perm_grant_btn">Grant</string>
+    <string name="perm_state_granted">Granted</string>
+    <string name="perm_state_partial">Limited</string>
+    <string name="perm_state_denied">Denied</string>
+    <string name="perm_name_notif">Notifications</string>
+    <string name="perm_desc_notif">Show system notifications for completions, questions, and action approvals</string>
+    <string name="perm_name_mic">Microphone</string>
+    <string name="perm_desc_mic">Enable voice input and audio capture inside web chat</string>
+    <string name="perm_name_media">Photos &amp; Videos</string>
+    <string name="perm_desc_media">Attach images, videos, and screenshots directly in conversations</string>
+    <string name="perm_name_camera">Camera</string>
+    <string name="perm_desc_camera">Scan pairing QR codes and support web camera capture</string>
+    <string name="perm_name_nearby">Nearby Devices</string>
+    <string name="perm_desc_nearby">Automatically discover and pair with your PC over local Wi-Fi</string>
+    <string name="log_bridge_toggled_on">Enabled AntiLink Bridge sync</string>
+    <string name="log_bridge_toggled_off">Disabled AntiLink Bridge sync</string>
+    <string name="log_notif_mode_changed">Notification timing switched to %1$s</string>
+    <string name="perm_storage">Plugin Storage</string>
+    <string name="perm_notifications">Plugin Notifications</string>
+    <string name="perm_net_fetch">Allowlisted Network</string>
+    <string name="notif_ch_plugin_name">Plugin Custom Notifications</string>
+    <string name="notif_ch_plugin_desc">Custom notifications sent by installed plugins with notification permission</string>
+    <string name="plugins_format_pull_menu">Pull-Menu Plugin</string>
+    <string name="plugins_format_standalone">Standalone / Background</string>
+    <string name="plugins_open_panel_btn">Open Panel</string>
+    <string name="plugins_license_chip_label">LICENSE</string>
+    <string name="plugins_license_dialog_title">Open-Source License</string>
+    <string name="plugins_license_holder">Author / Holder: %1$s</string>
+    <string name="plugins_license_open_url">View Original License</string>
+    <string name="plugins_license_copy_btn">Copy License</string>
+    <string name="plugins_license_copied_toast">License copied</string>
+    <string name="plugins_import_format_pull">Format: Pull-Menu card (default name \"%1$s\", appended at end)</string>
+    <string name="plugins_import_format_standalone">Format: Standalone / Background plugin (no pull-menu slot)</string>
+    <string name="plugins_import_hosts">Allowed HTTPS Hosts: %1$s</string>
+    <string name="plugins_import_license_yes">License dialog: Enabled (%1$s)</string>
+    <string name="plugins_import_license_no">License dialog: Disabled</string>
+    <string name="custom_card_waiting_desc">This plugin will update its content or controls after the workspace loads.</string>
+    <string name="log_notif_dispatched">Dispatched notification [%1$s]: %2$s</string>
+    <string name="plugins_manifest_dialog_title">Plugin Manifest</string>
+    <string name="plugins_missing_capabilities_fmt">Missing PC capabilities: %1$s</string>
+    <string name="plugins_requires_capabilities_fmt">Requires: %1$s</string>
+
+    <!-- Widget & Enhancements -->
+    <string name="widget_title">Antigravity Model Usage</string>
+    <string name="widget_strip_label">AntiLink Model Usage (4×1 / 3×1)</string>
+    <string name="widget_strip_description">Default 4×1 model usage card</string>
+    <string name="widget_square_label">AntiLink Model Usage (2×2)</string>
+    <string name="widget_square_description">Fixed 2×2 model usage card</string>
+    <string name="duration_less_than_min">&lt;1m</string>
+    <string name="duration_days_hours_fmt">%1$dd %2$dh</string>
+    <string name="duration_hours_mins_fmt">%1$dh %2$dm</string>
+    <string name="duration_mins_fmt">%1$dm</string>
+    <string name="builtin_token_set_perf_monitor">Performance Monitor Mode (TPS / TTFT)</string>
+    <string name="notif_ch_live_progress_name">Notification Panel Live Progress</string>
+    <string name="notif_ch_live_progress_desc">Persistently displays Agent status, live tokens, output speed, and more</string>
+    <string name="notif_live_progress_title">Notification Panel Live Progress</string>
+    <string name="notif_live_progress_desc">Display project status and model metrics (Token / TPS / Ctx) in the notification panel</string>
+    <string name="notif_live_status_running">Running · %1$s</string>
+    <string name="notif_live_status_idle">Idle · %1$s</string>
+    <string name="token_perf_btn">Perf</string>
+    <string name="token_perf_tps_label">Speed</string>
+    <string name="token_perf_ttft_label">Step/TTFT</string>
+    <string name="token_perf_reserved_label">Reserved</string>
+    <string name="token_perf_ctx_label">Context</string>
+    <string name="token_perf_subagents_header">Active Subagents</string>
+    <string name="quota_burn_rate_label">Burn Rate</string>
+    <string name="quota_burn_eta_label">Est. Exhaustion</string>
+    <string name="quota_burn_warn_badge">May exhaust before reset</string>
+    <string name="gallery_compare_btn">Compare</string>
+    <string name="gallery_compare_exit_btn">Gallery</string>
+    <string name="gallery_load_error">Unable to load image</string>
+    <string name="gallery_before_label">Before</string>
+    <string name="gallery_after_label">After</string>
+    <string name="tr_packs_multi_import_ok">Imported %1$d files</string>
+    <string name="notif_ch_quota_alert_name">Low Quota Alerts</string>
+    <string name="notif_ch_quota_alert_desc" formatted="false">Alerts when weekly or 5-hour quota drops to 10% or 5%</string>
+    <string name="notif_sec_quota_alerts">Quota Low-Remaining Alerts</string>
+    <string name="notif_trig_quota_weekly">Weekly quota remaining alert</string>
+    <string name="notif_trig_quota_5h">5-Hour quota remaining alert</string>
+    <string name="notif_quota_threshold_chip">≤%1$d%%</string>
+    <string name="notif_window_weekly">Weekly</string>
+    <string name="notif_window_5h">5h</string>
+    <string name="notif_title_quota_low">%1$s %2$s Quota Low (%3$d%% left)</string>
+    <string name="notif_body_quota_low">%1$s dropped below %2$d%% threshold · Resets in %3$s</string>
+    <string name="account_sheet_switch_pc">Switch PC Account</string>
+    <string name="pc_account_sheet_title">Switch PC Google Account</string>
+    <string name="pc_account_sheet_subtitle">%1$s · Account: %2$s</string>
+    <string name="pc_account_badge_active">Active</string>
+    <string name="pc_account_badge_running">Running</string>
+    <string name="pc_account_badge_ready">Ready to Sign In</string>
+    <string name="pc_account_badge_pending_pc">First Sign-In Needed on PC</string>
+    <string name="pc_account_route3_info_title">How to add another Google account?</string>
+    <string name="pc_account_route3_info_body">For privacy protection, Google sign-in credentials (OAuth2.0) never pass through Cloudflare. Add a slot and complete initial Google sign-in in AntiLink Bridge on PC → &quot;Manage PC Google Accounts&quot;, then switch instantly from your phone without signing in again.\n*Please manage account slots in AntiLink Bridge.*</string>
+    <string name="pc_account_pending_snapshot_footer">&quot;%1$s&quot; has not completed initial sign-in on PC yet. Add the slot and sign in first in AntiLink Bridge on PC before switching from your phone.</string>
+    <string name="pc_account_cancel_btn">Cancel</string>
+    <string name="pc_account_confirm_hint">Closes the current Antigravity window and opens &quot;%1$s&quot;; Cloudflare connection remains unchanged.</string>
+    <string name="pc_account_confirm_switch">Confirm Switch</string>
+    <string name="pc_account_switching">Closing &amp; relaunching container Antigravity…</string>
+    <string name="pc_account_remote_disabled_hint">Enable &quot;Allow Remote Wake (Launch Antigravity.exe from Phone)&quot; in AntiLink Bridge first to switch PC accounts remotely.</string>
+    <string name="pc_account_create_ok">Added account &quot;%1$s&quot;. Tap Confirm Switch below to relaunch &amp; sign in.</string>
+    <string name="pc_account_switch_ok">Switched to &quot;%1$s&quot;. Cloudflare connection remains unchanged.</string>
+    <string name="pc_account_rename_title">Edit PC Account Name</string>
+    <string name="pc_account_rename_hint">Account display name</string>
+    <string name="pc_account_rename_save_btn">Save</string>
+    <string name="pc_account_rename_ok">Renamed account to &quot;%1$s&quot;.</string>
+
+    <!-- API Value Per-Model Breakdown (#Agy Powertools Style) -->
+    <string name="api_value_breakdown_title">Session API Value Breakdown</string>
+    <string name="api_value_breakdown_subtitle">%1$d active models used in this session</string>
+    <string name="api_value_breakdown_empty">No active model usage recorded for this session yet.</string>
+    <string name="api_value_breakdown_offline_hint">Connect to AntiLink Bridge for live per-model stats.</string>
+    <string name="api_value_dist_title">Usage Distribution</string>
+    <string name="api_value_cost_usd_subtitle">Cost (USD)</string>
+    <string name="api_value_stats_title">Model Statistics</string>
+    <string name="api_value_col_model">Model</string>
+    <string name="api_value_col_calls">Requests</string>
+    <string name="api_value_col_token">Tokens</string>
+    <string name="api_value_col_cache">Cache Hit</string>
+    <string name="api_value_col_cost">Cost</string>
+    <string name="api_value_col_avg_tps">Avg Speed</string>
+    <string name="api_value_col_peak_tps">Peak Speed</string>
+    <string name="api_value_unpriced_note">Note: %1$d unpriced steps could not be matched to a rate table.</string>
+
+    <!-- Built-in Agy Powertools Mobile -->
+    <string name="builtin_powertools_name">Mobile UI Enhancements</string>
+    <string name="builtin_powertools_desc">Adjusts mobile layout density, text/code font scaling and spacing so long replies and code blocks fit more cleanly on screen, with a customizable quick-command bar above the keyboard.</string>
+    <string name="builtin_powertools_set_compact">Reduce vertical chat spacing</string>
+    <string name="builtin_powertools_set_font_scale">Message text scale (%)</string>
+    <string name="builtin_powertools_set_code_scale">Code font scale (%)</string>
+    <string name="builtin_powertools_set_auto_collapse">Auto-collapse completed thinking/tool blocks</string>
+    <string name="builtin_powertools_set_collapse_code">Limit tall code block height</string>
+    <string name="builtin_powertools_set_kbd_bar">Show quick-command bar above keyboard</string>
+    <string name="builtin_powertools_set_auto_space">Auto-insert space for slash commands</string>
+    <string name="builtin_powertools_set_shortcuts">Shortcuts JSON</string>
+
+    <string name="powertools_kbd_empty_hint">No shortcuts yet · Tap edit to add</string>
+    <string name="powertools_sec_layout_title">Mobile Layout &amp; Safe Auto-Collapse</string>
+    <string name="powertools_sec_keyboard_title">Quick-Command Bar</string>
+    <string name="powertools_shortcuts_header">Shortcut Pills (%1$d)</string>
+    <string name="powertools_shortcuts_reset">Restore Defaults</string>
+    <string name="powertools_shortcut_add">Add</string>
+    <string name="powertools_shortcuts_list_empty">No shortcuts yet. Tap \"Add\" or \"Restore Defaults\".</string>
+    <string name="powertools_shortcut_dialog_add">Add Keyboard Shortcut</string>
+    <string name="powertools_shortcut_dialog_edit">Edit Keyboard Shortcut</string>
+    <string name="powertools_shortcut_label_hint">Chip label (e.g. /plan or Review)</string>
+    <string name="powertools_shortcut_text_hint">Text inserted into the composer on tap</string>
+    <string name="powertools_shortcut_save">Save</string>
+    <string name="powertools_sheet_subtitle">Layout scaling &amp; keyboard quick-command settings</string>
+    <string name="powertools_default_review_label">Review changes</string>
+    <string name="powertools_default_review_text">Please review the current changes and list any potential issues</string>
+    <string name="powertools_default_tests_label">Add tests</string>
+    <string name="powertools_default_tests_text">Please add unit tests and run verification</string>
+    <string name="plugins_reset_default_btn">Restore Defaults</string>
+    <string name="plugins_settings_done_btn">Done</string>
+
+    <!-- AGY Floating HUD Built-in Plugin -->
+    <string name="builtin_floating_hud_name">AGY Floating HUD</string>
+    <string name="builtin_floating_hud_desc">Persistent floating status pill showing live agent progress; tap to inspect Token / TPS / Ctx, model usage, permission state, and switch Review, Default, Auto, or Turbo mode.</string>
+    <string name="builtin_hud_set_display_mode">Display timing</string>
+    <string name="builtin_hud_set_dock_style">Floating pill style</string>
+    <string name="builtin_hud_set_idle_alpha">Idle opacity</string>
+    <string name="builtin_hud_set_tap_action">Tap action</string>
+    <string name="builtin_hud_opt_display_auto_bg">Background only</string>
+    <string name="builtin_hud_opt_display_always">Always visible</string>
+    <string name="builtin_hud_opt_display_running">Background (running / review only)</string>
+    <string name="builtin_hud_opt_style_pill">Compact Pill</string>
+    <string name="builtin_hud_opt_style_dot">LED Dot Only</string>
+    <string name="builtin_hud_opt_tap_expand">Expand Mini Window</string>
+    <string name="builtin_hud_opt_tap_open_app">Return to App</string>
+    <string name="hud_overlay_perm_title">Allow &quot;Display Over Other Apps&quot;</string>
+    <string name="hud_overlay_perm_body">Please allow this permission in system settings to unlock the AGY Floating HUD.</string>
+    <string name="hud_overlay_perm_grant_btn">Go to Settings</string>
+    <string name="hud_status_awaiting_short">! Review</string>
+    <string name="hud_card_awaiting_body">Agent awaiting your review/input</string>
+    <string name="hud_card_bridge_offline">Not connected to AntiLink Bridge</string>
+    <string name="hud_card_current_chat">Current Chat</string>
+    <string name="hud_card_perm_disabled">Permission switching is disabled</string>
+    <string name="hud_card_perm_connect_hint">Connect to AntiLink Bridge to switch permissions remotely</string>
+    <string name="hud_card_perm_pc_toggle_hint">Enable &quot;Allow Phone Remote Permission Switch&quot; in AntiLink Bridge on PC first</string>
+    <string name="hud_card_open_app">Open AntiLink</string>
+
+    <!-- Remote Permission Mode Switching -->
+    <string name="perm_sheet_title">Permission Mode</string>
+    <string name="perm_surface_app">Antigravity App</string>
+    <string name="perm_surface_cli">Antigravity CLI</string>
+    <string name="perm_surface_unknown">Remote Web</string>
+    <string name="perm_feature_toggle_title">Enable Permission Switching</string>
+    <string name="perm_feature_toggle_desc">Turn on for 1-tap permission mode switching.</string>
+    <string name="perm_bridge_disabled_warn">Remote permission switching is not enabled in AntiLink Bridge on PC or is offline.</string>
+    <string name="perm_context_project">Project: %1$s</string>
+    <string name="perm_context_outside_project">Standalone Chat (No Project)</string>
+    <string name="perm_md3_this_conversation">This Conversation</string>
+    <string name="perm_md3_info_hint">Updates only this conversation\'s permission setting without affecting other projects or standalone chats.</string>
+    <string name="perm_default_badge">Default</string>
+    <string name="perm_mode_review_title">Request Review</string>
+    <string name="perm_mode_review_desc">Every command requires approval.</string>
+    <string name="perm_mode_default_title">Default</string>
+    <string name="perm_mode_default_desc">Ask before sensitive operations.</string>
+    <string name="perm_mode_auto_title">Auto</string>
+    <string name="perm_mode_auto_desc">Automatically decide if commands run.</string>
+    <string name="perm_mode_turbo_title">Turbo</string>
+    <string name="perm_mode_turbo_desc">Run all commands without restrictions.</string>
+    <string name="perm_mode_unknown_title">Unknown</string>
+    <string name="perm_sync_project_title">Also update this project\'s default permission</string>
+    <string name="perm_cli_section_title">Antigravity CLI Sync</string>
+    <string name="perm_cli_current_fmt">Current CLI setting: %1$s</string>
+    <string name="perm_composer_pill_title">Show Permission Menu Beside Composer</string>
+    <string name="perm_composer_pill_desc">Display the permission mode pill at the top-right of the composer</string>
+    <string name="perm_turbo_skip_bio_title">Skip Biometric for Turbo Mode</string>
+    <string name="perm_turbo_skip_bio_desc">Turning this ON always requires biometric verification. Once enabled, switching to Turbo skips verification prompts.</string>
+    <string name="perm_bio_turbo_switch_title">Confirm Switch to Turbo Mode</string>
+    <string name="perm_bio_turbo_switch_subtitle">Turbo runs all commands without restrictions. Verify your identity to continue.</string>
+    <string name="perm_bio_bypass_enable_title">Enable Turbo Fast-Switch</string>
+    <string name="perm_bio_bypass_enable_subtitle">Verify identity before skipping future Turbo biometric checks in normal views.</string>
+    <string name="perm_bio_cancel">Cancel</string>
+    <string name="perm_bio_failed_msg">Biometric not completed</string>
+    <string name="perm_risk_dialog_title">No Device Security Configured</string>
+    <string name="perm_risk_dialog_switch_turbo">No biometric or screen lock is configured on this device. Turbo runs all PC commands without restrictions. Proceed anyway?</string>
+    <string name="perm_risk_dialog_enable_bypass">No biometric or screen lock is configured on this device. Enabling Turbo fast-switch skips confirmation when entering Turbo mode. Proceed anyway?</string>
+    <string name="perm_risk_dialog_confirm">Accept Risk &amp; Continue</string>
+    <string name="perm_switch_failed_default">PC permission mode switch failed</string>
+
+    <!-- Plugin Manager Reorder & Custom Rename -->
+    <string name="plugins_order_edit_hint">Use arrows to reorder plugins.</string>
+    <string name="plugins_order_reset_btn">Reset</string>
+    <string name="plugins_rename_dialog_title">Rename Plugin</string>
+    <string name="plugins_rename_default_fmt">Default name: %1$s</string>
+    <string name="plugins_rename_label">Custom display name</string>
+    <string name="plugins_rename_reset_btn">Reset Name</string>
+
+    <!-- AntiLink Bridge / Cloudflare Relay Error Messages -->
+    <string name="bridge_err_invalid_url">Invalid Bridge URL</string>
+    <string name="bridge_err_http_scheme_only">Only HTTP or HTTPS protocols are supported</string>
+    <string name="bridge_err_external_https_only">External hosts must use HTTPS for security</string>
+    <string name="bridge_err_token_auth_failed">Pairing verification failed (HTTP %1$d). Please check that the Bearer Token matches.</string>
+    <string name="bridge_err_token_auth_401">Pairing Bearer Token verification failed (HTTP 401)</string>
+    <string name="bridge_err_connect_failed">Unable to connect to PC Bridge: %1$s</string>
+    <string name="bridge_err_enter_url">Enter Bridge URL (e.g. http://123.45.67.89:00000)</string>
+    <string name="bridge_err_conn_failed_generic">Connection failed</string>
+    <string name="bridge_err_not_configured">AntiLink Bridge URL is not configured</string>
+    <string name="bridge_err_no_endpoint">No available Bridge URL found</string>
+    <string name="bridge_err_missing_token">Missing pairing Bearer Token</string>
+    <string name="bridge_err_wake_failed">Wake request failed</string>
+    <string name="bridge_err_relay_missing_wake_id">Cloudflare Workers did not return a wake task ID</string>
+    <string name="bridge_err_timeout_pc">Timed out waiting for PC response (ensure PC is awake and Bridge is running)</string>
+    <string name="bridge_err_timeout_short">Timed out waiting for PC response</string>
+    <string name="bridge_err_remote_wake_disabled">Remote wake is disabled on PC Bridge</string>
+    <string name="bridge_err_wake_cooldown">Wake request is cooling down. Please try again shortly.</string>
+    <string name="bridge_err_pc_offline">PC offline</string>
+    <string name="bridge_err_parse_failed">Unable to parse PC response</string>
+    <string name="bridge_err_missing_relay_tracking">Missing Relay URL, Token, or command tracking ID</string>
+    <string name="bridge_err_timeout_bridge_running">Timed out waiting for PC response. Ensure Bridge tray app is running.</string>
+    <string name="bridge_err_remote_control_disabled">Enable "Allow Remote Wake (Launch Antigravity.exe from Phone)" in AntiLink Bridge on PC</string>
+    <string name="bridge_err_relay_unreachable">Unable to connect to Cloudflare Workers</string>
+    <string name="bridge_err_relay_missing_cmd_id">Cloudflare Workers did not return a command tracking ID</string>
+    <string name="bridge_err_outdated_worker">Cloudflare Workers is outdated (HTTP 404 Not Found). Click Cloudflare Workers Setup / One-Click Deploy in AntiLink Bridge to redeploy the latest version.</string>
+    <string name="bridge_err_remote_perm_disabled">Remote permission switching is disabled on PC Bridge</string>
+    <string name="bridge_err_perm_fetch_failed">Failed to read permission policy</string>
+    <string name="bridge_err_perm_switch_failed">Failed to switch permission preset</string>
+    <string name="bridge_err_pc_acc_read_failed">Failed to read PC accounts</string>
+    <string name="bridge_err_pc_acc_create_failed">Failed to create PC environment</string>
+    <string name="bridge_err_pc_acc_switch_failed">Failed to switch PC account</string>
+    <string name="bridge_err_pc_acc_rename_failed">Failed to update PC account name</string>
+    <string name="bridge_err_invalid_account_name">Account name cannot be empty</string>
+    <string name="bridge_err_generic_bridge">AntiLinkBridge returned an error</string>
+    <string name="bridge_err_invalid_pc_format">Invalid PC response format</string>
+
+    <!-- Sidecar Read-Only Local File Viewer -->
+    <string name="builtin_sidecar_files_name">Remote File Viewer</string>
+    <string name="builtin_sidecar_files_desc">Read-only mobile viewer for your PC project directory and conversation Artifacts, with formatted preview rendering, ignored directory toggle, and Git diff inspection.</string>
+    <string name="pull_tab_sidecar_files">Local Files</string>
+    <string name="builtin_sidecar_set_composer_shortcut">Show File Viewer Shortcut Beside Composer</string>
+    <string name="builtin_sidecar_set_word_wrap">Enable code word wrap by default</string>
+    <string name="builtin_sidecar_set_font_size">Code Font Size</string>
+    <string name="sidecar_pull_pc_unknown">PC not detected</string>
+    <string name="sidecar_pull_open_viewer_btn">Open Viewer</string>
+    <string name="sidecar_pull_recent_header">Recent Files (%1$d)</string>
+    <string name="sidecar_pull_clear_recent_btn">🧹 Clear History</string>
+    <string name="sidecar_pull_empty_browse">Tap here to browse PC files</string>
+    <string name="sidecar_pull_empty_hint_ready">Read-only · Project / Scratch &amp; Artifacts</string>
+    <string name="sidecar_pull_empty_hint_disabled">Enable "Allow Phone Local File Viewer" on AntiLink Bridge first</string>
+    <string name="sidecar_pull_empty_hint_offline">Connect to AntiLink Bridge to browse files</string>
+    <string name="sidecar_loading_workspace">Loading PC workspace…</string>
+    <string name="sidecar_timeout_or_outdated_body">Timed out waiting for PC file response. Ensure AntiLink Bridge and Cloudflare Relay are up to date and file viewing is enabled.</string>
+    <string name="sidecar_title">Remote File Viewer</string>
+    <string name="sidecar_readonly_badge">Read-Only</string>
+    <string name="sidecar_tab_files">Files</string>
+    <string name="sidecar_tab_git">Git Changes</string>
+    <string name="sidecar_root_artifacts">Artifacts</string>
+    <string name="sidecar_root_scratch">Scratch Folder</string>
+    <string name="sidecar_search_placeholder">Search filenames in %1$s...</string>
+    <string name="sidecar_show_ignored">Show Ignored</string>
+    <string name="sidecar_empty_dir">This directory is empty or contains only protected/ignored files.</string>
+    <string name="sidecar_empty_search">No matching files found for "%1$s".</string>
+    <string name="sidecar_git_not_repo">Current directory is not a Git repository (or Git is unavailable on PC).</string>
+    <string name="sidecar_git_clean">Working tree clean — no modified files.</string>
+    <string name="sidecar_git_branch">Branch: %1$s</string>
+    <string name="sidecar_git_open_full">Open Full File</string>
+    <string name="sidecar_disabled_title">PC Local File Viewing is Turned Off</string>
+    <string name="sidecar_disabled_body">Enable &quot;Allow Phone Local File Viewer (Antigravity Only)&quot; in AntiLink Bridge on PC, then tap Retry.</string>
+    <string name="sidecar_offline_title">Not Connected to AntiLink Bridge</string>
+    <string name="sidecar_offline_body">Verify that AntiLink Bridge on PC and Cloudflare Workers remain online.</string>
+    <string name="sidecar_retry">Retry</string>
+    <string name="sidecar_action_wrap">Wrap</string>
+    <string name="sidecar_action_find">Find</string>
+    <string name="sidecar_action_copy_path">Copy Path</string>
+    <string name="sidecar_action_cite_chat">Insert to Chat</string>
+    <string name="sidecar_action_cite_lines">Insert L%1$d–L%2$d</string>
+    <string name="sidecar_action_download">Download</string>
+    <string name="sidecar_action_md_rendered">Rendered</string>
+    <string name="sidecar_action_md_raw">Source</string>
+    <string name="sidecar_find_placeholder">Find in file...</string>
+    <string name="sidecar_load_more">Load more lines (%1$d / %2$d)</string>
+    <string name="sidecar_line_tap_hint">Tap start and end line numbers to select a code range and insert a chat citation</string>
+    <string name="sidecar_pdf_page_fmt">Page %1$d / %2$d</string>
+    <string name="sidecar_pdf_prev">Prev</string>
+    <string name="sidecar_pdf_next">Next</string>
+    <string name="sidecar_pdf_error">Unable to render PDF document.</string>
+    <string name="sidecar_binary_title">Binary File (%1$s)</string>
+    <string name="sidecar_binary_desc">In-app preview is unavailable for this binary format. You can download it to your device.</string>
+    <string name="sidecar_download_ok">Saved to Downloads: %1$s</string>
+    <string name="sidecar_download_fail">Download failed: %1$s</string>
+    <string name="sidecar_copied_path">Path copied: %1$s</string>
+    <string name="sidecar_inserted_to_chat">Inserted into chat input: %1$s</string>
+
+    <!-- More Hub (Language, Tutorial & About) -->
+    <string name="drawer_chip_more">More</string>
+    <string name="menu_more_hub">More</string>
+    <string name="more_hub_title">More</string>
+    <string name="more_row_language_title">Language</string>
+    <string name="more_row_tutorial_title">Tutorial &amp; Feature Guide</string>
+    <string name="more_row_tutorial_sub">Left feature rail · visual previews &amp; step-by-step instructions</string>
+    <string name="more_about_section_title">About AntiLink</string>
+    <string name="more_about_author_label">Author</string>
+    <string name="more_about_author_value">AntiLink Open-Source Contributor (AntiLink Project)</string>
+    <string name="more_about_summary">Isolated multi-account workspace shell with AntiLink Bridge telemetry, Cloudflare Relay, Sidecar file viewer, .agplugin host, and Native Liquid Glass.</string>
+    <string name="more_about_project_license_title">Project License</string>
+    <string name="more_about_project_license_desc">Licensed under the Apache License, Version 2.0.</string>
+    <string name="more_about_mit_list_title">Referenced Projects (MIT License)</string>
+    <string name="more_about_view_license">License</string>
+    <string name="more_about_open_github">GitHub</string>
+    <string name="more_about_github_coming_soon">GitHub repository URL will be added soon</string>
+    <string name="more_about_license_copied">License text copied</string>
+
+    <!-- Full-Screen Tutorial Screen -->
+    <string name="tutorial_screen_title">Tutorial &amp; Guide</string>
+    <string name="tutorial_preview_label">Visual Preview</string>
+    <string name="tutorial_steps_label">How to Use</string>
+    <string name="tutorial_tip_label">Tip</string>
+
+    <string name="tutorial_rail_quickstart">Quick\nStart</string>
+    <string name="tutorial_title_quickstart">Quick Start &amp; Navigation</string>
+    <string name="tutorial_sub_quickstart">Fullscreen workspace + swipe-down V handle &amp; top bar mode</string>
+    <string name="tutorial_caption_quickstart">Tap or swipe down the top-center V handle in Fullscreen mode to slide out the non-squeezing glass control drawer; switch top bar mode anytime for 1-tap buttons.</string>
+    <string name="tutorial_body_quickstart">1. Launch opens your Antigravity account in clean Fullscreen Mode below the status bar.\n2. Pull down the top-center V arrow to access quick tiles, live widgets, and utility chips.\n3. In the pull-down menu\'s bottom row, tap Toggle Top Bar Mode for fixed buttons, or tap the top-right ⋮ menu → Toggle Fullscreen Mode to collapse back.\n4. Tap the More (!) button anytime to change App Language, browse this interactive guide, or review open-source licenses.</string>
+    <string name="tutorial_tip_quickstart">If embedded Google login shows disallowed_useragent, tap Chrome Custom Tab in the pull-down or ⋮ menu to complete sign-in safely.</string>
+
+    <string name="tutorial_rail_bridge">PC Link\n&amp; Relay</string>
+    <string name="tutorial_title_bridge">AntiLink Bridge &amp; Relay</string>
+    <string name="tutorial_sub_bridge">Connect via Cloudflare Relay, LAN Wi-Fi, or USB ADB Reverse</string>
+    <string name="tutorial_caption_bridge">Run AntiLink Bridge on Windows, then open PC Connection on Android to scan its integrated QR code or paste the pairing string.</string>
+    <string name="tutorial_body_bridge">1. 4G/5G &amp; LAN Unified Pairing: Run AntiLink Bridge on Windows and bind or 1-click deploy your Cloudflare Workers Relay; the desktop QR code defaults to blurred privacy mode—tap to reveal, then scan or paste the pairing URI on Android.\n2. USB Direct (Zero Firewall): Enable USB Debugging, connect USB cable, run `adb reverse tcp:18765 tcp:18765`, and pick the USB data-forward endpoint inside AntiLink Bridge.\n3. Seamless LAN Failover: When both LAN and Cloudflare Relay are available, AntiLink prefers low-latency LAN and automatically switches to Relay away from Wi-Fi.\n4. Wake Antigravity: When PC is online but Antigravity IDE is closed, enable remote wake in AntiLink Bridge to launch it from Android.</string>
+    <string name="tutorial_tip_bridge">Green badge = LAN Direct; Blue badge = Cloudflare Relay; Amber = PC online with Antigravity closed.</string>
+
+    <string name="tutorial_rail_accounts">Accounts</string>
+    <string name="tutorial_title_accounts">Multi-Account &amp; Profile Isolation</string>
+    <string name="tutorial_sub_accounts">Independent WebView cookie jars &amp; PC Google account switching</string>
+    <string name="tutorial_caption_accounts">Each Android account profile uses an isolated WebView profile directory and custom accent color; PC Google profiles can also be switched remotely when authorized.</string>
+    <string name="tutorial_body_accounts">1. Tap Switch in the pull-down drawer or top bar to flip between saved Antigravity accounts without losing sessions.\n2. Open Accounts &amp; Permissions to add, color-code, long-press drag to reorder, or bind per-account AntiLink Bridge / Relay settings.\n3. PC Google Account Switcher: In the workspace header or drawer, view all Chrome/Antigravity Google profiles detected on PC and confirm with the 2-step dialog to switch safely.</string>
+    <string name="tutorial_tip_accounts">When AntiLink Bridge is toggled OFF in the account editor, the dialog stays compact so Save &amp; Switch appear without scrolling.</string>
+
+    <string name="tutorial_rail_perms">Perms</string>
+    <string name="tutorial_title_perms">Agent Permission Mode &amp; Biometric Lock</string>
+    <string name="tutorial_sub_perms">Real-time Request Review / Default / Auto / Turbo switching</string>
+    <string name="tutorial_caption_perms">The optional permission pill docks above the top-right of the chat box to inspect or switch PC safety levels, and lifts automatically above warning banners or question cards.</string>
+    <string name="tutorial_body_perms">1. The floating permission pill docks above the top-right of the chat box when enabled (you can hide it in permission settings and switch from the HUD or sheet).\n2. Switching to Turbo triggers a native BiometricPrompt verification + risk confirmation unless explicitly skipped in settings.\n3. Enable "Allow Phone Remote Permission Switch" inside AntiLink Bridge on PC so Android switches synchronize to your workstation immediately.\n4. When a disconnect notice banner or question card appears above the composer, the pill lifts automatically to avoid overlapping content.</string>
+    <string name="tutorial_tip_perms">When the permission pill is hidden, the Sidecar eye button stays pinned above the top-right of the chat box; Python Bridge does not support remote permission control.</string>
+
+    <string name="tutorial_rail_files">Local\nFiles</string>
+    <string name="tutorial_title_files">Sidecar Read-Only Local File Viewer</string>
+    <string name="tutorial_sub_files">Browse workspace, Git Diffs, Scratch, Artifacts, Markdown &amp; PDFs</string>
+    <string name="tutorial_caption_files">Tap the eye button above the top-right of the chat box or the Local Files widget card to inspect PC files read-only and cite lines back to chat.</string>
+    <string name="tutorial_body_files">1. Turn on "Allow Phone Local File Viewer (Antigravity Only)" in AntiLink Bridge on PC.\n2. Open the Sidecar widget card or tap the eye button above the top-right of the chat box to browse Project root, Git Changes, Artifacts, and Scratch Folder.\n3. Tap line numbers in code files to select a range and tap Insert to Chat, or swipe through Markdown preview, images, and PDFs.\n4. Use the Clear History button on the right of Recent Files whenever >= 1 file was opened.</string>
+    <string name="tutorial_tip_files">Sensitive files (.env, keys, credentials) are automatically filtered out on PC; make sure both AntiLink Bridge and your Cloudflare Worker are up to date.</string>
+
+    <string name="tutorial_rail_quota">Tokens\n&amp; Quota</string>
+    <string name="tutorial_title_quota">Token Telemetry &amp; Dual-Pool Model Quota</string>
+    <string name="tutorial_sub_quota">Prompt/Output/Thinking stats, TPS/TTFT, and 5-hour / Weekly pools</string>
+    <string name="tutorial_caption_quota">Pull-down cards display the diagonal-split Claude &amp; GPT water-pool card alongside the blue Gemini water-pool card, plus Android Home Screen Widgets.</string>
+    <string name="tutorial_body_quota">1. Token Widget: Switch between Current Chat, Today, and All Time, toggle +Subagents, and choose left or right side of the front camera.\n2. Dual-Pool Model Quota: Shows diagonal-split Claude &amp; GPT and blue Gemini water-pool cards synced from PC Language Server Connect-RPC and local cache with 5h / Weekly countdown timers.\n3. Home Screen Widgets: Add a widget and configure both the target account and unified 5h or wk quota pool display.\n4. Tap the refresh icon on the quota card to force an immediate PC Language Server probe anytime.</string>
+    <string name="tutorial_tip_quota">Only AntiLink Bridge on PC reports TPS/TTFT &amp; full API cost breakdown; make sure both Bridge and quota tracking are enabled.</string>
+
+    <string name="tutorial_rail_hud">HUD &amp;\nAlerts</string>
+    <string name="tutorial_title_hud">Floating HUD Pill &amp; Notification Alerts</string>
+    <string name="tutorial_sub_hud">System-wide overlay bubble &amp; customizable push triggers</string>
+    <string name="tutorial_caption_hud">Floating capsule stays pinned to screen edges even over other apps, showing AI status, 5h/Weekly quota %, and live permission mode.</string>
+    <string name="tutorial_body_hud">1. Floating HUD: Grant "Display over other apps" in Accounts &amp; Perms → Permissions, then configure display timing &amp; tap action in plugin settings.\n2. Notifications: Choose All / Foreground Only / Background Only from the pull-down menu or ⋮ menu → Notification Settings.\n3. Customize triggers for Task Completed, Input Needed, Approval Prompts, Live Progress Notification, and Low Quota Alerts (5h / Weekly threshold sliders).</string>
+    <string name="tutorial_tip_hud">In Python Bridge mode, the Floating HUD intentionally hides the unsupported permission indicator so it never displays stale security states.</string>
+
+    <string name="tutorial_rail_plugins">Plugins\n&amp; Glass</string>
+    <string name="tutorial_title_plugins">Plugin Host &amp; Liquid Glass Theme</string>
+    <string name="tutorial_sub_plugins">Mobile UI enhancements, translation packs &amp; AGSL Liquid Glass</string>
+    <string name="tutorial_caption_plugins">Opt-in Liquid Glass renders Android 13 AGSL RuntimeShader optics on native sheets &amp; menus plus WebView SVG refraction—keeping reading areas high-contrast.</string>
+    <string name="tutorial_body_plugins">1. Open Plugin Management Platform from the pull-down menu or top bar to enable/disable modules, adjust settings sliders, or tap the bottom-right + button to import custom .json/.agplugin packs.\n2. Mobile UI Enhancements: Compact chat layout, text/code scaling, 50% split code viewer (auto-pushes chat &amp; skips permission prompts), and keyboard shortcut bar.\n3. Translator Module: Supports importing antigravity2-TW / antigravity2-cn dictionaries; toggle OFF anytime to restore original text.\n4. Liquid Glass: Choose Regular or Clear variant, tune Edge Refraction Strength (0–1.5), or enable Reduced Transparency; Safe Mode pauses all plugins with one tap.</string>
+    <string name="tutorial_tip_plugins">Plugins with an open-source license declaration include a LICENSE button where you can view full terms or open upstream repositories.</string>
+
+    <!-- Tutorial Preview Mini-Cards -->
+    <string name="tutorial_preview_alerts">Alerts</string>
+    <string name="tutorial_preview_safe">Safe</string>
+    <string name="tutorial_preview_more">More</string>
+    <string name="tutorial_preview_custom_tab">Custom Tab</string>
+    <string name="tutorial_preview_top_bar">Top Bar</string>
+    <string name="tutorial_preview_qr_uri">QR / URI</string>
+    <string name="tutorial_preview_lan_port">LAN 18765</string>
+    <string name="tutorial_preview_cf_relay">CF Relay</string>
+    <string name="tutorial_preview_wake_ide">Wake IDE</string>
+    <string name="tutorial_preview_personal">Personal</string>
+    <string name="tutorial_preview_work">Work</string>
+    <string name="tutorial_preview_pc_profile">PC Google Profile ⇄ Confirm</string>
+    <string name="tutorial_preview_perm_normal">Normal</string>
+    <string name="tutorial_preview_perm_turbo_bio">Turbo · Biometric</string>
+    <string name="tutorial_preview_perm_policy">BiometricPrompt → AntiLink Bridge → PC Policy</string>
+    <string name="tutorial_preview_files_roots">Project / Git / Artifacts</string>
+    <string name="tutorial_preview_files_eye">Eye</string>
+    <string name="tutorial_preview_quota_5h">5h Rolling Quota</string>
+    <string name="tutorial_preview_quota_wk">Weekly Model Pool</string>
+    <string name="tutorial_preview_quota_footer">Tokens · TPS / TTFT · Connect-RPC Live</string>
+    <string name="tutorial_preview_hud_chip">Overlay: 5h 72% | Wk 58%</string>
+    <string name="tutorial_preview_hud_alerts">Alerts</string>
+    <string name="tutorial_preview_hud_footer">Task Done · Need Confirm · Low Quota Threshold</string>
+    <string name="tutorial_preview_plugins_tr">Translator</string>
+    <string name="tutorial_preview_plugins_lg">Liquid Glass</string>
+    <string name="tutorial_preview_plugins_banner">AGSL Specular Rim + SVG Edge Refraction</string>
+
+    <!-- Plugin Manifest Validation Errors -->
+    <string name="manifest_err_empty_json">JSON content cannot be empty</string>
+    <string name="manifest_err_syntax">JSON syntax error: %1$s</string>
+    <string name="manifest_err_syntax_unknown">unable to parse</string>
+    <string name="manifest_err_schema_version">Unsupported schemaVersion: %1$d (only 1 is supported)</string>
+    <string name="manifest_err_id_format">Invalid id format (must be 2–64 characters using alphanumeric, ., _, or -)</string>
+    <string name="manifest_err_id_reserved">Plugin ID \"%1$s\" uses the reserved builtin.* prefix; use a custom namespace (e.g. community.my-plugin)</string>
+    <string name="manifest_err_name_blank">Field \"name\" cannot be blank</string>
+    <string name="manifest_err_category">Invalid category: %1$s (allowed: THEME, TELEMETRY, LOCALIZATION, UTILITY, OVERLAY)</string>
+    <string name="manifest_err_permission">Unknown permission: %1$s</string>
+    <string name="manifest_err_overlay_type">Unknown overlay.type: %1$s</string>
+    <string name="manifest_err_format">Invalid format: %1$s (allowed: pull_menu, standalone)</string>
+    <string name="manifest_err_standalone_conflict">format=\"standalone\" conflicts with pull-down menu settings (pullMenu / overlay.type)</string>
+    <string name="manifest_err_pull_disabled">pullMenu.enabled cannot be false when format=\"pull_menu\"</string>
+    <string name="manifest_err_pull_label_required">Pull-down menu plugins must provide pullMenu.defaultTabLabel (1–24 characters)</string>
+    <string name="manifest_err_pull_label_length">pullMenu.defaultTabLabel cannot exceed 24 characters</string>
+    <string name="manifest_err_web_panel_perm">overlay.type=\"web_panel\" requires OVERLAY_HUD permission</string>
+    <string name="manifest_err_web_panel_content">overlay.type=\"web_panel\" must provide either panel.html or panel.js</string>
+    <string name="manifest_err_custom_slot_perm">overlay.type=\"custom_slot\" requires OVERLAY_HUD permission</string>
+    <string name="manifest_err_host_perm">Invalid or unsafe hostPermissions pattern: %1$s (must be a specific https:// host; localhost, private IPs, and wildcards are blocked)</string>
+    <string name="manifest_err_net_fetch_hosts">NET_FETCH permission requires at least one valid https:// hostPermissions pattern</string>
+    <string name="manifest_err_license_url">license.url must be an http:// or https:// URL</string>
+    <string name="manifest_err_license_empty">When license.show is enabled, provide license.text or license.url</string>
+    <string name="manifest_err_setting_object">settingsSchema[%1$d] must be a JSON object</string>
+    <string name="manifest_err_setting_key">settingsSchema[%1$d].key cannot be empty</string>
+    <string name="manifest_err_setting_type">settingsSchema[%1$d].type is invalid: %2$s</string>
+    <string name="manifest_err_setting_slider_range">settingsSchema[%1$d] (%2$s) min (%3$s) must be less than max (%4$s)</string>
+    <string name="manifest_err_setting_select_options">settingsSchema[%1$d] (%2$s) with type select requires at least one option</string>
+
+    <!-- Built-in Plugin Demo Template -->
+    <string name="plugins_fill_demo_template">Fill Demo Template</string>
+
+    <!-- Widget Configuration -->
+    <string name="widget_cfg_title">Widget Settings</string>
+    <string name="widget_cfg_account_section">Account</string>
+    <string name="widget_cfg_account_follow_active">Follow active app account</string>
+    <string name="widget_cfg_account_follow_desc">Automatically tracks whichever account is active in AntiLink</string>
+    <string name="widget_cfg_window_section">Quota Display Type</string>
+    <string name="widget_cfg_window_5h_title">5-Hour Quota (5h)</string>
+    <string name="widget_cfg_window_wk_title">Weekly Quota (wk)</string>
+    <string name="widget_cfg_save_btn">Apply</string>
+</resources>
