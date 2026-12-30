@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
 import android.content.Context
 import android.content.res.Configuration
@@ -32,21 +32,21 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.antigravity.remote.shell.i18n.AppLanguageRegistry
-import com.antigravity.remote.shell.i18n.AppLanguageRepository
-import com.antigravity.remote.shell.i18n.LocalAppResources
-import com.antigravity.remote.shell.ui.AccountsScreen
-import com.antigravity.remote.shell.ui.MoreHubScreen
-import com.antigravity.remote.shell.ui.PluginsScreen
-import com.antigravity.remote.shell.ui.ShellRoute
-import com.antigravity.remote.shell.ui.SidecarFilesScreen
-import com.antigravity.remote.shell.ui.ShellViewModel
-import com.antigravity.remote.shell.ui.WorkspaceScreen
-import com.antigravity.remote.shell.ui.theme.AntigravityRemoteTheme
-import com.antigravity.remote.shell.ui.theme.LiquidGlassConfig
-import com.antigravity.remote.shell.ui.theme.LiquidGlassScreenBackdrop
-import com.antigravity.remote.shell.ui.theme.LocalLiquidGlassConfig
-import com.antigravity.remote.shell.ui.theme.toLiquidGlassConfig
+import io.github.evan1230.antilink.i18n.AppLanguageRegistry
+import io.github.evan1230.antilink.i18n.AppLanguageRepository
+import io.github.evan1230.antilink.i18n.LocalAppResources
+import io.github.evan1230.antilink.ui.AccountsScreen
+import io.github.evan1230.antilink.ui.MoreHubScreen
+import io.github.evan1230.antilink.ui.PluginsScreen
+import io.github.evan1230.antilink.ui.ShellRoute
+import io.github.evan1230.antilink.ui.SidecarFilesScreen
+import io.github.evan1230.antilink.ui.ShellViewModel
+import io.github.evan1230.antilink.ui.WorkspaceScreen
+import io.github.evan1230.antilink.ui.theme.AntigravityRemoteTheme
+import io.github.evan1230.antilink.ui.theme.LiquidGlassConfig
+import io.github.evan1230.antilink.ui.theme.LiquidGlassScreenBackdrop
+import io.github.evan1230.antilink.ui.theme.LocalLiquidGlassConfig
+import io.github.evan1230.antilink.ui.theme.toLiquidGlassConfig
 
 class MainActivity : ComponentActivity() {
   private val configRevision = mutableIntStateOf(0)

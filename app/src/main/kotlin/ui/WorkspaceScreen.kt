@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -133,43 +133,46 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.webkit.ScriptHandler
+import org.json.JSONObject
+import org.json.JSONTokener
 import java.net.URI
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.roundToInt
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import java.util.concurrent.CopyOnWriteArrayList
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.bridge.BridgeHealthResult
-import com.antigravity.remote.shell.bridge.BridgePairResult
-import com.antigravity.remote.shell.bridge.DiscoveredBridge
-import com.antigravity.remote.shell.data.AgentPermissionPreset
-import com.antigravity.remote.shell.data.InstalledPlugin
-import com.antigravity.remote.shell.data.PendingPermissionSwitchRequest
-import com.antigravity.remote.shell.data.PluginPermission
-import com.antigravity.remote.shell.data.RemoteAccount
-import com.antigravity.remote.shell.data.SidecarRecentFile
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.bridge.BridgeHealthResult
+import io.github.evan1230.antilink.bridge.BridgePairResult
+import io.github.evan1230.antilink.bridge.DiscoveredBridge
+import io.github.evan1230.antilink.data.AgentPermissionPreset
+import io.github.evan1230.antilink.data.InstalledPlugin
+import io.github.evan1230.antilink.data.PendingPermissionSwitchRequest
+import io.github.evan1230.antilink.data.PluginPermission
+import io.github.evan1230.antilink.data.RemoteAccount
+import io.github.evan1230.antilink.data.SidecarRecentFile
 import kotlinx.coroutines.delay
-import com.antigravity.remote.shell.data.TokenScope
-import com.antigravity.remote.shell.i18n.LocalAppResources
-import com.antigravity.remote.shell.i18n.appString
-import com.antigravity.remote.shell.notification.AgentEventType
-import com.antigravity.remote.shell.notification.NotificationMode
-import com.antigravity.remote.shell.plugin.AntigravityHostJsBridge
-import com.antigravity.remote.shell.ui.theme.LiquidGlassAlertDialog
-import com.antigravity.remote.shell.ui.theme.LiquidGlassLevel
-import com.antigravity.remote.shell.ui.theme.LiquidGlassModalBottomSheet
-import com.antigravity.remote.shell.ui.theme.LiquidGlassSurface
-import com.antigravity.remote.shell.ui.theme.LocalLiquidGlassConfig
-import com.antigravity.remote.shell.ui.theme.createLiquidGlassBackdropRenderEffect
-import com.antigravity.remote.shell.ui.theme.liquidGlassChrome
-import com.antigravity.remote.shell.plugin.BuiltInPlugins
-import com.antigravity.remote.shell.plugin.PluginPanelJsBridge
-import com.antigravity.remote.shell.plugin.PluginWebInjector
-import com.antigravity.remote.shell.plugin.PowertoolsShortcut
-import com.antigravity.remote.shell.plugin.PowertoolsShortcuts
+import io.github.evan1230.antilink.data.TokenScope
+import io.github.evan1230.antilink.i18n.LocalAppResources
+import io.github.evan1230.antilink.i18n.appString
+import io.github.evan1230.antilink.notification.AgentEventType
+import io.github.evan1230.antilink.notification.NotificationMode
+import io.github.evan1230.antilink.plugin.AntigravityHostJsBridge
+import io.github.evan1230.antilink.ui.theme.LiquidGlassAlertDialog
+import io.github.evan1230.antilink.ui.theme.LiquidGlassLevel
+import io.github.evan1230.antilink.ui.theme.LiquidGlassModalBottomSheet
+import io.github.evan1230.antilink.ui.theme.LiquidGlassSurface
+import io.github.evan1230.antilink.ui.theme.LocalLiquidGlassConfig
+import io.github.evan1230.antilink.ui.theme.createLiquidGlassBackdropRenderEffect
+import io.github.evan1230.antilink.ui.theme.liquidGlassChrome
+import io.github.evan1230.antilink.plugin.BuiltInPlugins
+import io.github.evan1230.antilink.plugin.PluginPanelJsBridge
+import io.github.evan1230.antilink.plugin.PluginWebInjector
+import io.github.evan1230.antilink.plugin.PowertoolsShortcut
+import io.github.evan1230.antilink.plugin.PowertoolsShortcuts
 
 @SuppressLint("SetJavaScriptEnabled")
 @OptIn(ExperimentalMaterial3Api::class)
@@ -271,6 +274,7 @@ fun WorkspaceScreen(
   var showQuickBridgeSheet by remember { mutableStateOf(false) }
   var showNotificationPermissionsSheet by remember { mutableStateOf(false) }
   var activeWebView by remember { mutableStateOf<WebView?>(null) }
+  var activeWebInjector by remember { mutableStateOf<((Boolean) -> Unit)?>(null) }
 
   fun dismissWorkspaceKeyboard() {
     activeWebView?.clearFocus()
@@ -296,6 +300,7 @@ fun WorkspaceScreen(
   var pendingOriginConfirmRequest by remember { mutableStateOf<Pair<PermissionRequest, List<String>>?>(null) }
   val grantedWebOrigins = remember { mutableStateMapOf<String, Boolean>() }
   var canWebGoBack by remember { mutableStateOf(false) }
+  var hasOpenWebOverlay by remember { mutableStateOf(false) }
   var bioPromptInFlight by remember { mutableStateOf(false) }
   var lastAppliedReinjectNonce by remember { mutableLongStateOf(0L) }
   var lastAppliedReloadNonce by remember { mutableLongStateOf(uiState.webReloadNonce) }
@@ -437,9 +442,44 @@ fun WorkspaceScreen(
     )
   }
 
-  // Handle back button inside WebView when on workspace route
-  BackHandler(enabled = uiState.route == ShellRoute.WORKSPACE && canWebGoBack) {
-    activeWebView?.goBack()
+  // Handle back button inside WebView: dismiss open in-page drawer/dialog/menu first before navigating history
+  BackHandler(enabled = uiState.route == ShellRoute.WORKSPACE && (canWebGoBack || hasOpenWebOverlay)) {
+    val wv = activeWebView ?: return@BackHandler
+    val curUrl = wv.url
+    if (isTrustedWorkspaceOrigin(curUrl, latestRemoteUrl)) {
+      val resolved = AtomicBoolean(false)
+      val fallbackRunnable = Runnable {
+        if (resolved.compareAndSet(false, true)) {
+          hasOpenWebOverlay = false
+          canWebGoBack = wv.canGoBack()
+          if (wv.canGoBack()) {
+            wv.goBack()
+          }
+        }
+      }
+      wv.postDelayed(fallbackRunnable, 650L)
+      wv.evaluateJavascript(
+        "(function(){try{return typeof window.__agTryDismissWebOverlay==='function'&&window.__agTryDismissWebOverlay()===true;}catch(_){return false;}})()",
+      ) { raw ->
+        wv.removeCallbacks(fallbackRunnable)
+        if (resolved.compareAndSet(false, true)) {
+          val dismissed = raw?.trim()?.equals("true", ignoreCase = true) == true
+          if (!dismissed) {
+            hasOpenWebOverlay = false
+            canWebGoBack = wv.canGoBack()
+            if (wv.canGoBack()) {
+              wv.goBack()
+            }
+          }
+        }
+      }
+    } else {
+      hasOpenWebOverlay = false
+      canWebGoBack = wv.canGoBack()
+      if (wv.canGoBack()) {
+        wv.goBack()
+      }
+    }
   }
 
   // Reactively re-apply CSS/config whenever plugins or safeMode or reinjectNonce or permission prefs change
@@ -452,6 +492,7 @@ fun WorkspaceScreen(
     uiState.permissionPolicy,
     uiState.telemetry.permissionPolicy,
     activeWebView,
+    activeWebInjector,
   ) {
     val wv = activeWebView ?: return@LaunchedEffect
     val shouldForceJs = uiState.webReinjectNonce > lastAppliedReinjectNonce
@@ -459,18 +500,23 @@ fun WorkspaceScreen(
     val committedUrl = wv.url?.takeIf { it.isNotBlank() && !it.equals("about:blank", ignoreCase = true) }
       ?: return@LaunchedEffect
     if (!isTrustedWorkspaceOrigin(committedUrl, latestRemoteUrl)) return@LaunchedEffect
-    val payloads = PluginWebInjector.buildApplyPayloads(
-      currentUrl = committedUrl,
-      plugins = latestPlugins,
-      safeMode = latestSafeMode,
-      forceRunJs = shouldForceJs,
-      translationPackRevision = latestPackRev,
-      translatorEngineJs = latestEngineJs,
-      hostToken = jsBridge.hostSessionToken,
-      pluginTokenProvider = { pid -> jsBridge.tokenForPlugin(pid) },
-    )
-    for (p in payloads) {
-      wv.evaluateJavascript(p, null)
+    val injector = activeWebInjector
+    if (injector != null) {
+      injector(shouldForceJs)
+    } else {
+      val payloads = PluginWebInjector.buildApplyPayloads(
+        currentUrl = committedUrl,
+        plugins = latestPlugins,
+        safeMode = latestSafeMode,
+        forceRunJs = shouldForceJs,
+        translationPackRevision = latestPackRev,
+        translatorEngineJs = "",
+        hostToken = jsBridge.hostSessionToken,
+        pluginTokenProvider = { pid -> jsBridge.tokenForPlugin(pid) },
+      )
+      for (p in payloads) {
+        wv.evaluateJavascript(p, null)
+      }
     }
   }
 
@@ -1020,14 +1066,21 @@ fun WorkspaceScreen(
             var navSeq = 0L
             var navCommitted = false
             var lastProgress100NavSeq = -1L
-            var engineInjectedForNavSeq = -1L
             var lastResyncNavSeq = -1L
             var lastResyncScheduledAtMs = 0L
             var lastSyncAtMs = 0L
+            var lastUntrustedHostLogged: String? = null
+            var lastProbeWarnNavSeq = -1L
             var docStartRuntimeHandler: ScriptHandler? = null
             var docStartHandler: ScriptHandler? = null
             var syncCallback: ((String) -> Unit)? = null
+            var overlayCallback: ((Boolean) -> Unit)? = null
             val pendingRunnables = CopyOnWriteArrayList<Runnable>()
+            val injectorFn: (Boolean) -> Unit = { force ->
+              ownedWebView?.let { wv ->
+                injectNow(wv, wv.url, forceRunJs = force, includeEngine = false)
+              }
+            }
 
             fun cancelPendingResyncs(wv: WebView?) {
               for (r in pendingRunnables) {
@@ -1036,28 +1089,99 @@ fun WorkspaceScreen(
               pendingRunnables.clear()
             }
 
-            fun injectNow(wv: WebView, rawUrl: String?, forceRunJs: Boolean, includeEngine: Boolean = false) {
+            fun formatOriginOnly(urlStr: String): String = try {
+              val u = URI(urlStr)
+              val sch = u.scheme?.lowercase(Locale.ROOT).orEmpty()
+              val h = u.host?.lowercase(Locale.ROOT).orEmpty()
+              if (sch.isNotBlank() && h.isNotBlank()) {
+                "$sch://$h${if (u.port > 0) ":${u.port}" else ""}"
+              } else {
+                "unknown"
+              }
+            } catch (_: Exception) {
+              "unknown"
+            }
+
+            fun injectNow(wv: WebView, rawUrl: String?, forceRunJs: Boolean, @Suppress("UNUSED_PARAMETER") includeEngine: Boolean = false) {
               if (isDisposed) return
               val effectiveUrl = rawUrl?.takeIf { it.isNotBlank() && !it.equals("about:blank", ignoreCase = true) }
                 ?: wv.url?.takeIf { it.isNotBlank() && !it.equals("about:blank", ignoreCase = true) }
                 ?: return
-              if (!isTrustedWorkspaceOrigin(effectiveUrl, initialUrl)) return
-              val shouldIncludeEngine = includeEngine || engineInjectedForNavSeq != navSeq
-              if (shouldIncludeEngine) {
-                engineInjectedForNavSeq = navSeq
+              if (!isTrustedWorkspaceOrigin(effectiveUrl, initialUrl)) {
+                if (isHttpOrHttpsUrl(effectiveUrl) && !PluginWebInjector.isAuthHostUrl(effectiveUrl)) {
+                  val hostOnly = formatOriginOnly(effectiveUrl)
+                  if (lastUntrustedHostLogged != hostOnly) {
+                    lastUntrustedHostLogged = hostOnly
+                    jsBridge.log("host", "WARN", "Skipped web plugin injection for untrusted host: $hostOnly")
+                  }
+                }
+                return
               }
-              val payloads = PluginWebInjector.buildApplyPayloads(
-                currentUrl = effectiveUrl,
-                plugins = latestPlugins,
-                safeMode = latestSafeMode,
-                forceRunJs = forceRunJs,
-                translationPackRevision = latestPackRev,
-                translatorEngineJs = if (shouldIncludeEngine) latestEngineJs else "",
-                hostToken = jsBridge.hostSessionToken,
-                pluginTokenProvider = { pid -> jsBridge.tokenForPlugin(pid) },
-              )
-              for (p in payloads) {
-                wv.evaluateJavascript(p, null)
+              val capturedNavSeq = navSeq
+              val probeJs = "(function(){try{return JSON.stringify({h:!!window.__agDocStartHooked,rt:typeof window.__agCreateUpstreamTranslator==='function',p:typeof window.__agSyncPermissionUi==='function',pt:typeof window.__agSyncPowertoolsRuntime==='function',lg:typeof window.__agSyncLiquidGlassRuntime==='function',host:String((location&&location.hostname)||'')});}catch(e){return JSON.stringify({err:String(e)});}})()"
+              wv.evaluateJavascript(probeJs) { raw ->
+                if (isDisposed || navSeq != capturedNavSeq) return@evaluateJavascript
+                val liveUrl = wv.url?.takeIf { it.isNotBlank() && !it.equals("about:blank", ignoreCase = true) }
+                  ?: effectiveUrl
+                if (!isTrustedWorkspaceOrigin(liveUrl, initialUrl)) return@evaluateJavascript
+                val parsedObj = try {
+                  val cleanRaw = raw?.trim().orEmpty()
+                  if (cleanRaw.isEmpty() || cleanRaw == "null") {
+                    null
+                  } else {
+                    when (val tok = JSONTokener(cleanRaw).nextValue()) {
+                      is JSONObject -> tok
+                      is String -> JSONObject(tok)
+                      else -> null
+                    }
+                  }
+                } catch (_: Exception) {
+                  null
+                }
+                if (parsedObj == null || parsedObj.has("err")) {
+                  if (lastProbeWarnNavSeq != capturedNavSeq) {
+                    lastProbeWarnNavSeq = capturedNavSeq
+                    val detail = parsedObj?.optString("err")?.take(120) ?: "null_result"
+                    jsBridge.log("host", "WARN", "Web runtime probe failed: $detail")
+                  }
+                }
+                val liveHost = parsedObj?.optString("host").orEmpty()
+                if (liveHost.isBlank() && !navCommitted) {
+                  return@evaluateJavascript
+                }
+                val hasBoot = parsedObj != null &&
+                  parsedObj.optBoolean("h", false) &&
+                  parsedObj.optBoolean("p", false) &&
+                  parsedObj.optBoolean("pt", false) &&
+                  parsedObj.optBoolean("lg", false)
+                val hasRt = parsedObj?.optBoolean("rt", false) == true
+                val resolvedAllowedOrigins = PluginWebInjector.buildAllowedOriginRules(initialUrl).ifEmpty {
+                  if (PluginWebInjector.isAuthHostUrl(initialUrl)) {
+                    PluginWebInjector.buildAllowedOriginRules(RemoteAccount.DEFAULT_REMOTE_URL)
+                  } else {
+                    emptySet()
+                  }
+                }
+                if (!hasRt && latestEngineJs.isNotBlank()) {
+                  val runtimeJs = PluginWebInjector.buildDocumentStartTranslatorRuntime(latestEngineJs, jsBridge.hostSessionToken, resolvedAllowedOrigins)
+                  if (runtimeJs.isNotBlank()) wv.evaluateJavascript(runtimeJs, null)
+                }
+                if (!hasBoot) {
+                  wv.evaluateJavascript(PluginWebInjector.buildDocumentStartBootstrap(jsBridge.hostSessionToken, resolvedAllowedOrigins), null)
+                }
+                val payloads = PluginWebInjector.buildApplyPayloads(
+                  currentUrl = liveUrl,
+                  plugins = latestPlugins,
+                  safeMode = latestSafeMode,
+                  forceRunJs = forceRunJs,
+                  translationPackRevision = latestPackRev,
+                  translatorEngineJs = "",
+                  hostToken = jsBridge.hostSessionToken,
+                  pluginTokenProvider = { pid -> jsBridge.tokenForPlugin(pid) },
+                )
+                for (p in payloads) {
+                  wv.evaluateJavascript(p, null)
+                }
               }
             }
 
@@ -1089,6 +1213,7 @@ fun WorkspaceScreen(
           onDispose {
             lifecycleState.isDisposed = true
             canWebGoBack = false
+            hasOpenWebOverlay = false
             lifecycleState.cancelPendingResyncs(ownedWebView)
             pendingFileCallback?.onReceiveValue(null)
             pendingFileCallback = null
@@ -1103,6 +1228,9 @@ fun WorkspaceScreen(
             if (jsBridge.onRequestPluginSync === lifecycleState.syncCallback) {
               jsBridge.onRequestPluginSync = null
             }
+            if (jsBridge.onWebOverlayStateChanged === lifecycleState.overlayCallback) {
+              jsBridge.onWebOverlayStateChanged = null
+            }
             ownedWebView?.apply {
               stopLoading()
               removeJavascriptInterface("AntigravityHost")
@@ -1113,6 +1241,9 @@ fun WorkspaceScreen(
             }
             if (activeWebView === ownedWebView) {
               activeWebView = null
+            }
+            if (activeWebInjector === lifecycleState.injectorFn) {
+              activeWebInjector = null
             }
           }
         }
@@ -1187,7 +1318,13 @@ fun WorkspaceScreen(
                 mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
               }
 
-              val allowedOriginRules = PluginWebInjector.buildAllowedOriginRules(initialUrl)
+              val allowedOriginRules = PluginWebInjector.buildAllowedOriginRules(initialUrl).ifEmpty {
+                if (PluginWebInjector.isAuthHostUrl(initialUrl)) {
+                  PluginWebInjector.buildAllowedOriginRules(RemoteAccount.DEFAULT_REMOTE_URL)
+                } else {
+                  emptySet()
+                }
+              }
               if (allowedOriginRules.isNotEmpty()) {
                 addJavascriptInterface(jsBridge, "AntigravityHost")
               }
@@ -1207,24 +1344,37 @@ fun WorkspaceScreen(
               }
               lifecycleState.syncCallback = cb
               jsBridge.onRequestPluginSync = cb
+              val overlayCb: (Boolean) -> Unit = { open ->
+                post {
+                  if (!lifecycleState.isDisposed) {
+                    hasOpenWebOverlay = open
+                  }
+                }
+              }
+              lifecycleState.overlayCallback = overlayCb
+              jsBridge.onWebOverlayStateChanged = overlayCb
 
               if (allowedOriginRules.isNotEmpty() && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-                val docStartRuntime = PluginWebInjector.buildDocumentStartTranslatorRuntime(latestEngineJs, jsBridge.hostSessionToken)
+                val docStartRuntime = PluginWebInjector.buildDocumentStartTranslatorRuntime(latestEngineJs, jsBridge.hostSessionToken, allowedOriginRules)
                 if (docStartRuntime.isNotBlank()) {
                   runCatching {
                     lifecycleState.docStartRuntimeHandler = WebViewCompat.addDocumentStartJavaScript(
                       this,
                       docStartRuntime,
-                      allowedOriginRules,
+                      setOf("*"),
                     )
+                  }.onFailure { e ->
+                    jsBridge.log("host", "WARN", "addDocumentStartJavaScript(runtime) failed: ${e.javaClass.simpleName}")
                   }
                 }
                 runCatching {
                   lifecycleState.docStartHandler = WebViewCompat.addDocumentStartJavaScript(
                     this,
-                    PluginWebInjector.buildDocumentStartBootstrap(jsBridge.hostSessionToken),
-                    allowedOriginRules,
+                    PluginWebInjector.buildDocumentStartBootstrap(jsBridge.hostSessionToken, allowedOriginRules),
+                    setOf("*"),
                   )
+                }.onFailure { e ->
+                  jsBridge.log("host", "WARN", "addDocumentStartJavaScript(bootstrap) failed: ${e.javaClass.simpleName}")
                 }
               }
 
@@ -1361,10 +1511,10 @@ fun WorkspaceScreen(
                   super.onPageStarted(view, url, favicon)
                   lifecycleState.navSeq += 1L
                   lifecycleState.navCommitted = false
-                  lifecycleState.engineInjectedForNavSeq = -1L
                   lifecycleState.lastResyncNavSeq = -1L
                   lifecycleState.lastResyncScheduledAtMs = 0L
                   canWebGoBack = view?.canGoBack() == true
+                  hasOpenWebOverlay = false
                   lifecycleState.cancelPendingResyncs(view)
                 }
 
@@ -1374,6 +1524,9 @@ fun WorkspaceScreen(
                   canWebGoBack = view?.canGoBack() == true
                   if (view != null) {
                     val resolved = url ?: view.url
+                    if (!resolved.isNullOrBlank()) {
+                      latestOnWebProgress(resolved, view.progress)
+                    }
                     lifecycleState.injectNow(view, resolved, forceRunJs = true, includeEngine = true)
                     lifecycleState.schedulePostLoadResyncs(view, resolved)
                   }
@@ -1383,6 +1536,7 @@ fun WorkspaceScreen(
                   super.doUpdateVisitedHistory(view, url, isReload)
                   canWebGoBack = view?.canGoBack() == true
                   if (view != null && !url.isNullOrBlank()) {
+                    latestOnWebProgress(url, view.progress)
                     lifecycleState.injectNow(view, url, forceRunJs = true, includeEngine = false)
                     lifecycleState.schedulePostLoadResyncs(view, url)
                   }
@@ -1427,11 +1581,15 @@ fun WorkspaceScreen(
               }
               ownedWebView = this
               activeWebView = this
+              activeWebInjector = lifecycleState.injectorFn
             }
           },
           update = { wv ->
             if (activeWebView !== wv) {
               activeWebView = wv
+            }
+            if (activeWebInjector !== lifecycleState.injectorFn) {
+              activeWebInjector = lifecycleState.injectorFn
             }
           },
         )
@@ -2341,7 +2499,13 @@ private fun isTrustedWorkspaceOrigin(url: String?, remoteBaseUrl: String): Boole
   val candidate = url?.trim().orEmpty()
   if (candidate.isEmpty() || candidate.equals("about:blank", ignoreCase = true)) return false
   if (PluginWebInjector.isExcludedAuthOrInternalUrl(candidate)) return false
-  val allowedRules = PluginWebInjector.buildAllowedOriginRules(remoteBaseUrl)
+  val allowedRules = PluginWebInjector.buildAllowedOriginRules(remoteBaseUrl).ifEmpty {
+    if (PluginWebInjector.isAuthHostUrl(remoteBaseUrl)) {
+      PluginWebInjector.buildAllowedOriginRules(RemoteAccount.DEFAULT_REMOTE_URL)
+    } else {
+      emptySet()
+    }
+  }
   if (allowedRules.isEmpty()) return false
   val candidateRules = PluginWebInjector.buildAllowedOriginRules(candidate)
   return candidateRules.any { r -> r in allowedRules }
@@ -2381,7 +2545,7 @@ private fun SilentQuotaProbeWebView(
   targetUrl: String,
   safeMode: Boolean = false,
   plugins: List<InstalledPlugin> = emptyList(),
-  telemetry: com.antigravity.remote.shell.data.TelemetrySnapshot = com.antigravity.remote.shell.data.TelemetrySnapshot(),
+  telemetry: io.github.evan1230.antilink.data.TelemetrySnapshot = io.github.evan1230.antilink.data.TelemetrySnapshot(),
   onObservedQuota: (String) -> Unit = {},
   onProbeDone: (String) -> Unit,
   modifier: Modifier = Modifier,
@@ -2497,20 +2661,26 @@ private fun SilentQuotaProbeWebView(
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
           }
 
-          val probeAllowedOrigins = PluginWebInjector.buildAllowedOriginRules(targetUrl)
+          val probeAllowedOrigins = PluginWebInjector.buildAllowedOriginRules(targetUrl).ifEmpty {
+            if (PluginWebInjector.isAuthHostUrl(targetUrl)) {
+              PluginWebInjector.buildAllowedOriginRules(RemoteAccount.DEFAULT_REMOTE_URL)
+            } else {
+              emptySet()
+            }
+          }
           if (!isHttpOrHttpsUrl(targetUrl) || probeAllowedOrigins.isEmpty()) {
             probeLifecycle.finishOnce("invalid_url")
             return@apply
           }
           addJavascriptInterface(probeBridge, "AntigravityHost")
 
-          val probeScript = PluginWebInjector.buildSilentQuotaProbeBootstrap(probeBridge.hostSessionToken)
+          val probeScript = PluginWebInjector.buildSilentQuotaProbeBootstrap(probeBridge.hostSessionToken, probeAllowedOrigins)
           if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             runCatching {
               probeLifecycle.scriptHandler = WebViewCompat.addDocumentStartJavaScript(
                 this,
                 probeScript,
-                probeAllowedOrigins,
+                setOf("*"),
               )
             }
           }
@@ -2518,11 +2688,15 @@ private fun SilentQuotaProbeWebView(
           webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
               val navUrl = request?.url?.toString().orEmpty()
+              if (request?.isForMainFrame == false) {
+                val subAllowed = isHttpOrHttpsUrl(navUrl) &&
+                  !PluginWebInjector.isExcludedAuthOrInternalUrl(navUrl) &&
+                  (navUrl.startsWith("https://", ignoreCase = true) || isTrustedWorkspaceOrigin(navUrl, targetUrl))
+                return !subAllowed
+              }
               val isAllowed = isHttpOrHttpsUrl(navUrl) && isTrustedWorkspaceOrigin(navUrl, targetUrl)
               if (!isAllowed) {
-                if (request?.isForMainFrame != false) {
-                  probeLifecycle.finishOnce("auth_redirect")
-                }
+                probeLifecycle.finishOnce("auth_redirect")
                 return true
               }
               return false
@@ -2535,8 +2709,13 @@ private fun SilentQuotaProbeWebView(
                 probeLifecycle.finishOnce("auth_redirect")
                 return
               }
-              if (probeLifecycle.scriptHandler == null && view != null) {
-                view.evaluateJavascript(probeScript, null)
+              if (view != null) {
+                view.evaluateJavascript("(function(){return !!window.__agSilentProbeRunning;})()") { raw ->
+                  if (probeLifecycle.isDisposed) return@evaluateJavascript
+                  if (raw?.trim() != "true") {
+                    view.evaluateJavascript(probeScript, null)
+                  }
+                }
               }
             }
 

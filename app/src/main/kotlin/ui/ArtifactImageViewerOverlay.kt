@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -74,13 +74,13 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.data.GalleryImageItem
-import com.antigravity.remote.shell.data.GalleryViewerState
-import com.antigravity.remote.shell.data.RemoteAccount
-import com.antigravity.remote.shell.i18n.appString
-import com.antigravity.remote.shell.plugin.PluginNetworkValidator
-import com.antigravity.remote.shell.plugin.PluginWebInjector
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.data.GalleryImageItem
+import io.github.evan1230.antilink.data.GalleryViewerState
+import io.github.evan1230.antilink.data.RemoteAccount
+import io.github.evan1230.antilink.i18n.appString
+import io.github.evan1230.antilink.plugin.PluginNetworkValidator
+import io.github.evan1230.antilink.plugin.PluginWebInjector
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

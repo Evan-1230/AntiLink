@@ -1,13 +1,13 @@
-package com.antigravity.remote.shell.plugin
+package io.github.evan1230.antilink.plugin
 
-import com.antigravity.remote.shell.data.PluginCategory
-import com.antigravity.remote.shell.data.PluginLicenseSpec
-import com.antigravity.remote.shell.data.PluginManifest
-import com.antigravity.remote.shell.data.PluginOverlayType
-import com.antigravity.remote.shell.data.PluginPermission
-import com.antigravity.remote.shell.data.PluginPullMenuSpec
-import com.antigravity.remote.shell.data.PluginSettingSpec
-import com.antigravity.remote.shell.data.PluginSettingType
+import io.github.evan1230.antilink.data.PluginCategory
+import io.github.evan1230.antilink.data.PluginLicenseSpec
+import io.github.evan1230.antilink.data.PluginManifest
+import io.github.evan1230.antilink.data.PluginOverlayType
+import io.github.evan1230.antilink.data.PluginPermission
+import io.github.evan1230.antilink.data.PluginPullMenuSpec
+import io.github.evan1230.antilink.data.PluginSettingSpec
+import io.github.evan1230.antilink.data.PluginSettingType
 
 object BuiltInPlugins {
   const val ID_LIQUID_GLASS = "builtin.liquid-glass"
@@ -24,15 +24,19 @@ object BuiltInPlugins {
     "https://antigravity.google",
     "https://antigravity.google/*",
     "https://antigravity.google?*",
+    "https://antigravity.google#*",
     "https://antigravity.google.com",
     "https://antigravity.google.com/*",
     "https://antigravity.google.com?*",
+    "https://antigravity.google.com#*",
     "https://*.antigravity.google",
     "https://*.antigravity.google/*",
     "https://*.antigravity.google?*",
+    "https://*.antigravity.google#*",
     "https://*.antigravity.google.com",
     "https://*.antigravity.google.com/*",
     "https://*.antigravity.google.com?*",
+    "https://*.antigravity.google.com#*",
   )
 
   private val TRUSTED_WEB_URL_MATCHES = TRUSTED_ANTIGRAVITY_URL_MATCHES + listOf(
@@ -730,6 +734,7 @@ object BuiltInPlugins {
       splitTimer: 0,
       splitPollTimer: 0,
       sheetResizeTimer: 0,
+      closeAttemptSeq: 0,
       closeTimers: [],
       lastSplitAppliedMs: 0,
       observer: null,
@@ -879,6 +884,18 @@ object BuiltInPlugins {
       if (!styleEl) {
         styleEl = document.createElement('style');
         styleEl.id = STYLE_ID;
+        if (typeof window.__agApplyStyleNonce === 'function') {
+          window.__agApplyStyleNonce(styleEl);
+        } else {
+          try {
+            var nHost = document.querySelector('style[nonce], script[nonce], link[nonce]');
+            var nVal = nHost ? (nHost.nonce || (nHost.getAttribute ? nHost.getAttribute('nonce') : '') || '') : '';
+            if (nVal) {
+              styleEl.setAttribute('nonce', nVal);
+              try { styleEl.nonce = nVal; } catch (_) {}
+            }
+          } catch (_) {}
+        }
         head.appendChild(styleEl);
       }
 
@@ -934,6 +951,7 @@ object BuiltInPlugins {
           'pre, pre > code, [class*="code-block"] pre, [class*="codeBlock"] pre, [class*="code-block"] > div:last-child, [class*="codeBlock"] > div:last-child, [class*="syntax-highlighter"], [class*="SyntaxHighlighter"], [class*="shiki"], [data-testid*="code-block"], [class*="language-"] pre, .cm-editor .cm-scroller, article .monaco-editor, [data-message-id] .monaco-editor, .prose .monaco-editor, [class*="markdown"] .monaco-editor { max-height: 200px !important; overflow-y: auto !important; overflow-x: auto !important; overscroll-behavior: contain !important; -webkit-overflow-scrolling: touch !important; }',
           '[data-ag-pt-code-sheet="1"] { position: fixed !important; top: auto !important; bottom: 0 !important; left: 0 !important; right: 0 !important; height: 50vh !important; height: 50dvh !important; max-height: 50vh !important; max-height: 50dvh !important; min-height: 0 !important; width: 100% !important; box-sizing: border-box !important; padding-bottom: env(safe-area-inset-bottom, 0px) !important; padding-left: env(safe-area-inset-left, 0px) !important; padding-right: env(safe-area-inset-right, 0px) !important; pointer-events: auto !important; overflow-x: hidden !important; overflow-y: auto !important; overscroll-behavior: contain !important; -webkit-overflow-scrolling: touch !important; box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.32) !important; border-top-left-radius: 16px !important; border-top-right-radius: 16px !important; }',
           '[data-ag-pt-code-sheet="1"]:not([data-ag-pt-dragging="1"]) { transform: none !important; }',
+          '[data-ag-pt-code-sheet="1"] [vaul-handle], [data-ag-pt-code-sheet="1"] [data-vaul-handle] { touch-action: none !important; }',
           '[data-ag-pt-code-sheet="1"] pre, [data-ag-pt-code-sheet="1"] pre > code, [data-ag-pt-code-sheet="1"] [class*="code-block"] pre, [data-ag-pt-code-sheet="1"] [class*="codeBlock"] pre, [data-ag-pt-code-sheet="1"] [class*="code-block"] > div:last-child, [data-ag-pt-code-sheet="1"] [class*="codeBlock"] > div:last-child, [data-ag-pt-code-sheet="1"] [class*="syntax-highlighter"], [data-ag-pt-code-sheet="1"] [class*="SyntaxHighlighter"], [data-ag-pt-code-sheet="1"] [class*="shiki"], [data-ag-pt-code-sheet="1"] [data-testid*="code-block"], [data-ag-pt-code-sheet="1"] [class*="language-"] pre, [data-ag-pt-code-sheet="1"] .cm-editor .cm-scroller, [data-ag-pt-code-sheet="1"] .monaco-editor { max-height: none !important; }',
           '[data-ag-pt-code-scrim="1"] { pointer-events: none !important; background: transparent !important; background-color: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; transform: none !important; }',
           'html[data-ag-pt-code-split-open="1"], body[data-ag-pt-code-split-open="1"], [data-ag-pt-code-split-open="1"] [data-scroll-locked], [data-ag-pt-code-scroll-unlocked="1"] { overflow-y: auto !important; pointer-events: auto !important; }',
@@ -1209,9 +1227,14 @@ object BuiltInPlugins {
     function restoreSheetStyleDom(sh) {
       if (!sh || !sh.style) return;
       if (sh.hasAttribute('data-ag-pt-sheet-orig-style')) {
+        var curDisplay = sh.style.getPropertyValue('display');
+        var curDisplayPrio = sh.style.getPropertyPriority('display');
         var origStyle = sh.getAttribute('data-ag-pt-sheet-orig-style') || '';
         if (origStyle) sh.setAttribute('style', origStyle);
         else sh.removeAttribute('style');
+        if (curDisplay === 'none') {
+          sh.style.setProperty('display', 'none', curDisplayPrio);
+        }
         sh.removeAttribute('data-ag-pt-sheet-orig-style');
       }
     }
@@ -1239,6 +1262,7 @@ object BuiltInPlugins {
       sc.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
       sc.style.setProperty('box-shadow', 'none', 'important');
       sc.style.setProperty('border-color', 'transparent', 'important');
+      sc.style.setProperty('transform', 'none', 'important');
     }
 
     function getVisibleComposerTop(vh) {
@@ -1586,14 +1610,22 @@ object BuiltInPlugins {
     var PROMPT_PHRASE_RE = /(?:allow\s+(?:running\s+this\s+command(?:\s+outside\s+the\s+sandbox)?|using\s+this\s+mcp\s+tool|a\s+one-time\s+administrator|the\s+browser\s+agent\s+to\s+download|reading\s+this\s+url|executing\s+actions\s+on\s+this\s+url|access\s+to\s+this\s+resource|read(?:\/write)?\s+access|write\s+access|executing\s+this\s+command|network\s+access)|waiting\s+for\s+your\s+approval|agent\s+needs\s+permission|the\s+agent\s+has\s+questions?\s+for\s+you|click\s+to\s+respond\s+to\s+the\s+questions?|blocked\s+on\s+your\s+input|waiting\s+for\s+(?:your|user)\s+input|cancel\s+questionnaire|是否允許|是否允许|等待您的核准|代理需要權限|代理需要权限|代理向您提出了|按一下回答問題|等待您的輸入|正在等待.*輸入|取消問卷|權限請求|請求權限|詢問權限)/i;
     var PROMPT_OPTION_RE = /(?:yes[,\s]+(?:and\s+)?(?:always\s+)?allow|allow\s+(?:this\s+time|once|in\s+this\s+conversation|always|for\s+this\s+session)|always\s+allow|accept\s+(?:this\s+)?step|是[，,\s]*(?:這次|本次|僅|只)?允許|是[，,\s]*(?:这次|本次|仅|只)?允许|是[，,\s]*並(?:在此對話中)?一律允許|是[，,\s]*并(?:在此对话中)?一律允许|一律允許|一律允许|僅允許本次|仅允许本次|接受此步驟|接受此步骤|はい[、,\s]*.*許可|常に許可|今回のみ許可|예[,\s]*.*허용|항상\s*허용|이번만\s*허용)/i;
     var PROMPT_SHORT_BTN_RE = /^(?:\d+\s+)?(?:submit|approve|allow|accept|reject|deny|decline|confirm|grant|don't\s+allow|do\s+not\s+allow|cancel\s+questionnaire|提交|送出|核准|批准|允許|允许|接受|拒絕|拒绝|確認|确认|授權|授权|不允許|不允许|承認|許可|拒否|送信|승인|허용|거부|제출|확인)$|^\d+\s+(?:no|yes|否|是|いいえ|はい|아니요|예)$/i;
+    var CODE_FILE_EXT_RE = /\.(xml|kt|kts|java|ts|tsx|js|jsx|mjs|cjs|py|cs|csproj|sln|json|md|css|scss|less|html|htm|go|rs|cpp|cc|c|h|hpp|yaml|yml|toml|sh|bash|zsh|ps1|bat|cmd|gradle|sql|txt|dart|swift|rb|php|vue|svelte|proto|ini|cfg|conf|env|lock|log|diff|patch)\b|\b(?:Dockerfile|Makefile|CMakeLists\.txt|Procfile|Gemfile|Podfile)\b/i;
     var PROMPT_TESTID_RE = /(?:permission|approval|approve|consent|questionnaire|confirm-action|command-approval|tool-approval)/i;
-    var CODE_NODE_CLS_RE = /\b(?:monaco-editor|monaco-diff-editor|cm-editor|shiki|SyntaxHighlighter|syntax-highlighter)\b|code-block|codeBlock/i;
+    var CODE_NODE_CLS_RE = /\b(?:monaco-editor|monaco-diff-editor|view-lines|lines-content|cm-editor|cm-scroller|cm-content|cm-gutters|shiki|SyntaxHighlighter|syntax-highlighter)\b|code-block|codeBlock|code-view|codeView|diff-view|diffView/i;
+    var CODE_NODE_TID_RE = /(?:editor|code|file-view|diff)/i;
 
     function isCodeContentNode(el) {
       if (!el || el.nodeType !== 1) return false;
       var tag = String(el.tagName || '').toUpperCase();
       if (tag === 'PRE' || tag === 'CODE' || tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') {
         return true;
+      }
+      if (el.getAttribute) {
+        var role = String(el.getAttribute('role') || '').toLowerCase();
+        if (role === 'code' || role === 'tablist') return true;
+        var tid = String(el.getAttribute('data-testid') || '');
+        if (tid && CODE_NODE_TID_RE.test(tid) && !PROMPT_TESTID_RE.test(tid)) return true;
       }
       var cls = (typeof el.className === 'string') ? el.className : String((el.getAttribute && el.getAttribute('class')) || '');
       return !!(cls && CODE_NODE_CLS_RE.test(cls));
@@ -1610,8 +1642,60 @@ object BuiltInPlugins {
       return false;
     }
 
+    function hasStrongEditorOrFileTabShell(el) {
+      if (!el || el.nodeType !== 1 || !el.querySelector) return false;
+      try {
+        if (el.querySelector('.monaco-editor, .monaco-diff-editor, .view-lines, .lines-content, .cm-editor, .cm-scroller, .cm-gutters, [data-testid*="editor"], [data-testid*="file-view"], [data-testid*="diff"]')) {
+          return true;
+        }
+        var tabs = el.querySelectorAll ? el.querySelectorAll('[role="tab"], [role="tablist"] button') : [];
+        if (tabs && tabs.length > 0) {
+          var tLim = Math.min(tabs.length, 24);
+          for (var ti = 0; ti < tLim; ti++) {
+            var tabTxt = String(tabs[ti].textContent || '').replace(/\s+/g, ' ').trim();
+            if (tabTxt && tabTxt.length <= 120 && CODE_FILE_EXT_RE.test(tabTxt)) return true;
+          }
+          if (el.querySelector('[role="tablist"] [role="tab"]')) {
+            var codeNodes = el.querySelectorAll('pre, code');
+            for (var ci = 0; ci < Math.min(codeNodes.length, 16); ci++) {
+              if (isSmallSplitCodeVisible(codeNodes[ci])) return true;
+            }
+          }
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function isChatFeedContainer(el) {
+      if (!el || el.nodeType !== 1) return false;
+      if (el.getAttribute && (
+        el.getAttribute('role') === 'dialog' ||
+        el.getAttribute('role') === 'alertdialog' ||
+        el.getAttribute('aria-modal') === 'true' ||
+        el.hasAttribute('vaul-drawer') ||
+        el.hasAttribute('data-vaul-drawer')
+      )) return false;
+      if ((el.getAttribute && el.getAttribute('data-ag-pt-chat-pushed') === '1') || el === state.pushedScrollEl) return true;
+      try {
+        if (typeof getComputedStyle === 'function') {
+          var st = getComputedStyle(el);
+          var ovY = st ? String(st.overflowY || '').toLowerCase() : '';
+          var isScrollable = (ovY === 'auto' || ovY === 'scroll' || ovY === 'overlay') && (el.scrollHeight > el.clientHeight + 24);
+          if (isScrollable) {
+            var vh = window.innerHeight || 720;
+            var rect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+            if (rect && rect.height >= vh * 0.45 && el.querySelectorAll && el.querySelectorAll('article, [data-message-id], .prose, .rendered-markdown, p').length >= 3) {
+              if (!el.querySelector('[role="radiogroup"], [role="radio"], input[type="radio"]')) return true;
+            }
+          }
+        }
+      } catch (_) {}
+      return false;
+    }
+
     function isInteractivePromptOrApprovalContainer(el) {
       if (!el || el.nodeType !== 1 || isShellContainerNode(el)) return false;
+      if (isChatFeedContainer(el)) return false;
       try {
         if (el.getAttribute) {
           if (el.getAttribute('role') === 'alertdialog') return true;
@@ -1625,29 +1709,39 @@ object BuiltInPlugins {
             var fc = formCtls[fi];
             if (fc && !isCodeContentNode(fc) && !isInsideCodeContentNode(fc, el)) return true;
           }
-          var btns = el.querySelectorAll('button, [role="button"], [role="option"], [role="checkbox"], input[type="submit"], input[type="button"], [tabindex]:not([tabindex="-1"])');
+          var isEditorShell = hasStrongEditorOrFileTabShell(el);
+          var btns = el.querySelectorAll('button, [role="button"], [role="option"], [role="menuitemradio"], [role="checkbox"], input[type="submit"], input[type="button"], [tabindex="0"]');
           var btnLim = Math.min(btns.length, 64);
           for (var bi = 0; bi < btnLim; bi++) {
             var b = btns[bi];
             if (!b || isCodeContentNode(b) || isInsideCodeContentNode(b, el)) continue;
+            if (b.closest && b.closest('[role="tab"], [role="tablist"]')) continue;
+            var bTag = String(b.tagName || '').toUpperCase();
+            var bRole = b.getAttribute ? String(b.getAttribute('role') || '').toLowerCase() : '';
+            var isNativeCtl = (bTag === 'BUTTON' || bTag === 'INPUT' || bRole === 'button' || bRole === 'option' || bRole === 'menuitemradio' || bRole === 'checkbox');
+            if (!isNativeCtl) {
+              if (bRole === 'dialog' || bRole === 'tabpanel' || (b.hasAttribute && (b.hasAttribute('vaul-drawer') || b.hasAttribute('data-vaul-drawer')))) continue;
+              if (b.querySelector && b.querySelector('pre, .monaco-editor, .monaco-diff-editor, .cm-editor, [role="tablist"], [role="tabpanel"]')) continue;
+            }
             var bTid = b.getAttribute ? String(b.getAttribute('data-testid') || '') : '';
             var bAriaRaw = b.getAttribute ? String(b.getAttribute('aria-label') || '') : '';
             if (bTid && PROMPT_TESTID_RE.test(bTid)) return true;
-            if (bAriaRaw && PROMPT_TESTID_RE.test(bAriaRaw)) return true;
+            if (bAriaRaw && !isEditorShell && !CODE_FILE_EXT_RE.test(bAriaRaw) && PROMPT_TESTID_RE.test(bAriaRaw)) return true;
             var norm = String(b.textContent || '').replace(/\s+/g, ' ').trim();
             if (norm) {
               var head = norm.slice(0, 180);
               if (PROMPT_OPTION_RE.test(head) || PROMPT_PHRASE_RE.test(head)) return true;
-              if (norm.length <= 42 && PROMPT_SHORT_BTN_RE.test(norm)) return true;
+              if (!isEditorShell && norm.length <= 42 && PROMPT_SHORT_BTN_RE.test(norm)) return true;
             }
             if (bAriaRaw) {
               var aria = bAriaRaw.replace(/\s+/g, ' ').trim().slice(0, 180);
               if (aria) {
                 if (PROMPT_OPTION_RE.test(aria) || PROMPT_PHRASE_RE.test(aria)) return true;
-                if (aria.length <= 42 && PROMPT_SHORT_BTN_RE.test(aria)) return true;
+                if (!isEditorShell && aria.length <= 42 && PROMPT_SHORT_BTN_RE.test(aria)) return true;
               }
             }
           }
+          if (isEditorShell) return false;
         }
         var stack = [];
         var rootKids = el.childNodes;
@@ -1677,16 +1771,42 @@ object BuiltInPlugins {
       return false;
     }
 
+    function isExplicitOverlayShell(el) {
+      if (!el || el.nodeType !== 1) return false;
+      if (el.hasAttribute && (
+        el.hasAttribute('vaul-drawer') ||
+        el.hasAttribute('data-vaul-drawer') ||
+        el.getAttribute('role') === 'dialog' ||
+        el.getAttribute('aria-modal') === 'true'
+      )) return true;
+      try {
+        if (typeof getComputedStyle === 'function') {
+          var st = getComputedStyle(el);
+          if (st && String(st.position || '').toLowerCase() === 'fixed') return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
     function isInsideInteractivePromptOrApproval(el) {
       if (!el || el.nodeType !== 1) return false;
       if (el.closest && el.closest('[role="alertdialog"]')) return true;
       if (isInteractivePromptOrApprovalContainer(el)) return true;
+      if (isExplicitOverlayShell(el)) return false;
       var cur = el.parentElement;
       var hops = 0;
       while (cur && hops < 4) {
         if (cur.nodeType !== 1 || isShellContainerNode(cur)) break;
         if ((cur.querySelector && cur.querySelector('main')) || containsMainChatComposer(cur, false)) break;
+        if (isChatFeedContainer(cur)) break;
+        var isDlgBoundary = cur.hasAttribute && (
+          cur.hasAttribute('vaul-drawer') ||
+          cur.hasAttribute('data-vaul-drawer') ||
+          cur.getAttribute('role') === 'dialog' ||
+          cur.getAttribute('aria-modal') === 'true'
+        );
         if (isInteractivePromptOrApprovalContainer(cur)) return true;
+        if (isDlgBoundary) break;
         cur = cur.parentElement;
         hops++;
       }
@@ -1695,10 +1815,16 @@ object BuiltInPlugins {
 
     function hasCodeViewerContent(el) {
       if (!el || el.nodeType !== 1 || isShellContainerNode(el) || isComposerOrChrome(el)) return false;
-      if (el.querySelector && el.querySelector('main')) return false;
+      var isDlg = el.hasAttribute && (
+        el.hasAttribute('vaul-drawer') ||
+        el.hasAttribute('data-vaul-drawer') ||
+        el.getAttribute('role') === 'dialog' ||
+        el.getAttribute('aria-modal') === 'true'
+      );
+      if (!isDlg && el.querySelector && el.querySelector('main')) return false;
       if (isInsideInteractivePromptOrApproval(el)) return false;
       try {
-        var strongList = el.querySelectorAll ? el.querySelectorAll('pre, .monaco-editor, .view-lines, .lines-content, .cm-editor, .cm-scroller, .cm-content, .cm-gutters, [class*="shiki"], [class*="SyntaxHighlighter"], [class*="syntax-highlighter"], [class*="code-block"], [class*="codeBlock"], [class*="code-view"], [class*="codeView"], [class*="line-number"], [class*="gutter"], [data-testid*="code"], [data-testid*="editor"], [data-testid*="file-view"]') : [];
+        var strongList = el.querySelectorAll ? el.querySelectorAll('pre, .monaco-editor, .monaco-diff-editor, .view-lines, .lines-content, .cm-editor, .cm-scroller, .cm-content, .cm-gutters, [role="code"], [class*="shiki"], [class*="SyntaxHighlighter"], [class*="syntax-highlighter"], [class*="code-block"], [class*="codeBlock"], [class*="code-view"], [class*="codeView"], [class*="diff-view"], [class*="diffView"], [class*="line-number"], [class*="gutter"], [data-testid*="code"], [data-testid*="editor"], [data-testid*="file-view"], [data-testid*="diff"]') : [];
         var hasVisibleStrong = false;
         var scanMax = Math.min(strongList.length, 64);
         for (var si = 0; si < scanMax; si++) {
@@ -1711,10 +1837,36 @@ object BuiltInPlugins {
         if (hasVisibleStrong) return true;
 
         var codes = el.querySelectorAll ? el.querySelectorAll('code') : [];
+        var totalCodeLen = 0;
+        var visibleCodeCnt = 0;
         for (var ci = 0; ci < codes.length; ci++) {
           var c = codes[ci];
           var cr = c.getBoundingClientRect ? c.getBoundingClientRect() : null;
-          if ((c.textContent && c.textContent.length >= 40) || (cr && cr.height >= 60)) return true;
+          var txtLen = c.textContent ? c.textContent.length : 0;
+          if (txtLen >= 40 || (cr && cr.height >= 60)) return true;
+          if (cr && cr.width >= 20 && cr.height >= 10) {
+            totalCodeLen += txtLen;
+            visibleCodeCnt++;
+            if (totalCodeLen >= 40 || visibleCodeCnt >= 3) return true;
+          }
+        }
+
+        var elRect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+        if (elRect && el.querySelector) {
+          var hasTabOrClose = !!el.querySelector('[role="tab"], [aria-label*="close" i], button svg');
+          if (hasTabOrClose) {
+            var headerNodes = el.querySelectorAll('[role="tab"], [class*="tab"], [class*="breadcrumb"], [class*="header"], h1, h2, h3, span, button, div, p');
+            var hLim = Math.min(headerNodes.length, 64);
+            for (var hi = 0; hi < hLim; hi++) {
+              var hn = headerNodes[hi];
+              if (hn.children && hn.children.length > 3) continue;
+              var hRect = hn.getBoundingClientRect ? hn.getBoundingClientRect() : null;
+              if (hRect && (hRect.top - elRect.top) <= 160) {
+                var txt = String(hn.textContent || '').trim();
+                if (txt && txt.length <= 160 && CODE_FILE_EXT_RE.test(txt)) return true;
+              }
+            }
+          }
         }
       } catch (_) {}
       return false;
@@ -1722,32 +1874,42 @@ object BuiltInPlugins {
 
     function isVisualSheetShell(el) {
       if (!el || el.nodeType !== 1) return false;
+      var isExplicitDlg = el.hasAttribute && (
+        el.hasAttribute('vaul-drawer') ||
+        el.hasAttribute('data-vaul-drawer') ||
+        el.getAttribute('role') === 'dialog' ||
+        el.getAttribute('aria-modal') === 'true'
+      );
+      var vw = window.innerWidth || 360;
+      var vh = window.innerHeight || 720;
+      var r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      if (isExplicitDlg) {
+        if (!r || r.width < vw * 0.96 || r.height < vh * 0.96) return true;
+      }
       var hasStyledChrome = false;
       if (typeof getComputedStyle === 'function') {
         try {
           var st = getComputedStyle(el);
           if (st) {
             var bg = String(st.backgroundColor || '').trim().toLowerCase();
-            if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') hasStyledChrome = true;
             var brTl = parseFloat(st.borderTopLeftRadius || '0');
             var btW = parseFloat(st.borderTopWidth || '0');
-            if ((!isNaN(brTl) && brTl >= 6) || (!isNaN(btW) && btW > 0)) hasStyledChrome = true;
+            var hasRadius = !isNaN(brTl) && brTl >= 6;
+            var hasBorder = !isNaN(btW) && btW > 0;
+            var bgAlpha = 0;
+            if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') {
+              var mAlpha = bg.match(/^rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*([\d.]+)\s*\)$/);
+              bgAlpha = mAlpha ? parseFloat(mAlpha[1]) : 1;
+              if (isNaN(bgAlpha)) bgAlpha = 1;
+            }
+            if (!isExplicitDlg && r && r.width >= vw * 0.98 && r.height >= vh * 0.98 && !hasRadius && !hasBorder && bgAlpha < 0.85) {
+              return false;
+            }
+            if (bgAlpha > 0.01 || hasRadius || hasBorder) hasStyledChrome = true;
           }
         } catch (_) {}
       }
-      if (hasStyledChrome) return true;
-      if (el.hasAttribute && (
-        el.hasAttribute('vaul-drawer') ||
-        el.hasAttribute('data-vaul-drawer') ||
-        el.getAttribute('role') === 'dialog' ||
-        el.getAttribute('aria-modal') === 'true'
-      )) {
-        var r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
-        var vw = window.innerWidth || 360;
-        var vh = window.innerHeight || 720;
-        if (!r || r.width < vw * 0.96 || r.height < vh * 0.96) return true;
-      }
-      return false;
+      return hasStyledChrome;
     }
 
     function findInnerCodeSheet(outer) {
@@ -1767,7 +1929,8 @@ object BuiltInPlugins {
           var chCls = String(ch.className || '');
           if (/monaco-editor|cm-editor|shiki/i.test(chCls)) continue;
           var cr = ch.getBoundingClientRect ? ch.getBoundingClientRect() : null;
-          if (!cr || cr.width < vw * 0.70 || cr.height < vh * 0.45) continue;
+          var isChAlreadySheet = ch.getAttribute && ch.getAttribute('data-ag-pt-code-sheet') === '1';
+          if (!cr || cr.width < vw * 0.70 || (!isChAlreadySheet && cr.height < vh * 0.45)) continue;
           if (!hasCodeViewerContent(ch)) continue;
           if (isVisualSheetShell(ch) || cr.height < r.height - 8) {
             nextCandidate = ch;
@@ -1810,13 +1973,32 @@ object BuiltInPlugins {
       if (!sheet.hasAttribute('data-ag-pt-sheet-orig-style')) {
         sheet.setAttribute('data-ag-pt-sheet-orig-style', sheet.getAttribute('style') || '');
       }
+      var vh = window.innerHeight || 720;
+      var pxTarget = Math.round(vh * 0.50) + 'px';
       var targetBottom = getKeyboardOffsetPx() + 'px';
       var curH = sheet.style.getPropertyValue('height');
       var curMaxH = sheet.style.getPropertyValue('max-height');
       var curTop = sheet.style.getPropertyValue('top');
       var curBottom = sheet.style.getPropertyValue('bottom');
       var curPos = sheet.style.getPropertyValue('position');
-      if (curH === SPLIT_VH_UNIT && curMaxH === SPLIT_VH_UNIT && curTop === 'auto' && curBottom === targetBottom && curPos === 'fixed') {
+      var curTf = sheet.style.getPropertyValue('transform');
+      var curHPrio = sheet.style.getPropertyPriority('height');
+      var curMaxHPrio = sheet.style.getPropertyPriority('max-height');
+      var curTfPrio = sheet.style.getPropertyPriority('transform');
+      var curRect = sheet.getBoundingClientRect ? sheet.getBoundingClientRect() : null;
+      var heightOk = !curRect || vh < 360 || curRect.height <= vh * 0.56;
+      if (
+        (curH === SPLIT_VH_UNIT || curH === pxTarget) &&
+        curMaxH === curH &&
+        curHPrio === 'important' &&
+        curMaxHPrio === 'important' &&
+        curTop === 'auto' &&
+        curBottom === targetBottom &&
+        curPos === 'fixed' &&
+        curTf === 'none' &&
+        curTfPrio === 'important' &&
+        heightOk
+      ) {
         return false;
       }
       sheet.style.setProperty('position', 'fixed', 'important');
@@ -1828,9 +2010,15 @@ object BuiltInPlugins {
       sheet.style.setProperty('max-height', SPLIT_VH_UNIT, 'important');
       sheet.style.setProperty('min-height', '0', 'important');
       sheet.style.setProperty('width', '100%', 'important');
+      sheet.style.setProperty('max-width', '100%', 'important');
       sheet.style.setProperty('box-sizing', 'border-box', 'important');
       sheet.style.setProperty('transform', 'none', 'important');
       sheet.style.setProperty('pointer-events', 'auto', 'important');
+      var postRect = sheet.getBoundingClientRect ? sheet.getBoundingClientRect() : null;
+      if (vh >= 360 && postRect && postRect.height > vh * 0.56) {
+        sheet.style.setProperty('height', pxTarget, 'important');
+        sheet.style.setProperty('max-height', pxTarget, 'important');
+      }
       return true;
     }
 
@@ -1852,16 +2040,16 @@ object BuiltInPlugins {
           candSeen.push(node);
           candidates.push(node);
         }
-        var selector = '[data-ag-pt-code-sheet="1"], [role="dialog"], [aria-modal="true"], [data-state="open"], [vaul-drawer], [data-vaul-drawer], [data-vaul-drawer-wrapper], [data-slot*="dialog"], [data-slot*="sheet"], [data-slot*="drawer"], [class*="drawer"], [class*="sheet"], [class*="modal"], [class*="dialog"], [class*="viewer"], [class*="preview"], [class*="bottom-0"], [class*="inset-0"], [class*="rounded-t"]';
+        var selector = '[data-ag-pt-code-sheet="1"], [role="dialog"], [aria-modal="true"], [data-state="open"], [vaul-drawer], [data-vaul-drawer], [data-slot*="dialog"], [data-slot*="sheet"], [data-slot*="drawer"], [class*="drawer"], [class*="sheet"], [class*="modal"], [class*="dialog"], [class*="viewer"], [class*="preview"], [class*="bottom-0"], [class*="inset-0"], [class*="rounded-t"]';
         var list = document.querySelectorAll ? document.querySelectorAll(selector) : [];
         for (var li = 0; li < list.length; li++) addCandidate(list[li]);
-        var editorSeedSel = 'pre, .monaco-editor, .view-lines, .cm-editor, .cm-scroller, .cm-gutters, [role="tab"], [class*="line-number"], [data-testid*="editor"], [data-testid*="code"]';
+        var editorSeedSel = 'pre, code, [role="code"], .monaco-editor, .monaco-diff-editor, .view-lines, .cm-editor, .cm-scroller, .cm-gutters, [role="tab"], [class*="line-number"], [class*="code-view"], [class*="codeView"], [data-testid*="editor"], [data-testid*="code"], [data-testid*="file-view"], [data-testid*="diff"]';
         var seeds = document.querySelectorAll ? document.querySelectorAll(editorSeedSel) : [];
         var seedLim = Math.min(seeds.length, 40);
         for (var sIdx = 0; sIdx < seedLim; sIdx++) {
           var curAnc = seeds[sIdx];
           var hops = 0;
-          while (curAnc && curAnc.nodeType === 1 && !isShellContainerNode(curAnc) && hops < 12) {
+          while (curAnc && curAnc.nodeType === 1 && !isShellContainerNode(curAnc) && hops < 18) {
             var aRect = curAnc.getBoundingClientRect ? curAnc.getBoundingClientRect() : null;
             if (aRect && aRect.width >= vw * 0.70 && (aRect.height >= vh * 0.55 || curAnc.getAttribute('data-ag-pt-code-sheet') === '1')) {
               if ((!curAnc.querySelector || !curAnc.querySelector('main')) && isSplitOverlayBox(curAnc, vw, vh)) {
@@ -1902,6 +2090,9 @@ object BuiltInPlugins {
           if (!chosen) {
             chosen = refined;
           } else if (chosen.contains && chosen.contains(refined)) {
+            if (!isVisualSheetShell(chosen) && isVisualSheetShell(refined)) {
+              chosen = refined;
+            }
             continue;
           } else if (
             refined.contains &&
@@ -2001,6 +2192,7 @@ object BuiltInPlugins {
           if (!sc || sc === chosen || chosen.contains(sc) || isShellContainerNode(sc)) continue;
           if (sc.querySelector && sc.querySelector('main')) continue;
           if (isInteractivePromptOrApprovalContainer(sc)) continue;
+          if (isChatFeedContainer(sc)) continue;
           var scSt = typeof getComputedStyle === 'function' ? getComputedStyle(sc) : null;
           if (!scSt || scSt.display === 'none' || scSt.visibility === 'hidden') continue;
           var isExplicitOverlay = sc.hasAttribute && (
@@ -2009,6 +2201,7 @@ object BuiltInPlugins {
             String(sc.getAttribute('data-slot') || '').indexOf('overlay') >= 0
           );
           var isAnc = sc.contains && sc.contains(chosen);
+          if (!isExplicitOverlay && !isAnc && (containsMainChatComposer(sc, false) || (sc.querySelector && sc.querySelector('article, [data-message-id], .prose, .rendered-markdown, p')))) continue;
           var scPos = String(scSt.position || '').toLowerCase();
           if (!isExplicitOverlay && !isAnc && scPos !== 'fixed' && scPos !== 'absolute') continue;
           var scRect = sc.getBoundingClientRect ? sc.getBoundingClientRect() : null;
@@ -2115,37 +2308,173 @@ object BuiltInPlugins {
       } catch (_) {}
     }
 
+    function readTranslateY(el) {
+      if (!el || typeof getComputedStyle !== 'function') return 0;
+      try {
+        var tf = String(getComputedStyle(el).transform || '');
+        if (!tf || tf === 'none') return 0;
+        var m2 = tf.match(/^matrix\(([^)]+)\)$/);
+        if (m2) {
+          var p2 = m2[1].split(',');
+          if (p2.length >= 6) {
+            var y2 = parseFloat(p2[5]);
+            return isFinite(y2) ? y2 : 0;
+          }
+        }
+        var m3 = tf.match(/^matrix3d\(([^)]+)\)$/);
+        if (m3) {
+          var p3 = m3[1].split(',');
+          if (p3.length >= 16) {
+            var y3 = parseFloat(p3[13]);
+            return isFinite(y3) ? y3 : 0;
+          }
+        }
+      } catch (_) {}
+      return 0;
+    }
+
     function isInSheetHandleZone(sheet, target, clientX, clientY) {
       if (!sheet || !sheet.getBoundingClientRect) return false;
+      if (target && target.closest && target.closest('[vaul-handle], [data-vaul-handle]')) return true;
       var rect = sheet.getBoundingClientRect();
       if (!rect || rect.width <= 0) return false;
       var relY = clientY - rect.top;
-      if (relY < -6 || relY > 44 || clientX < rect.left || clientX > rect.right) return false;
+      if (relY < -10 || relY > 58 || clientX < rect.left || clientX > rect.right) return false;
       if (target && target.closest && target.closest('button, a, [role="tab"], input, select, textarea')) {
-        return relY <= 22;
+        return relY <= 24;
       }
       return true;
     }
 
-    function triggerDrawerClose(sheet) {
-      if (!state.active) return;
+    function simulateVaulDragDismiss(sheet, seq) {
       try {
-        var escDown = new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true });
-        var escUp = new KeyboardEvent('keyup', { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true });
-        var escTarget = (sheet && sheet.isConnected !== false && sheet.dispatchEvent)
-          ? sheet
-          : ((document.activeElement && document.activeElement.dispatchEvent) ? document.activeElement : document);
-        if (escTarget && escTarget.dispatchEvent) {
-          escTarget.dispatchEvent(escDown);
-          escTarget.dispatchEvent(escUp);
+        if (!sheet || !sheet.getBoundingClientRect) return;
+        sheet.setAttribute('data-ag-pt-dragging', '1');
+        if (sheet.style) {
+          sheet.style.removeProperty('transition');
+          sheet.style.removeProperty('transform');
+        }
+        var handle = (sheet.querySelector && sheet.querySelector('[vaul-handle], [data-vaul-handle]')) || sheet;
+        var rect = sheet.getBoundingClientRect();
+        var x = Math.round(rect.left + rect.width * 0.5);
+        var y0 = Math.round(rect.top + 16);
+        var steps = [
+          { delay: 0, pType: 'pointerdown', mType: 'mousedown', dy: 0, buttons: 1 },
+          { delay: 24, pType: 'pointermove', mType: 'mousemove', dy: 110, buttons: 1 },
+          { delay: 52, pType: 'pointermove', mType: 'mousemove', dy: 240, buttons: 1 },
+          { delay: 80, pType: 'pointermove', mType: 'mousemove', dy: 380, buttons: 1 },
+          { delay: 108, pType: 'pointerup', mType: 'mouseup', dy: 380, buttons: 0 }
+        ];
+        function emitStep(st) {
+          if (typeof seq === 'number' && state.closeAttemptSeq !== seq) return;
+          if (!state.active || !sheet || sheet.isConnected === false || !isSplitElementVisible(sheet)) return;
+          if (sheet.getAttribute && sheet.getAttribute('data-state') === 'closed') return;
+          var y = y0 + st.dy;
+          try {
+            if (typeof PointerEvent === 'function') {
+              handle.dispatchEvent(new PointerEvent(st.pType, {
+                bubbles: true, cancelable: true, composed: true,
+                pointerId: 1, button: 0, buttons: st.buttons, isPrimary: true, pointerType: 'mouse',
+                clientX: x, clientY: y
+              }));
+            }
+          } catch (_) {}
+          handle.dispatchEvent(new MouseEvent(st.mType, {
+            bubbles: true, cancelable: true, composed: true,
+            button: 0, buttons: st.buttons, clientX: x, clientY: y
+          }));
+        }
+        emitStep(steps[0]);
+        for (var si = 1; si < steps.length; si++) {
+          (function(st) {
+            trackCloseTimer(setTimeout(function() { emitStep(st); }, st.delay));
+          })(steps[si]);
+        }
+      } catch (_) {}
+    }
+
+    function triggerDrawerClose(sheet, opts) {
+      if (!state.active) return;
+      opts = opts || {};
+      var seq = (state.closeAttemptSeq || 0) + 1;
+      state.closeAttemptSeq = seq;
+      clearCloseTimers();
+      state.allowingProgrammaticClose = true;
+      var touchedScrim = null;
+
+      function isSheetOpen() {
+        return !!(sheet && sheet.isConnected !== false && isSplitElementVisible(sheet) && (!sheet.getAttribute || sheet.getAttribute('data-state') !== 'closed'));
+      }
+
+      function finishCloseAttempt() {
+        if (state.closeAttemptSeq !== seq) return;
+        state.allowingProgrammaticClose = false;
+        try {
+          if (touchedScrim && touchedScrim.isConnected !== false && touchedScrim.getAttribute('data-ag-pt-code-scrim') === '1') {
+            touchedScrim.style.setProperty('pointer-events', 'none', 'important');
+          }
+        } catch (_) {}
+        try {
+          if (isSheetOpen()) {
+            var isDrawerOrSheet = sheet.hasAttribute && (
+              sheet.getAttribute('data-ag-pt-code-sheet') === '1' ||
+              sheet.hasAttribute('vaul-drawer') ||
+              sheet.hasAttribute('data-vaul-drawer') ||
+              String(sheet.getAttribute('data-slot') || '').indexOf('drawer') >= 0
+            );
+            if (opts.forceFallback === true && isDrawerOrSheet && !isInteractivePromptOrApprovalContainer(sheet)) {
+              clearCodeViewerSplitDom();
+              if (sheet.style) {
+                sheet.setAttribute('data-ag-pt-orphan-hidden', '1');
+                sheet.style.setProperty('display', 'none', 'important');
+                sheet.style.setProperty('pointer-events', 'none', 'important');
+              }
+            } else {
+              sheet.removeAttribute('data-ag-pt-dragging');
+              if (sheet.style) sheet.style.removeProperty('transition');
+              if (sheet.getAttribute && sheet.getAttribute('data-ag-pt-code-sheet') === '1') {
+                applySheetInlineBackup(sheet);
+              }
+            }
+          } else {
+            var activeAfter = document.querySelector ? document.querySelector('[data-ag-pt-code-sheet="1"]') : null;
+            if (!activeAfter || !isSplitElementVisible(activeAfter)) clearCodeViewerSplitDom();
+          }
+        } catch (_) {}
+      }
+
+      try {
+        var escOpts = { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true, composed: true };
+        var ae = document.activeElement;
+        if (ae && sheet && sheet.contains && sheet.contains(ae) && ae.dispatchEvent) {
+          var inCodeEd = !!(ae.closest && ae.closest('.monaco-editor, .monaco-diff-editor, .cm-editor'));
+          if (!inCodeEd) {
+            ae.dispatchEvent(new KeyboardEvent('keydown', escOpts));
+            ae.dispatchEvent(new KeyboardEvent('keyup', escOpts));
+          }
+        }
+        if (sheet && sheet.dispatchEvent) {
+          sheet.dispatchEvent(new KeyboardEvent('keydown', escOpts));
+          sheet.dispatchEvent(new KeyboardEvent('keyup', escOpts));
+        }
+        if (document && document.dispatchEvent) {
+          document.dispatchEvent(new KeyboardEvent('keydown', escOpts));
+          document.dispatchEvent(new KeyboardEvent('keyup', escOpts));
+        }
+        if (window && window.dispatchEvent) {
+          window.dispatchEvent(new KeyboardEvent('keydown', escOpts));
+          window.dispatchEvent(new KeyboardEvent('keyup', escOpts));
         }
       } catch (_) {}
 
       trackCloseTimer(setTimeout(function() {
+        if (state.closeAttemptSeq !== seq) return;
         try {
-          if (!state.active || !sheet || sheet.isConnected === false || !isSplitElementVisible(sheet)) return;
-          if (sheet.getAttribute && sheet.getAttribute('data-state') === 'closed') return;
-          var scrims = document.querySelectorAll ? document.querySelectorAll('[data-ag-pt-code-scrim="1"]') : [];
+          if (!state.active || !isSheetOpen()) {
+            finishCloseAttempt();
+            return;
+          }
+          var scrims = document.querySelectorAll ? document.querySelectorAll('[data-ag-pt-code-scrim="1"], [vaul-overlay], [data-vaul-overlay], [data-slot*="overlay"][data-state="open"]') : [];
           var preferredScrim = null;
           var firstScrim = null;
           for (var si = 0; si < scrims.length; si++) {
@@ -2158,91 +2487,158 @@ object BuiltInPlugins {
             }
           }
           var clickTarget = preferredScrim || firstScrim;
-          if (!clickTarget || !clickTarget.dispatchEvent || (sheet.contains && sheet.contains(clickTarget))) return;
-          state.allowingProgrammaticClose = true;
-          var touchedScrim = (clickTarget.hasAttribute && clickTarget.hasAttribute('data-ag-pt-code-scrim') && clickTarget.style) ? clickTarget : null;
-          if (touchedScrim) touchedScrim.style.setProperty('pointer-events', 'auto', 'important');
-          try {
-            if (typeof PointerEvent === 'function') {
-              clickTarget.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, clientX: 20, clientY: 20, pointerType: 'touch', isPrimary: true }));
-            }
-          } catch (_) {}
-          clickTarget.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, clientX: 20, clientY: 20 }));
-          try {
-            if (typeof PointerEvent === 'function') {
-              clickTarget.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, clientX: 20, clientY: 20, pointerType: 'touch', isPrimary: true }));
-            }
-          } catch (_) {}
-          clickTarget.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, clientX: 20, clientY: 20 }));
-          clickTarget.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: 20, clientY: 20 }));
-          trackCloseTimer(setTimeout(function() {
-            state.allowingProgrammaticClose = false;
+          if (clickTarget && clickTarget.dispatchEvent && !(sheet.contains && sheet.contains(clickTarget))) {
+            touchedScrim = (clickTarget.hasAttribute && clickTarget.hasAttribute('data-ag-pt-code-scrim') && clickTarget.style) ? clickTarget : null;
+            if (touchedScrim) touchedScrim.style.setProperty('pointer-events', 'auto', 'important');
             try {
-              if (touchedScrim && touchedScrim.isConnected !== false && touchedScrim.getAttribute('data-ag-pt-code-scrim') === '1') {
-                touchedScrim.style.setProperty('pointer-events', 'none', 'important');
+              if (typeof PointerEvent === 'function') {
+                clickTarget.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, composed: true, pointerId: 1, button: 0, buttons: 1, clientX: 24, clientY: 80, pointerType: 'mouse', isPrimary: true }));
               }
             } catch (_) {}
-          }, 40));
-        } catch (_) {
-          state.allowingProgrammaticClose = false;
-        }
-      }, 90));
+            clickTarget.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, composed: true, button: 0, buttons: 1, clientX: 24, clientY: 80 }));
+            try {
+              if (typeof PointerEvent === 'function') {
+                clickTarget.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, composed: true, pointerId: 1, button: 0, buttons: 0, clientX: 24, clientY: 80, pointerType: 'mouse', isPrimary: true }));
+              }
+            } catch (_) {}
+            clickTarget.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, composed: true, button: 0, buttons: 0, clientX: 24, clientY: 80 }));
+            clickTarget.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true, button: 0, buttons: 0, clientX: 24, clientY: 80 }));
+          } else if (document.body && document.body.dispatchEvent) {
+            try {
+              if (typeof PointerEvent === 'function') {
+                document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, composed: true, pointerId: 1, button: 0, buttons: 1, clientX: 12, clientY: 12, pointerType: 'mouse', isPrimary: true }));
+              }
+            } catch (_) {}
+            document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, composed: true, button: 0, buttons: 1, clientX: 12, clientY: 12 }));
+            try {
+              if (typeof PointerEvent === 'function') {
+                document.body.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, composed: true, pointerId: 1, button: 0, buttons: 0, clientX: 12, clientY: 12, pointerType: 'mouse', isPrimary: true }));
+              }
+            } catch (_) {}
+            document.body.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, composed: true, button: 0, buttons: 0, clientX: 12, clientY: 12 }));
+          }
+        } catch (_) {}
+      }, 55));
 
       trackCloseTimer(setTimeout(function() {
+        if (state.closeAttemptSeq !== seq) return;
         try {
-          if (!state.active || !sheet || sheet.isConnected === false || !isSplitElementVisible(sheet)) return;
-          if (sheet.getAttribute && sheet.getAttribute('data-state') === 'closed') return;
-          var closeBtn = sheet.querySelector ? sheet.querySelector('[aria-label*="close drawer" i], [aria-label*="close panel" i], [aria-label*="關閉" i], [aria-label*="关闭" i], [aria-label*="閉じる" i], [aria-label*="닫기" i], [data-testid*="close-drawer"], [data-testid*="close-sheet"]') : null;
+          if (!state.active || !isSheetOpen()) {
+            finishCloseAttempt();
+            return;
+          }
+          simulateVaulDragDismiss(sheet, seq);
+        } catch (_) {}
+      }, 140));
+
+      trackCloseTimer(setTimeout(function() {
+        if (state.closeAttemptSeq !== seq) return;
+        try {
+          if (!state.active || !isSheetOpen()) {
+            finishCloseAttempt();
+            return;
+          }
+          var closeBtn = sheet.querySelector ? sheet.querySelector('[aria-label*="close drawer" i], [aria-label*="close panel" i], [aria-label*="close sheet" i], [aria-label*="close dialog" i], [aria-label*="dismiss" i], [data-testid*="close-drawer"], [data-testid*="close-sheet"], [data-testid*="close-dialog"]') : null;
           if (closeBtn && typeof closeBtn.click === 'function') closeBtn.click();
         } catch (_) {}
-        trackCloseTimer(setTimeout(function() {
-          try {
-            if (!sheet || sheet.isConnected === false || !isSplitElementVisible(sheet)) return;
-            sheet.removeAttribute('data-ag-pt-dragging');
-            if (sheet.style) {
-              sheet.style.removeProperty('transition');
-              sheet.style.setProperty('transform', 'none', 'important');
-            }
-          } catch (_) {}
-        }, 120));
-      }, 240));
+      }, 310));
+
+      trackCloseTimer(setTimeout(finishCloseAttempt, 460));
     }
 
     var drag = null;
 
-    function startDrag(target, x, y) {
+    function cleanupStaleDrag() {
+      if (!drag) return;
+      var s = drag.sheet;
+      drag = null;
+      try {
+        if (s && s.isConnected !== false && isSplitElementVisible(s)) {
+          s.removeAttribute('data-ag-pt-dragging');
+          if (s.style) s.style.removeProperty('transition');
+          if (s.getAttribute && s.getAttribute('data-ag-pt-code-sheet') === '1') {
+            applySheetInlineBackup(s);
+          }
+        }
+      } catch (_) {}
+    }
+
+    function startDrag(target, x, y, mode, pointerId) {
+      if (state.allowingProgrammaticClose) return;
       if (!state.active || !asBool((state.lastCfg || {}).collapseCodeBlocks, false)) return;
+      if (drag && mode === 'touch' && drag.mode === 'pointer') return;
       var sheet = document.querySelector ? document.querySelector('[data-ag-pt-code-sheet="1"]') : null;
+      if (!sheet || !isSplitElementVisible(sheet)) {
+        sheet = document.querySelector ? document.querySelector('[vaul-drawer], [data-vaul-drawer]') : null;
+      }
       if (!sheet || !isSplitElementVisible(sheet) || !isInSheetHandleZone(sheet, target, x, y)) return;
-      drag = { sheet: sheet, startX: x, startY: y, lastY: y, startMs: Date.now(), engaged: false };
+      sheet.setAttribute('data-ag-pt-dragging', '1');
+      if (sheet.style) {
+        sheet.style.removeProperty('transition');
+        sheet.style.removeProperty('transform');
+      }
+      if (drag && drag.safetyTimer) clearTimeout(drag.safetyTimer);
+      drag = {
+        sheet: sheet,
+        mode: mode,
+        pointerId: pointerId,
+        startX: x,
+        startY: y,
+        lastY: y,
+        maxDy: 0,
+        startMs: Date.now(),
+        engaged: false,
+        nativeMoved: false,
+        customVisual: false,
+        safetyTimer: setTimeout(cleanupStaleDrag, 8000)
+      };
     }
 
     function moveDrag(x, y, ev) {
       if (!drag) return;
       if (!state.active) {
+        if (drag.safetyTimer) clearTimeout(drag.safetyTimer);
         drag = null;
         return;
       }
       var dx = x - drag.startX;
       var dy = y - drag.startY;
+      drag.lastY = y;
+      if (dy > drag.maxDy) drag.maxDy = dy;
+      if (!drag.customVisual && readTranslateY(drag.sheet) >= 3) {
+        drag.nativeMoved = true;
+      }
       if (!drag.engaged) {
-        if (dy >= 8 && dy > Math.abs(dx) * 1.15) {
+        if (dy >= 8 && dy > Math.abs(dx) * 1.1) {
           drag.engaged = true;
-          drag.sheet.setAttribute('data-ag-pt-dragging', '1');
-          if (drag.sheet.style) drag.sheet.style.setProperty('transition', 'none', 'important');
-        } else if (Math.abs(dx) > 12 || dy < -10) {
+        } else if (Math.abs(dx) > 16 || dy < -14) {
+          var aborted = drag;
           drag = null;
+          if (aborted.safetyTimer) clearTimeout(aborted.safetyTimer);
+          trackCloseTimer(setTimeout(function() {
+            try {
+              if (aborted.sheet && aborted.sheet.isConnected !== false && isSplitElementVisible(aborted.sheet) && !aborted.nativeMoved) {
+                aborted.sheet.removeAttribute('data-ag-pt-dragging');
+                if (aborted.sheet.getAttribute && aborted.sheet.getAttribute('data-ag-pt-code-sheet') === '1') {
+                  applySheetInlineBackup(aborted.sheet);
+                }
+              }
+            } catch (_) {}
+          }, 0));
           return;
         }
       }
       if (drag && drag.engaged) {
-        drag.lastY = y;
-        var clampedDy = dy > 0 ? dy : 0;
-        if (drag.sheet.style) {
-          drag.sheet.style.setProperty('transform', 'translate3d(0,' + Math.round(clampedDy) + 'px,0)', 'important');
+        if (!drag.nativeMoved && readTranslateY(drag.sheet) < 3) {
+          drag.customVisual = true;
+          if (drag.sheet.style) {
+            drag.sheet.style.setProperty('transition', 'none', 'important');
+            drag.sheet.style.setProperty('transform', 'translate3d(0,' + Math.round(Math.max(0, dy)) + 'px,0)', 'important');
+          }
+          try { if (ev && ev.cancelable) ev.preventDefault(); } catch (_) {}
+        } else if (!drag.customVisual) {
+          drag.nativeMoved = true;
         }
-        try { if (ev && ev.cancelable) ev.preventDefault(); } catch (_) {}
-        try { if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation(); } catch (_) {}
       }
     }
 
@@ -2250,7 +2646,7 @@ object BuiltInPlugins {
       if (!drag) return;
       var d = drag;
       drag = null;
-      if (!d.engaged) return;
+      if (d.safetyTimer) clearTimeout(d.safetyTimer);
       if (!state.active) {
         try {
           if (d.sheet) {
@@ -2266,53 +2662,91 @@ object BuiltInPlugins {
       var dy = d.lastY - d.startY;
       var dt = Math.max(1, Date.now() - d.startMs);
       var vy = dy / dt;
-      if (isCancel || !(dy >= 28 || (dy >= 14 && vy >= 0.25))) {
-        if (d.sheet.style) {
+      var shouldDismiss = (!isCancel && (dy >= 28 || (dy >= 14 && vy >= 0.25))) || (isCancel && d.engaged && d.maxDy >= 44 && dy >= 28);
+      if (!d.engaged || !shouldDismiss) {
+        if (d.customVisual && d.sheet.style) {
           d.sheet.style.setProperty('transition', 'transform 140ms ease-out', 'important');
           d.sheet.style.setProperty('transform', 'none', 'important');
+          trackCloseTimer(setTimeout(function() {
+            try {
+              if (d.sheet) {
+                d.sheet.removeAttribute('data-ag-pt-dragging');
+                if (d.sheet.style) d.sheet.style.removeProperty('transition');
+                if (d.sheet.isConnected !== false && isSplitElementVisible(d.sheet) && d.sheet.getAttribute && d.sheet.getAttribute('data-ag-pt-code-sheet') === '1') {
+                  applySheetInlineBackup(d.sheet);
+                }
+              }
+            } catch (_) {}
+          }, 160));
+        } else {
+          trackCloseTimer(setTimeout(function() {
+            try {
+              if (d.sheet && d.sheet.isConnected !== false && isSplitElementVisible(d.sheet)) {
+                d.sheet.removeAttribute('data-ag-pt-dragging');
+                if (d.sheet.getAttribute && d.sheet.getAttribute('data-ag-pt-code-sheet') === '1') {
+                  applySheetInlineBackup(d.sheet);
+                }
+              }
+            } catch (_) {}
+          }, d.nativeMoved ? 180 : 40));
         }
+        return;
+      }
+      if (d.nativeMoved) {
         trackCloseTimer(setTimeout(function() {
           try {
-            if (d.sheet) {
-              d.sheet.removeAttribute('data-ag-pt-dragging');
-              if (d.sheet.style) d.sheet.style.removeProperty('transition');
+            if (state.active && d.sheet && d.sheet.isConnected !== false && isSplitElementVisible(d.sheet) && (!d.sheet.getAttribute || d.sheet.getAttribute('data-state') !== 'closed')) {
+              triggerDrawerClose(d.sheet, { fromHandleDrag: true, forceFallback: true });
             }
           } catch (_) {}
-        }, 155));
+        }, 140));
       } else {
-        if (d.sheet.style) {
+        if (d.customVisual && d.sheet.style) {
           d.sheet.style.setProperty('transition', 'transform 140ms ease-out', 'important');
           d.sheet.style.setProperty('transform', 'translate3d(0,100%,0)', 'important');
         }
-        triggerDrawerClose(d.sheet);
+        triggerDrawerClose(d.sheet, { fromHandleDrag: true, forceFallback: true });
       }
     }
 
     function onTouchStartDrag(ev) {
       if (!ev || !ev.touches || ev.touches.length !== 1) return;
+      if (drag && drag.mode === 'pointer') return;
       var t = ev.touches[0];
-      startDrag(ev.target, t.clientX, t.clientY);
+      startDrag(ev.target, t.clientX, t.clientY, 'touch', t.identifier);
     }
     function onTouchMoveDrag(ev) {
       if (!drag || !ev || !ev.touches || !ev.touches.length) return;
+      if (drag.mode === 'pointer') {
+        if (drag.customVisual && ev.cancelable) {
+          try { ev.preventDefault(); } catch (_) {}
+        }
+        return;
+      }
       var t = ev.touches[0];
       moveDrag(t.clientX, t.clientY, ev);
     }
-    function onTouchEndDrag() { endDrag(false); }
-    function onTouchCancelDrag() { endDrag(true); }
+    function onTouchEndDrag() { if (drag && drag.mode === 'touch') endDrag(false); }
+    function onTouchCancelDrag() { if (drag && drag.mode === 'touch') endDrag(true); }
     function onPointerDownDrag(ev) {
-      if (!ev || ev.pointerType !== 'mouse' || ev.button !== 0) return;
-      startDrag(ev.target, ev.clientX, ev.clientY);
+      if (!ev) return;
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      startDrag(ev.target, ev.clientX, ev.clientY, 'pointer', ev.pointerId);
     }
     function onPointerMoveDrag(ev) {
-      if (!drag || !ev || ev.pointerType !== 'mouse') return;
+      if (!drag || drag.mode !== 'pointer' || !ev) return;
+      if (typeof drag.pointerId === 'number' && typeof ev.pointerId === 'number' && ev.pointerId !== drag.pointerId) return;
       moveDrag(ev.clientX, ev.clientY, ev);
     }
     function onPointerUpDrag(ev) {
-      if (ev && ev.pointerType === 'mouse') endDrag(false);
+      if (!drag || drag.mode !== 'pointer') return;
+      if (ev && typeof drag.pointerId === 'number' && typeof ev.pointerId === 'number' && ev.pointerId !== drag.pointerId) return;
+      endDrag(false);
     }
     function onPointerCancelDrag(ev) {
-      if (ev && ev.pointerType === 'mouse') endDrag(true);
+      if (!drag || drag.mode !== 'pointer') return;
+      if (ev && typeof drag.pointerId === 'number' && typeof ev.pointerId === 'number' && ev.pointerId !== drag.pointerId) return;
+      endDrag(true);
     }
 
     function setHandleDismissActive(enable) {

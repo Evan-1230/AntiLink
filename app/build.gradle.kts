@@ -4,14 +4,14 @@ plugins {
 }
 
 android {
-  namespace = "com.antigravity.remote.shell"
+  namespace = "io.github.evan1230.antilink"
   compileSdk = 35
   defaultConfig {
-    applicationId = "com.antigravity.remote.shell"
+    applicationId = "io.github.evan1230.antilink"
     minSdk = 33
     targetSdk = 35
-    versionCode = 1
-    versionName = "1.0.0"
+    versionCode = 25
+    versionName = "0.2.5"
   }
 
   buildTypes {
@@ -42,6 +42,48 @@ android {
 
 kotlin {
   jvmToolchain(17)
+}
+
+androidComponents {
+  onVariants { variant ->
+    variant.outputs
+      .filterIsInstance<com.android.build.api.variant.impl.VariantOutputImpl>()
+      .forEach { output ->
+        output.outputFileName.set("AntiLink-Beta.apk")
+      }
+  }
+}
+
+val apkOutputsDir = layout.buildDirectory.dir("outputs/apk")
+
+val flattenDebugApk by tasks.registering {
+  val apkRootDir = apkOutputsDir
+  mustRunAfter(
+    tasks.matching {
+      it.name in setOf("packageDebug", "createDebugApkListingFileRedirect", "assembleDebug")
+    },
+  )
+  doLast {
+    val root = apkRootDir.get().asFile
+    val debugDir = root.resolve("debug")
+    val builtApk = debugDir.resolve("AntiLink-Beta.apk")
+    if (builtApk.isFile) {
+      val destApk = root.resolve("AntiLink-Beta.apk")
+      builtApk.copyTo(destApk, overwrite = true)
+      if (destApk.isFile && destApk.length() > 0L) {
+        debugDir.deleteRecursively()
+      }
+    }
+  }
+}
+
+tasks.matching { it.name == "packageDebug" }.configureEach {
+  val debugMetaFile = apkOutputsDir.map { it.file("debug/output-metadata.json") }
+  outputs.upToDateWhen { debugMetaFile.get().asFile.isFile }
+}
+
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+  finalizedBy(flattenDebugApk)
 }
 
 dependencies {

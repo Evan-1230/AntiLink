@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Horizontal quota strip: default 4x1, strictly horizontal resize between 3x1 and 4x1 only -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:configure="com.antigravity.remote.shell.widget.QuotaWidgetConfigActivity"
+    android:configure="io.github.evan1230.antilink.widget.QuotaWidgetConfigActivity"
     android:description="@string/widget_strip_description"
     android:initialLayout="@layout/widget_quota_4x1"
     android:maxResizeHeight="60dp"

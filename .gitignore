@@ -9,6 +9,13 @@
 /captures/
 .externalNativeBuild/
 .cxx/
+python-bridge/.bridge_token
+python-bridge/__pycache__/
+*.pyc
 *.log
 hs_err_pid*.log
 replay_pid*.log
+.wrangler/
+bridge/bin/
+bridge/dist/
+relay/node_modules/

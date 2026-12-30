@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fixed 2x2 stacked quota widget (two-row wrapped percentage + reset time; resize locked) -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:configure="com.antigravity.remote.shell.widget.QuotaWidgetConfigActivity"
+    android:configure="io.github.evan1230.antilink.widget.QuotaWidgetConfigActivity"
     android:description="@string/widget_square_description"
     android:initialLayout="@layout/widget_quota_2x2"
     android:minHeight="110dp"

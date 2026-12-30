@@ -1,11 +1,11 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.InstalledPlugin
-import com.antigravity.remote.shell.plugin.BuiltInPlugins
-import com.antigravity.remote.shell.plugin.PluginWebInjector
-import com.antigravity.remote.shell.translation.TranslationPackBatchImportResult
-import com.antigravity.remote.shell.translation.TranslationPackImportResult
-import com.antigravity.remote.shell.translation.TranslationPackRepository
+import io.github.evan1230.antilink.data.InstalledPlugin
+import io.github.evan1230.antilink.plugin.BuiltInPlugins
+import io.github.evan1230.antilink.plugin.PluginWebInjector
+import io.github.evan1230.antilink.translation.TranslationPackBatchImportResult
+import io.github.evan1230.antilink.translation.TranslationPackImportResult
+import io.github.evan1230.antilink.translation.TranslationPackRepository
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

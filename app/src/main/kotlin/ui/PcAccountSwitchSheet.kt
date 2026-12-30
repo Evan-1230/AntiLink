@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -45,10 +45,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
-import com.antigravity.remote.shell.ui.theme.LiquidGlassAlertDialog
-import com.antigravity.remote.shell.ui.theme.LiquidGlassLevel
-import com.antigravity.remote.shell.ui.theme.LiquidGlassModalBottomSheet
-import com.antigravity.remote.shell.ui.theme.LiquidGlassSurface
+import io.github.evan1230.antilink.ui.theme.LiquidGlassAlertDialog
+import io.github.evan1230.antilink.ui.theme.LiquidGlassLevel
+import io.github.evan1230.antilink.ui.theme.LiquidGlassModalBottomSheet
+import io.github.evan1230.antilink.ui.theme.LiquidGlassSurface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -61,10 +61,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.data.PcAccountProfile
-import com.antigravity.remote.shell.data.TelemetrySnapshot
-import com.antigravity.remote.shell.i18n.appString
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.data.PcAccountProfile
+import io.github.evan1230.antilink.data.TelemetrySnapshot
+import io.github.evan1230.antilink.i18n.appString
 
 internal fun isPcSlotRemotelySwitchable(slot: PcAccountProfile, activeProfile: String): Boolean =
   slot.hasSnapshot || slot.name.equals(activeProfile, ignoreCase = true)

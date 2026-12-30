@@ -1,7 +1,7 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.i18n.AppLanguageRegistry
-import com.antigravity.remote.shell.i18n.AppLanguageRepository
+import io.github.evan1230.antilink.i18n.AppLanguageRegistry
+import io.github.evan1230.antilink.i18n.AppLanguageRepository
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

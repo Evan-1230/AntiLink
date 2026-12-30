@@ -1,9 +1,9 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
-import com.antigravity.remote.shell.bridge.CompanionBridgeClient
-import com.antigravity.remote.shell.bridge.RelayWebSocketClient
-import com.antigravity.remote.shell.data.PcAccountProfile
-import com.antigravity.remote.shell.data.TokenScope
+import io.github.evan1230.antilink.bridge.CompanionBridgeClient
+import io.github.evan1230.antilink.bridge.RelayWebSocketClient
+import io.github.evan1230.antilink.data.PcAccountProfile
+import io.github.evan1230.antilink.data.TokenScope
 import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred

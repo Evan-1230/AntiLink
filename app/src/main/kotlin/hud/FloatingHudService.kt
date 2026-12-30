@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.hud
+package io.github.evan1230.antilink.hud
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
@@ -42,12 +42,12 @@ import android.widget.LinearLayout
 import android.widget.TableLayout
 import android.widget.TableRow
 import android.widget.TextView
-import com.antigravity.remote.shell.MainActivity
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.data.AgentPermissionPreset
-import com.antigravity.remote.shell.i18n.AppLanguageRepository
-import com.antigravity.remote.shell.ui.theme.LiquidGlassLevel
-import com.antigravity.remote.shell.ui.theme.LiquidGlassShaderDrawable
+import io.github.evan1230.antilink.MainActivity
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.data.AgentPermissionPreset
+import io.github.evan1230.antilink.i18n.AppLanguageRepository
+import io.github.evan1230.antilink.ui.theme.LiquidGlassLevel
+import io.github.evan1230.antilink.ui.theme.LiquidGlassShaderDrawable
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

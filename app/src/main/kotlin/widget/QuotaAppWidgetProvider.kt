@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.widget
+package io.github.evan1230.antilink.widget
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -13,20 +13,20 @@ import android.os.Looper
 import android.util.Log
 import android.util.SizeF
 import android.widget.RemoteViews
-import com.antigravity.remote.shell.MainActivity
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.bridge.CompanionBridgeClient
-import com.antigravity.remote.shell.data.AccountRepository
-import com.antigravity.remote.shell.data.AccountStoreSnapshot
-import com.antigravity.remote.shell.data.LegacyBridgePrefs
-import com.antigravity.remote.shell.data.LegacyBridgePrefsRepository
-import com.antigravity.remote.shell.data.ObservedQuotaMerger
-import com.antigravity.remote.shell.data.ObservedQuotaRepository
-import com.antigravity.remote.shell.data.ObservedQuotaSnapshot
-import com.antigravity.remote.shell.data.TokenCipherException
-import com.antigravity.remote.shell.data.TokenScope
-import com.antigravity.remote.shell.i18n.AppLanguageRegistry
-import com.antigravity.remote.shell.i18n.AppLanguageRepository
+import io.github.evan1230.antilink.MainActivity
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.bridge.CompanionBridgeClient
+import io.github.evan1230.antilink.data.AccountRepository
+import io.github.evan1230.antilink.data.AccountStoreSnapshot
+import io.github.evan1230.antilink.data.LegacyBridgePrefs
+import io.github.evan1230.antilink.data.LegacyBridgePrefsRepository
+import io.github.evan1230.antilink.data.ObservedQuotaMerger
+import io.github.evan1230.antilink.data.ObservedQuotaRepository
+import io.github.evan1230.antilink.data.ObservedQuotaSnapshot
+import io.github.evan1230.antilink.data.TokenCipherException
+import io.github.evan1230.antilink.data.TokenScope
+import io.github.evan1230.antilink.i18n.AppLanguageRegistry
+import io.github.evan1230.antilink.i18n.AppLanguageRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
@@ -132,7 +132,7 @@ class QuotaAppWidgetProvider : AppWidgetProvider() {
   )
 
   companion object {
-    const val ACTION_REFRESH = "com.antigravity.remote.shell.widget.ACTION_REFRESH"
+    const val ACTION_REFRESH = "io.github.evan1230.antilink.widget.ACTION_REFRESH"
 
     private const val TAG = "QuotaAppWidgetProvider"
     private const val BROADCAST_IO_TIMEOUT_MS = 7_500L

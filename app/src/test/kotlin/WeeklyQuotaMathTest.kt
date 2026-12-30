@@ -1,10 +1,10 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.TelemetrySnapshot
-import com.antigravity.remote.shell.data.TokenFormatter
-import com.antigravity.remote.shell.data.TokenScope
-import com.antigravity.remote.shell.data.WeeklyQuotaBucketTelemetry
-import com.antigravity.remote.shell.data.WeeklyQuotaMath
+import io.github.evan1230.antilink.data.TelemetrySnapshot
+import io.github.evan1230.antilink.data.TokenFormatter
+import io.github.evan1230.antilink.data.TokenScope
+import io.github.evan1230.antilink.data.WeeklyQuotaBucketTelemetry
+import io.github.evan1230.antilink.data.WeeklyQuotaMath
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

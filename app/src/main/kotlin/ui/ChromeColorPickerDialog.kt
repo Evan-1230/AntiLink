@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -40,9 +40,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import com.antigravity.remote.shell.ui.theme.LiquidGlassDialog
-import com.antigravity.remote.shell.ui.theme.LiquidGlassLevel
-import com.antigravity.remote.shell.ui.theme.LiquidGlassSurface
+import io.github.evan1230.antilink.ui.theme.LiquidGlassDialog
+import io.github.evan1230.antilink.ui.theme.LiquidGlassLevel
+import io.github.evan1230.antilink.ui.theme.LiquidGlassSurface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -77,11 +77,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.data.ColorMath
-import com.antigravity.remote.shell.data.HsvColor
-import com.antigravity.remote.shell.data.RemoteAccount
-import com.antigravity.remote.shell.i18n.appString
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.data.ColorMath
+import io.github.evan1230.antilink.data.HsvColor
+import io.github.evan1230.antilink.data.RemoteAccount
+import io.github.evan1230.antilink.i18n.appString
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.hypot

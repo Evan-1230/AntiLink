@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.security
+package io.github.evan1230.antilink.security
 
 import android.app.Activity
 import android.app.KeyguardManager

@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -65,20 +65,20 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.data.InstalledPlugin
-import com.antigravity.remote.shell.i18n.BuiltInPluginL10n
-import com.antigravity.remote.shell.i18n.LocalAppResources
-import com.antigravity.remote.shell.i18n.appString
-import com.antigravity.remote.shell.plugin.BuiltInPlugins
-import com.antigravity.remote.shell.plugin.PowertoolsShortcut
-import com.antigravity.remote.shell.plugin.PowertoolsShortcuts
-import com.antigravity.remote.shell.ui.theme.LiquidGlassAlertDialog
-import com.antigravity.remote.shell.ui.theme.LiquidGlassLevel
-import com.antigravity.remote.shell.ui.theme.LiquidGlassModalBottomSheet
-import com.antigravity.remote.shell.ui.theme.LiquidGlassSurface
-import com.antigravity.remote.shell.ui.theme.LocalLiquidGlassConfig
-import com.antigravity.remote.shell.ui.theme.liquidGlassChrome
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.data.InstalledPlugin
+import io.github.evan1230.antilink.i18n.BuiltInPluginL10n
+import io.github.evan1230.antilink.i18n.LocalAppResources
+import io.github.evan1230.antilink.i18n.appString
+import io.github.evan1230.antilink.plugin.BuiltInPlugins
+import io.github.evan1230.antilink.plugin.PowertoolsShortcut
+import io.github.evan1230.antilink.plugin.PowertoolsShortcuts
+import io.github.evan1230.antilink.ui.theme.LiquidGlassAlertDialog
+import io.github.evan1230.antilink.ui.theme.LiquidGlassLevel
+import io.github.evan1230.antilink.ui.theme.LiquidGlassModalBottomSheet
+import io.github.evan1230.antilink.ui.theme.LiquidGlassSurface
+import io.github.evan1230.antilink.ui.theme.LocalLiquidGlassConfig
+import io.github.evan1230.antilink.ui.theme.liquidGlassChrome
 import kotlin.math.roundToInt
 
 @Composable

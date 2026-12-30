@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.data
+package io.github.evan1230.antilink.data
 
 import android.content.Context
 import android.os.Handler
@@ -7,8 +7,8 @@ import android.util.Log
 import androidx.annotation.WorkerThread
 import androidx.webkit.ProfileStore
 import androidx.webkit.WebViewFeature
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.i18n.AppLanguageRepository
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.i18n.AppLanguageRepository
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject

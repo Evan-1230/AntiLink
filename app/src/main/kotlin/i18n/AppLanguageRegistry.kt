@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.i18n
+package io.github.evan1230.antilink.i18n
 
 import java.util.Locale
 

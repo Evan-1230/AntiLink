@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui.theme
+package io.github.evan1230.antilink.ui.theme
 
 import android.content.Context
 import android.graphics.Canvas
@@ -80,7 +80,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
-import com.antigravity.remote.shell.data.InstalledPlugin
+import io.github.evan1230.antilink.data.InstalledPlugin
 import kotlinx.coroutines.CancellationException
 import kotlin.math.min
 import kotlin.math.roundToInt

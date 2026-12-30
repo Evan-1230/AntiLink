@@ -747,7 +747,7 @@
     <string name="tutorial_rail_perms">權限控制</string>
     <string name="tutorial_title_perms">AI 權限模式切換與生物辨識防護</string>
     <string name="tutorial_sub_perms">即時檢視與切換 Request Review / Default / Auto / Turbo 模式</string>
-    <string name="tutorial_caption_perms">權限膠囊預設固定於對話輸入框右上方，隨時檢視或切換電腦端執行安全性；遇到提示橫幅或提問卡片時會自動上移避讓。</string>
+    <string name="tutorial_caption_perms">權限膠囊（可於權限設定開啟）固定於對話輸入框右上方，隨時檢視或切換電腦端執行安全性；遇到提示橫幅或提問卡片時會自動上移避讓。</string>
     <string name="tutorial_body_perms">1. 在對話輸入框右上方（可在權限設定中開關）或懸浮球快看卡點選權限膠囊，即可檢視電腦端目前 Agent 執行權限。\n2. 切換至高風險全自動（Turbo）模式時，預設會強制經過雙重風險確認與 Android 生物辨識驗證（亦可於設定微調）。\n3. 需於電腦端 AntiLink Bridge 勾選「允許手機遠端切換權限模式」，手機端的操作才會寫入電腦端狀態。\n4. 遇到斷線提示橫幅或提問卡片時，膠囊會自動上移避讓不遮擋畫面內容。</string>
     <string name="tutorial_tip_perms">未開啟權限膠囊時，輸入框右上方的「眼睛檢視本機檔案按鈕」仍會保持固定顯示；Python Bridge 模式不支援遠端權限控制。</string>
 

@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.widget
+package io.github.evan1230.antilink.widget
 
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider

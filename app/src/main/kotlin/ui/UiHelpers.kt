@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
 import android.app.Activity
 import android.content.ActivityNotFoundException

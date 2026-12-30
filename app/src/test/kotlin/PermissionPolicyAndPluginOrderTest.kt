@@ -1,20 +1,22 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.AgentPermissionPreset
-import com.antigravity.remote.shell.data.BiometricPolicyEvaluator
-import com.antigravity.remote.shell.data.InstalledPlugin
-import com.antigravity.remote.shell.data.PermissionControlPrefs
-import com.antigravity.remote.shell.data.PermissionControlPrefsRepository
-import com.antigravity.remote.shell.data.PluginOverlayType
-import com.antigravity.remote.shell.data.QuotaBurnAnalytics
-import com.antigravity.remote.shell.data.RemoteSurfaceKind
-import com.antigravity.remote.shell.data.WeeklyQuotaBucketTelemetry
-import com.antigravity.remote.shell.hud.FloatingHudLayoutMath
-import com.antigravity.remote.shell.hud.FloatingHudSnapshot
-import com.antigravity.remote.shell.hud.FloatingHudStateStore
-import com.antigravity.remote.shell.plugin.BuiltInPlugins
-import com.antigravity.remote.shell.plugin.PluginRepository
-import com.antigravity.remote.shell.plugin.PluginWebInjector
+import io.github.evan1230.antilink.data.AgentPermissionPreset
+import io.github.evan1230.antilink.data.BiometricPolicyEvaluator
+import io.github.evan1230.antilink.data.InstalledPlugin
+import io.github.evan1230.antilink.data.PermissionControlPrefs
+import io.github.evan1230.antilink.data.PermissionControlPrefsRepository
+import io.github.evan1230.antilink.data.PluginOverlayType
+import io.github.evan1230.antilink.data.QuotaBurnAnalytics
+import io.github.evan1230.antilink.data.RemoteSurfaceKind
+import io.github.evan1230.antilink.data.TelemetrySnapshot
+import io.github.evan1230.antilink.data.WeeklyQuotaBucketTelemetry
+import io.github.evan1230.antilink.hud.FloatingHudLayoutMath
+import io.github.evan1230.antilink.hud.FloatingHudSnapshot
+import io.github.evan1230.antilink.hud.FloatingHudStateStore
+import io.github.evan1230.antilink.plugin.AntigravityHostJsBridge
+import io.github.evan1230.antilink.plugin.BuiltInPlugins
+import io.github.evan1230.antilink.plugin.PluginRepository
+import io.github.evan1230.antilink.plugin.PluginWebInjector
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -259,17 +261,18 @@ class PermissionPolicyAndPluginOrderTest {
     val dir = Files.createTempDirectory("perm-prefs-test").toFile()
     try {
       val repo = PermissionControlPrefsRepository(dir)
+      assertFalse(PermissionControlPrefs().injectComposerPill)
       assertEquals(PermissionControlPrefs(), repo.load())
       repo.save(
         PermissionControlPrefs(
           enabled = false,
-          injectComposerPill = false,
+          injectComposerPill = true,
           turboSkipBiometric = true,
         ),
       )
       val reloaded = PermissionControlPrefsRepository(dir).load()
       assertFalse(reloaded.enabled)
-      assertFalse(reloaded.injectComposerPill)
+      assertTrue(reloaded.injectComposerPill)
       assertTrue(reloaded.turboSkipBiometric)
 
       // Corrupt / truncated / wrong-root JSON recovery + backup
@@ -860,5 +863,145 @@ class PermissionPolicyAndPluginOrderTest {
     val appEl = appNodes.item(0) as Element
     val allowBackup = appEl.getAttributeNS(androidNs, "allowBackup").ifBlank { appEl.getAttribute("android:allowBackup") }
     assertEquals("false", allowBackup)
+  }
+
+  @Test
+  fun reportWebOverlayStateEnforcesTokenSafeModeTransitionsAndReset() {
+    var safeModeFlag = false
+    val received = mutableListOf<Boolean>()
+    val bridge = AntigravityHostJsBridge(
+      stateProvider = {
+        AntigravityHostJsBridge.BridgeHostState(
+          accountLabel = "Primary",
+          safeMode = safeModeFlag,
+          plugins = emptyList(),
+          telemetry = TelemetrySnapshot(),
+        )
+      },
+      onLog = { _, _, _ -> },
+    )
+    bridge.onWebOverlayStateChanged = { received += it }
+    val tok = bridge.hostSessionToken
+
+    // Forged / empty token rejected
+    bridge.reportWebOverlayState(true, "")
+    bridge.reportWebOverlayState(true, "forged-token")
+    assertTrue(received.isEmpty())
+
+    // Safe mode suppresses reports
+    safeModeFlag = true
+    bridge.reportWebOverlayState(true, tok)
+    assertTrue(received.isEmpty())
+
+    // Transitions true -> false -> true delivered promptly; duplicates suppressed
+    safeModeFlag = false
+    bridge.reportWebOverlayState(true, tok)
+    bridge.reportWebOverlayState(true, tok)
+    bridge.reportWebOverlayState(false, tok)
+    bridge.reportWebOverlayState(false, tok)
+    assertEquals(listOf(true, false), received)
+
+    // Reassigning callback resets dedup cache so a fresh WebView can report the same state again
+    val received2 = mutableListOf<Boolean>()
+    bridge.onWebOverlayStateChanged = { received2 += it }
+    bridge.reportWebOverlayState(false, tok)
+    assertEquals(listOf(false), received2)
+  }
+
+  @Test
+  fun documentStartBootstrapExposesOverlayDismissalAndRouteOrphanCleanup() {
+    val bootstrap = PluginWebInjector.buildDocumentStartBootstrap(hostToken = "tok-overlay-check")
+    val (executableJs, codeWithoutStrings) = stripCommentsAndValidateJs(bootstrap, "OverlayDismissBootstrap")
+    assertTrue(executableJs.contains("window.__agHasOpenWebOverlay"))
+    assertTrue(executableJs.contains("window.__agTryDismissWebOverlay"))
+    assertTrue(executableJs.contains("window.__agOnRouteChangedDismissDrawers"))
+    assertTrue(executableJs.contains("window.AntigravityHost.reportWebOverlayState"))
+    assertTrue(executableJs.contains("ptIsOrphanedBlankDrawer"))
+    assertTrue(executableJs.contains("ptForceHideOrphanDrawer"))
+    assertTrue(executableJs.contains("ptSimulateVaulDragDismiss"))
+    assertTrue(executableJs.contains("ptIsVisuallyHiddenNode"))
+    assertTrue(executableJs.contains("ptReviveReusedHiddenDrawers"))
+    assertTrue(executableJs.contains("ptScheduleOrphanDrawerSweep"))
+    assertTrue(executableJs.contains("ptReadTranslateY"))
+    assertTrue(executableJs.contains("ptFindExplicitDrawerCloseButton"))
+    assertTrue(executableJs.contains("ptFindActiveHeaderPanelToggle"))
+    assertTrue(executableJs.contains("nativePermExists"))
+    val closeFnStart = bootstrap.indexOf("function ptFindExplicitDrawerCloseButton(")
+    assertTrue(closeFnStart >= 0)
+    val closeFnBody = bootstrap.substring(closeFnStart, bootstrap.indexOf("function ptFindActiveHeaderPanelToggle(", closeFnStart))
+    assertFalse("Must not click generic close aria-label (breaks file tabs)", closeFnBody.contains("""[aria-label*="close" i]"""))
+    assertFalse(codeWithoutStrings.contains("eval("))
+    assertFalse(codeWithoutStrings.contains("innerHTML"))
+
+    val payloads = PluginWebInjector.buildApplyPayloads(
+      currentUrl = "https://antigravity.google.com/app",
+      plugins = emptyList(),
+      safeMode = false,
+      hostToken = "tok-lg-sync",
+    )
+    assertTrue(payloads.isNotEmpty())
+    assertTrue(payloads.first().contains("window.__agSyncLiquidGlassRuntime()"))
+  }
+
+  @Test
+  fun documentStartBootstrapGuardsAuthHostEarlyAndHandlesPostDomReadyInit() {
+    val bootstrap = PluginWebInjector.buildDocumentStartBootstrap(hostToken = "tok-early-guard")
+    val (executableJs, _) = stripCommentsAndValidateJs(bootstrap, "EarlyAuthGuardBootstrap")
+    val authCheckIdx = executableJs.indexOf("if (isExcludedAuthHost()) return;")
+    val hookedSetIdx = executableJs.indexOf("window.__agDocStartHooked = true;")
+    val attachShadowIdx = executableJs.indexOf("Element.prototype.attachShadow = function")
+    assertTrue("Auth host check must exist", authCheckIdx >= 0)
+    assertTrue("DocStart latch must be set", hookedSetIdx >= 0)
+    assertTrue("attachShadow patch must exist", attachShadowIdx >= 0)
+    assertTrue("Auth host check must run BEFORE setting __agDocStartHooked", authCheckIdx < hookedSetIdx)
+    assertTrue("Auth host check must run BEFORE patching attachShadow", authCheckIdx < attachShadowIdx)
+    assertTrue(executableJs.contains("document.readyState === 'interactive'"))
+    assertTrue(executableJs.contains("document.readyState === 'complete'"))
+    assertTrue(executableJs.contains("DocStart bootstrap failed:"))
+    assertTrue(executableJs.contains("Permission UI sync failed:"))
+    assertTrue(executableJs.contains("Liquid Glass sync failed:"))
+    assertTrue(executableJs.contains("Powertools sync failed:"))
+    assertTrue(executableJs.contains("applyStyleNonce"))
+    assertTrue(executableJs.contains("__agReadHostRuntimeState"))
+    assertTrue(executableJs.contains("readHostRuntimeState failed:"))
+    assertTrue(executableJs.contains("data-ag-lg-topbar"))
+    assertTrue(executableJs.contains("lgTagTopBars"))
+    assertTrue(executableJs.contains("lgState.observer"))
+    assertFalse(executableJs.contains("__agCspViolations"))
+    assertFalse(executableJs.contains("__agPermDiag"))
+    assertFalse(executableJs.contains("reportSubframeXray"))
+
+    val payloads = PluginWebInjector.buildApplyPayloads(
+      currentUrl = "https://antigravity.google.com/app",
+      plugins = emptyList(),
+      safeMode = false,
+      hostToken = "tok-nonce-check",
+    )
+    assertTrue(payloads.first().contains("window.__agApplyStyleNonce(node)"))
+
+    val ptJs = io.github.evan1230.antilink.plugin.BuiltInPlugins.agyPowertoolsMobile().js
+    assertTrue(ptJs.contains("window.__agApplyStyleNonce(styleEl)"))
+    assertTrue(ptJs.contains("style[nonce], script[nonce], link[nonce]"))
+
+    // Cross-origin workspace iframe support guarded by ancestorOrigins / allowedOriginRules
+    val customBoot = PluginWebInjector.buildDocumentStartBootstrap(
+      hostToken = "tok-custom-origin",
+      allowedOriginRules = setOf("https://custom.example.com"),
+    )
+    val (customExec, _) = stripCommentsAndValidateJs(customBoot, "CustomOriginFrameGuardBootstrap")
+    assertTrue(customExec.contains("function isAllowedTopOrigin("))
+    assertTrue(customExec.contains("function isAllowedFrameContext("))
+    assertTrue(customExec.contains("if (!isAllowedFrameContext()) return;"))
+    assertTrue(customExec.contains("location.ancestorOrigins"))
+    assertTrue(customExec.contains("__ag_try_dismiss_overlay__"))
+    assertTrue(customExec.contains("__ag_child_overlay_state__"))
+    assertFalse(customExec.contains("Web X-Ray (subframe-"))
+    assertTrue(customExec.contains(""""https://custom.example.com""""))
+    assertFalse(customExec.contains("""antigravity\.google"""))
+
+    val customAuthCheckIdx = customExec.indexOf("if (isExcludedAuthHost()) return;")
+    val customFrameCheckIdx = customExec.indexOf("if (!isAllowedFrameContext()) return;")
+    val customShadowIdx = customExec.indexOf("Element.prototype.attachShadow = function")
+    assertTrue(customAuthCheckIdx >= 0 && customFrameCheckIdx > customAuthCheckIdx && customShadowIdx > customFrameCheckIdx)
   }
 }

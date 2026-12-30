@@ -1,12 +1,12 @@
-package com.antigravity.remote.shell.qr
+package io.github.evan1230.antilink.qr
 
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.camera.core.ImageProxy
-import com.antigravity.remote.shell.data.PairingPayload
-import com.antigravity.remote.shell.data.PairingUriParser
+import io.github.evan1230.antilink.data.PairingPayload
+import io.github.evan1230.antilink.data.PairingUriParser
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.DecodeHintType

@@ -1,12 +1,12 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.bridge.CompanionBridgeClient
-import com.antigravity.remote.shell.data.TokenScope
-import com.antigravity.remote.shell.widget.QuotaWidgetCache
-import com.antigravity.remote.shell.widget.QuotaWidgetConfig
-import com.antigravity.remote.shell.widget.QuotaWidgetLayoutMode
-import com.antigravity.remote.shell.widget.QuotaWidgetSnapshot
-import com.antigravity.remote.shell.widget.QuotaWidgetWindowMode
+import io.github.evan1230.antilink.bridge.CompanionBridgeClient
+import io.github.evan1230.antilink.data.TokenScope
+import io.github.evan1230.antilink.widget.QuotaWidgetCache
+import io.github.evan1230.antilink.widget.QuotaWidgetConfig
+import io.github.evan1230.antilink.widget.QuotaWidgetLayoutMode
+import io.github.evan1230.antilink.widget.QuotaWidgetSnapshot
+import io.github.evan1230.antilink.widget.QuotaWidgetWindowMode
 import org.json.JSONException
 import org.json.JSONObject
 import org.junit.Assert.assertEquals

@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
 import android.content.pm.PackageManager
 import android.widget.Toast
@@ -112,14 +112,14 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.i18n.BuiltInPluginL10n
-import com.antigravity.remote.shell.i18n.LocalAppResources
-import com.antigravity.remote.shell.i18n.appString
-import com.antigravity.remote.shell.ui.theme.LiquidGlassAlertDialog
-import com.antigravity.remote.shell.ui.theme.LiquidGlassLevel
-import com.antigravity.remote.shell.ui.theme.LiquidGlassSurface
-import com.antigravity.remote.shell.ui.theme.liquidGlassBackdropBlur
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.i18n.BuiltInPluginL10n
+import io.github.evan1230.antilink.i18n.LocalAppResources
+import io.github.evan1230.antilink.i18n.appString
+import io.github.evan1230.antilink.ui.theme.LiquidGlassAlertDialog
+import io.github.evan1230.antilink.ui.theme.LiquidGlassLevel
+import io.github.evan1230.antilink.ui.theme.LiquidGlassSurface
+import io.github.evan1230.antilink.ui.theme.liquidGlassBackdropBlur
 
 private val MIN_REF_CARD_HEIGHT = 176.dp
 private const val LICENSE_KEY_PROJECT = "__project__"
@@ -437,7 +437,7 @@ fun MoreHubScreen(
           BuiltInPluginL10n.languageShortLabel(
             appLanguageTag,
             res,
-            com.antigravity.remote.shell.i18n.AppLanguageRepository.readTrueSystemLocale(context),
+            io.github.evan1230.antilink.i18n.AppLanguageRepository.readTrueSystemLocale(context),
           )
         }
         Scaffold(

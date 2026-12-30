@@ -1,23 +1,23 @@
-package com.antigravity.remote.shell.i18n
+package io.github.evan1230.antilink.i18n
 
 import android.content.res.Resources
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.bridge.BridgeDiscoverySource
-import com.antigravity.remote.shell.bridge.DiscoveredBridge
-import com.antigravity.remote.shell.data.PluginCategory
-import com.antigravity.remote.shell.data.PluginI18nLocaleEntry
-import com.antigravity.remote.shell.data.PluginManifest
-import com.antigravity.remote.shell.data.PluginPermission
-import com.antigravity.remote.shell.data.PluginSettingActionSpec
-import com.antigravity.remote.shell.data.PluginSettingSpec
-import com.antigravity.remote.shell.data.TokenScope
-import com.antigravity.remote.shell.plugin.BuiltInPlugins
-import com.antigravity.remote.shell.plugin.ManifestErrorCode
-import com.antigravity.remote.shell.plugin.ManifestValidationError
-import com.antigravity.remote.shell.qr.QrRouteError
-import com.antigravity.remote.shell.qr.QrRouteOutcome
-import com.antigravity.remote.shell.translation.TranslationPackMeta
-import com.antigravity.remote.shell.translation.TranslationPackRepository
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.bridge.BridgeDiscoverySource
+import io.github.evan1230.antilink.bridge.DiscoveredBridge
+import io.github.evan1230.antilink.data.PluginCategory
+import io.github.evan1230.antilink.data.PluginI18nLocaleEntry
+import io.github.evan1230.antilink.data.PluginManifest
+import io.github.evan1230.antilink.data.PluginPermission
+import io.github.evan1230.antilink.data.PluginSettingActionSpec
+import io.github.evan1230.antilink.data.PluginSettingSpec
+import io.github.evan1230.antilink.data.TokenScope
+import io.github.evan1230.antilink.plugin.BuiltInPlugins
+import io.github.evan1230.antilink.plugin.ManifestErrorCode
+import io.github.evan1230.antilink.plugin.ManifestValidationError
+import io.github.evan1230.antilink.qr.QrRouteError
+import io.github.evan1230.antilink.qr.QrRouteOutcome
+import io.github.evan1230.antilink.translation.TranslationPackMeta
+import io.github.evan1230.antilink.translation.TranslationPackRepository
 
 object BuiltInPluginL10n {
   fun categoryLabel(category: PluginCategory, res: Resources): String = when (category) {
@@ -199,21 +199,21 @@ object BuiltInPluginL10n {
       else -> spec.label
     }
     pluginId == BuiltInPlugins.ID_AGY_POWERTOOLS -> when (spec.key) {
-      com.antigravity.remote.shell.plugin.PowertoolsShortcuts.SETTING_COMPACT_LAYOUT ->
+      io.github.evan1230.antilink.plugin.PowertoolsShortcuts.SETTING_COMPACT_LAYOUT ->
         res.getString(R.string.builtin_powertools_set_compact)
-      com.antigravity.remote.shell.plugin.PowertoolsShortcuts.SETTING_FONT_SCALE ->
+      io.github.evan1230.antilink.plugin.PowertoolsShortcuts.SETTING_FONT_SCALE ->
         res.getString(R.string.builtin_powertools_set_font_scale)
-      com.antigravity.remote.shell.plugin.PowertoolsShortcuts.SETTING_CODE_FONT_SCALE ->
+      io.github.evan1230.antilink.plugin.PowertoolsShortcuts.SETTING_CODE_FONT_SCALE ->
         res.getString(R.string.builtin_powertools_set_code_scale)
-      com.antigravity.remote.shell.plugin.PowertoolsShortcuts.SETTING_AUTO_COLLAPSE_STAGES ->
+      io.github.evan1230.antilink.plugin.PowertoolsShortcuts.SETTING_AUTO_COLLAPSE_STAGES ->
         res.getString(R.string.builtin_powertools_set_auto_collapse)
-      com.antigravity.remote.shell.plugin.PowertoolsShortcuts.SETTING_COLLAPSE_CODE_BLOCKS ->
+      io.github.evan1230.antilink.plugin.PowertoolsShortcuts.SETTING_COLLAPSE_CODE_BLOCKS ->
         res.getString(R.string.builtin_powertools_set_collapse_code)
-      com.antigravity.remote.shell.plugin.PowertoolsShortcuts.SETTING_KEYBOARD_BAR_ENABLED ->
+      io.github.evan1230.antilink.plugin.PowertoolsShortcuts.SETTING_KEYBOARD_BAR_ENABLED ->
         res.getString(R.string.builtin_powertools_set_kbd_bar)
-      com.antigravity.remote.shell.plugin.PowertoolsShortcuts.SETTING_AUTO_APPEND_SPACE ->
+      io.github.evan1230.antilink.plugin.PowertoolsShortcuts.SETTING_AUTO_APPEND_SPACE ->
         res.getString(R.string.builtin_powertools_set_auto_space)
-      com.antigravity.remote.shell.plugin.PowertoolsShortcuts.SETTING_SHORTCUTS_JSON ->
+      io.github.evan1230.antilink.plugin.PowertoolsShortcuts.SETTING_SHORTCUTS_JSON ->
         res.getString(R.string.builtin_powertools_set_shortcuts)
       else -> spec.label
     }

@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui.theme
+package io.github.evan1230.antilink.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

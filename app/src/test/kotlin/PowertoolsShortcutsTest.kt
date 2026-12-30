@@ -1,12 +1,12 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.PluginCategory
-import com.antigravity.remote.shell.plugin.BuiltInPlugins
-import com.antigravity.remote.shell.plugin.PluginManifestCodec
-import com.antigravity.remote.shell.plugin.PluginRepository
-import com.antigravity.remote.shell.plugin.PluginWebInjector
-import com.antigravity.remote.shell.plugin.PowertoolsShortcut
-import com.antigravity.remote.shell.plugin.PowertoolsShortcuts
+import io.github.evan1230.antilink.data.PluginCategory
+import io.github.evan1230.antilink.plugin.BuiltInPlugins
+import io.github.evan1230.antilink.plugin.PluginManifestCodec
+import io.github.evan1230.antilink.plugin.PluginRepository
+import io.github.evan1230.antilink.plugin.PluginWebInjector
+import io.github.evan1230.antilink.plugin.PowertoolsShortcut
+import io.github.evan1230.antilink.plugin.PowertoolsShortcuts
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -308,6 +308,38 @@ class PowertoolsShortcutsTest {
     assertTrue(fallbackJs.contains("if (isInteractivePromptOrApprovalContainer(sc)) continue;"))
     assertTrue(fallbackJs.contains("var isPromptContainer = isInteractivePromptOrApprovalContainer(el);"))
     assertTrue(fallbackJs.contains("if (target && isInsideInteractivePromptOrApproval(target)) return;"))
+
+    // Editor/diff/file-tab drawers must not be falsely flagged as approval prompts, and inline style re-sync must catch external overwrites
+    assertTrue(bootstrap.contains("function ptHasStrongEditorOrFileTabShell("))
+    assertTrue(bootstrap.contains("function ptIsExplicitOverlayShell("))
+    assertTrue(bootstrap.contains("function ptIsChatFeedContainer("))
+    assertTrue(bootstrap.contains("var recentApply = ptCtrl.lastSplitAppliedMs && (Date.now() - ptCtrl.lastSplitAppliedMs < 80);"))
+    assertTrue(bootstrap.contains("sheet.style.setProperty('box-sizing', 'border-box', 'important');"))
+    assertTrue(bootstrap.contains("diff-view"))
+    assertTrue(bootstrap.contains("[role=\"code\"]"))
+    assertFalse(bootstrap.contains("[data-vaul-drawer-wrapper]"))
+
+    assertTrue(fallbackJs.contains("function hasStrongEditorOrFileTabShell("))
+    assertTrue(fallbackJs.contains("function isExplicitOverlayShell("))
+    assertTrue(fallbackJs.contains("function isChatFeedContainer("))
+    assertTrue(fallbackJs.contains("diff-view"))
+    assertTrue(fallbackJs.contains("[role=\"code\"]"))
+    assertFalse(fallbackJs.contains("[data-vaul-drawer-wrapper]"))
+
+    // Handle drag-down cooperation, blank-drawer sr-only detection, reuse revival, and close sequencing
+    assertTrue(bootstrap.contains("function ptIsVisuallyHiddenNode("))
+    assertTrue(bootstrap.contains("function ptReadTranslateY("))
+    assertTrue(bootstrap.contains("function ptReviveReusedHiddenDrawers("))
+    assertTrue(bootstrap.contains("function ptScheduleOrphanDrawerSweep("))
+    assertTrue(bootstrap.contains("closeAttemptSeq"))
+    assertTrue(bootstrap.contains("touch-action: none !important"))
+    assertTrue(bootstrap.contains("__ag_route_changed__"))
+    assertTrue(bootstrap.contains("__agChildDismissState"))
+    assertTrue(bootstrap.contains("forceFallback"))
+    assertTrue(fallbackJs.contains("function readTranslateY("))
+    assertTrue(fallbackJs.contains("closeAttemptSeq"))
+    assertTrue(fallbackJs.contains("touch-action: none !important"))
+    assertTrue(fallbackJs.contains("forceFallback"))
   }
 
   @Test
@@ -447,5 +479,23 @@ class PowertoolsShortcutsTest {
     val resetParsed = PowertoolsShortcuts.parse(resetPt.settingString(PowertoolsShortcuts.SETTING_SHORTCUTS_JSON))
     assertEquals("審查修改", resetParsed[5].label)
     assertEquals("補齊測試", resetParsed[6].label)
+  }
+
+  @Test
+  fun bootstrapReappliesPowertoolsOnLateSpaMountAndSyncsFromBasePayload() {
+    val bootstrap = PluginWebInjector.buildDocumentStartBootstrap("tok")
+    assertTrue(bootstrap.contains("observedRoot: null"))
+    assertTrue(bootstrap.contains("ptCtrl.observedRoot !== obsTarget"))
+    assertTrue(bootstrap.contains("ptCtrl.lastCssPair"))
+    assertTrue(bootstrap.contains("var mainDelays = [200, 1000];"))
+    assertFalse(bootstrap.contains("if (cfgChanged) {\n        var cssPair = ptBuildCssPair(cfg);"))
+
+    val payloads = PluginWebInjector.buildApplyPayloads(
+      currentUrl = "https://antigravity.google.com/chat",
+      plugins = emptyList(),
+      safeMode = false,
+      hostToken = "tok",
+    )
+    assertTrue(payloads.first().contains("window.__agSyncPowertoolsRuntime()"))
   }
 }

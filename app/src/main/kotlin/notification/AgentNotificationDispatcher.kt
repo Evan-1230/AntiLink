@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.notification
+package io.github.evan1230.antilink.notification
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,9 +7,9 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.antigravity.remote.shell.MainActivity
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.i18n.AppLanguageRepository
+import io.github.evan1230.antilink.MainActivity
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.i18n.AppLanguageRepository
 import java.util.concurrent.atomic.AtomicInteger
 
 object AgentNotificationDispatcher {

@@ -1,9 +1,9 @@
-package com.antigravity.remote.shell.plugin
+package io.github.evan1230.antilink.plugin
 
 import android.content.Context
 import androidx.annotation.WorkerThread
-import com.antigravity.remote.shell.data.AtomicJsonStore
-import com.antigravity.remote.shell.data.DiskReadResult
+import io.github.evan1230.antilink.data.AtomicJsonStore
+import io.github.evan1230.antilink.data.DiskReadResult
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.File

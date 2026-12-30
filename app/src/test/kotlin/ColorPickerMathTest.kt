@@ -1,7 +1,7 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.ColorMath
-import com.antigravity.remote.shell.data.RgbColor
+import io.github.evan1230.antilink.data.ColorMath
+import io.github.evan1230.antilink.data.RgbColor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.data
+package io.github.evan1230.antilink.data
 
 import java.text.BreakIterator
 import kotlin.math.max

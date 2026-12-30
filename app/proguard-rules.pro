@@ -1,4 +1,4 @@
-# ProGuard / R8 rules for AntiLink Android (com.antigravity.remote.shell)
+# ProGuard / R8 rules for AntiLink Android (io.github.evan1230.antilink)
 # Prepared for v1.0.0 release hardening when isMinifyEnabled = true and isShrinkResources = true
 # are enabled in app/build.gradle.kts after full R8 + device smoke testing.
 
@@ -26,13 +26,13 @@
     @android.webkit.JavascriptInterface <methods>;
 }
 
--keep class com.antigravity.remote.shell.plugin.AntigravityHostJsBridge {
+-keep class io.github.evan1230.antilink.plugin.AntigravityHostJsBridge {
     @android.webkit.JavascriptInterface <methods>;
     public *;
 }
--keep class com.antigravity.remote.shell.plugin.AntigravityHostJsBridge$BridgeHostState { *; }
+-keep class io.github.evan1230.antilink.plugin.AntigravityHostJsBridge$BridgeHostState { *; }
 
--keep class com.antigravity.remote.shell.plugin.PluginPanelJsBridge {
+-keep class io.github.evan1230.antilink.plugin.PluginPanelJsBridge {
     @android.webkit.JavascriptInterface <methods>;
     public *;
 }
@@ -40,10 +40,10 @@
 # ---------------------------------------------------------------------------
 # Android Entry Points & App Widgets
 # ---------------------------------------------------------------------------
--keep class com.antigravity.remote.shell.MainActivity { *; }
--keep class com.antigravity.remote.shell.widget.QuotaWidgetConfigActivity { *; }
--keep class com.antigravity.remote.shell.widget.QuotaAppWidgetProvider { *; }
--keep class com.antigravity.remote.shell.widget.QuotaSquareAppWidgetProvider { *; }
+-keep class io.github.evan1230.antilink.MainActivity { *; }
+-keep class io.github.evan1230.antilink.widget.QuotaWidgetConfigActivity { *; }
+-keep class io.github.evan1230.antilink.widget.QuotaAppWidgetProvider { *; }
+-keep class io.github.evan1230.antilink.widget.QuotaSquareAppWidgetProvider { *; }
 
 -keep public class * extends android.appwidget.AppWidgetProvider {
     public <init>();
@@ -67,7 +67,7 @@
     public <init>();
     public <init>(android.app.Application);
 }
--keep class com.antigravity.remote.shell.ui.ShellViewModel {
+-keep class io.github.evan1230.antilink.ui.ShellViewModel {
     public <init>(android.app.Application);
 }
 
@@ -91,76 +91,76 @@
 # ---------------------------------------------------------------------------
 # Enums & Data / JSON / State Models (reflection & serialization safety)
 # ---------------------------------------------------------------------------
--keepclassmembers enum com.antigravity.remote.shell.** {
+-keepclassmembers enum io.github.evan1230.antilink.** {
     public static **[] values();
     public static ** valueOf(java.lang.String);
 }
 
 # Core data, account, quota, permission, sidecar, and bridge wire models
--keep class com.antigravity.remote.shell.data.** { *; }
+-keep class io.github.evan1230.antilink.data.** { *; }
 
--keep class com.antigravity.remote.shell.bridge.BridgeTransportKind { *; }
--keep class com.antigravity.remote.shell.bridge.BridgeHealthResult { *; }
--keep class com.antigravity.remote.shell.bridge.BridgeDiscoverySource { *; }
--keep class com.antigravity.remote.shell.bridge.DiscoveredBridge { *; }
--keep class com.antigravity.remote.shell.bridge.BridgePairResult { *; }
--keep class com.antigravity.remote.shell.bridge.BridgeResolvedEndpoint { *; }
--keep class com.antigravity.remote.shell.bridge.BridgeWakeResult { *; }
--keep class com.antigravity.remote.shell.bridge.PcAccountCommandResult { *; }
--keep class com.antigravity.remote.shell.bridge.PermissionCommandResult { *; }
+-keep class io.github.evan1230.antilink.bridge.BridgeTransportKind { *; }
+-keep class io.github.evan1230.antilink.bridge.BridgeHealthResult { *; }
+-keep class io.github.evan1230.antilink.bridge.BridgeDiscoverySource { *; }
+-keep class io.github.evan1230.antilink.bridge.DiscoveredBridge { *; }
+-keep class io.github.evan1230.antilink.bridge.BridgePairResult { *; }
+-keep class io.github.evan1230.antilink.bridge.BridgeResolvedEndpoint { *; }
+-keep class io.github.evan1230.antilink.bridge.BridgeWakeResult { *; }
+-keep class io.github.evan1230.antilink.bridge.PcAccountCommandResult { *; }
+-keep class io.github.evan1230.antilink.bridge.PermissionCommandResult { *; }
 
 # Plugin manifest, storage, and declarative UI DSL models
--keep class com.antigravity.remote.shell.plugin.PluginUiButton { *; }
--keep class com.antigravity.remote.shell.plugin.PluginUiBlock** { *; }
--keep class com.antigravity.remote.shell.plugin.CustomPullCardModel { *; }
--keep class com.antigravity.remote.shell.plugin.CustomStatusBarSlotModel { *; }
--keep class com.antigravity.remote.shell.plugin.CustomHudMetricModel { *; }
--keep class com.antigravity.remote.shell.plugin.PluginActionDispatchEvent { *; }
--keep class com.antigravity.remote.shell.plugin.ManifestErrorCode { *; }
--keep class com.antigravity.remote.shell.plugin.ManifestValidationError { *; }
--keep class com.antigravity.remote.shell.plugin.ManifestParseResult** { *; }
--keep class com.antigravity.remote.shell.plugin.PluginStoreSnapshot { *; }
--keep class com.antigravity.remote.shell.plugin.PluginImportResult** { *; }
--keep class com.antigravity.remote.shell.plugin.PowertoolsShortcut { *; }
+-keep class io.github.evan1230.antilink.plugin.PluginUiButton { *; }
+-keep class io.github.evan1230.antilink.plugin.PluginUiBlock** { *; }
+-keep class io.github.evan1230.antilink.plugin.CustomPullCardModel { *; }
+-keep class io.github.evan1230.antilink.plugin.CustomStatusBarSlotModel { *; }
+-keep class io.github.evan1230.antilink.plugin.CustomHudMetricModel { *; }
+-keep class io.github.evan1230.antilink.plugin.PluginActionDispatchEvent { *; }
+-keep class io.github.evan1230.antilink.plugin.ManifestErrorCode { *; }
+-keep class io.github.evan1230.antilink.plugin.ManifestValidationError { *; }
+-keep class io.github.evan1230.antilink.plugin.ManifestParseResult** { *; }
+-keep class io.github.evan1230.antilink.plugin.PluginStoreSnapshot { *; }
+-keep class io.github.evan1230.antilink.plugin.PluginImportResult** { *; }
+-keep class io.github.evan1230.antilink.plugin.PowertoolsShortcut { *; }
 
 # Notification, HUD, Widget cache, i18n, translation, QR, security, theme & UI state models
--keep class com.antigravity.remote.shell.notification.PermissionGrantState { *; }
--keep class com.antigravity.remote.shell.notification.AppRuntimePermissionKind { *; }
--keep class com.antigravity.remote.shell.notification.NotificationMode { *; }
--keep class com.antigravity.remote.shell.notification.AgentEventType { *; }
--keep class com.antigravity.remote.shell.notification.NotificationPreferences { *; }
--keep class com.antigravity.remote.shell.notification.QuotaLowAlertEvent { *; }
+-keep class io.github.evan1230.antilink.notification.PermissionGrantState { *; }
+-keep class io.github.evan1230.antilink.notification.AppRuntimePermissionKind { *; }
+-keep class io.github.evan1230.antilink.notification.NotificationMode { *; }
+-keep class io.github.evan1230.antilink.notification.AgentEventType { *; }
+-keep class io.github.evan1230.antilink.notification.NotificationPreferences { *; }
+-keep class io.github.evan1230.antilink.notification.QuotaLowAlertEvent { *; }
 
--keep class com.antigravity.remote.shell.hud.HudQuotaPoolRow { *; }
--keep class com.antigravity.remote.shell.hud.HudCustomMetricRow { *; }
--keep class com.antigravity.remote.shell.hud.FloatingHudSnapshot { *; }
--keep class com.antigravity.remote.shell.hud.ExpandedHudCardLayout { *; }
+-keep class io.github.evan1230.antilink.hud.HudQuotaPoolRow { *; }
+-keep class io.github.evan1230.antilink.hud.HudCustomMetricRow { *; }
+-keep class io.github.evan1230.antilink.hud.FloatingHudSnapshot { *; }
+-keep class io.github.evan1230.antilink.hud.ExpandedHudCardLayout { *; }
 
--keep class com.antigravity.remote.shell.widget.QuotaWidgetWindowMode { *; }
--keep class com.antigravity.remote.shell.widget.QuotaWidgetConfig { *; }
--keep class com.antigravity.remote.shell.widget.QuotaWidgetLayoutMode { *; }
--keep class com.antigravity.remote.shell.widget.QuotaWidgetSnapshot { *; }
--keep class com.antigravity.remote.shell.widget.QuotaWidgetPresentation { *; }
+-keep class io.github.evan1230.antilink.widget.QuotaWidgetWindowMode { *; }
+-keep class io.github.evan1230.antilink.widget.QuotaWidgetConfig { *; }
+-keep class io.github.evan1230.antilink.widget.QuotaWidgetLayoutMode { *; }
+-keep class io.github.evan1230.antilink.widget.QuotaWidgetSnapshot { *; }
+-keep class io.github.evan1230.antilink.widget.QuotaWidgetPresentation { *; }
 
--keep class com.antigravity.remote.shell.i18n.AppLanguageOption { *; }
--keep class com.antigravity.remote.shell.translation.TranslationPackMeta { *; }
--keep class com.antigravity.remote.shell.translation.TranslationPackBundle { *; }
--keep class com.antigravity.remote.shell.translation.TranslationPackImportResult** { *; }
--keep class com.antigravity.remote.shell.translation.TranslationPackBatchImportResult** { *; }
+-keep class io.github.evan1230.antilink.i18n.AppLanguageOption { *; }
+-keep class io.github.evan1230.antilink.translation.TranslationPackMeta { *; }
+-keep class io.github.evan1230.antilink.translation.TranslationPackBundle { *; }
+-keep class io.github.evan1230.antilink.translation.TranslationPackImportResult** { *; }
+-keep class io.github.evan1230.antilink.translation.TranslationPackBatchImportResult** { *; }
 
--keep class com.antigravity.remote.shell.qr.QrScanTarget { *; }
--keep class com.antigravity.remote.shell.qr.QrRouteError { *; }
--keep class com.antigravity.remote.shell.qr.QrRouteOutcome** { *; }
--keep class com.antigravity.remote.shell.security.BiometricOutcome { *; }
+-keep class io.github.evan1230.antilink.qr.QrScanTarget { *; }
+-keep class io.github.evan1230.antilink.qr.QrRouteError { *; }
+-keep class io.github.evan1230.antilink.qr.QrRouteOutcome** { *; }
+-keep class io.github.evan1230.antilink.security.BiometricOutcome { *; }
 
--keep class com.antigravity.remote.shell.ui.ShellRoute { *; }
--keep class com.antigravity.remote.shell.ui.BridgeSyncStatus { *; }
--keep class com.antigravity.remote.shell.ui.ShellUiState { *; }
--keep class com.antigravity.remote.shell.ui.MoreSubPage { *; }
--keep class com.antigravity.remote.shell.ui.TutorialTopicId { *; }
--keep class com.antigravity.remote.shell.ui.ReferencedOpenSourceProject { *; }
--keep class com.antigravity.remote.shell.ui.theme.LiquidGlassLevel { *; }
--keep class com.antigravity.remote.shell.ui.theme.LiquidGlassConfig { *; }
+-keep class io.github.evan1230.antilink.ui.ShellRoute { *; }
+-keep class io.github.evan1230.antilink.ui.BridgeSyncStatus { *; }
+-keep class io.github.evan1230.antilink.ui.ShellUiState { *; }
+-keep class io.github.evan1230.antilink.ui.MoreSubPage { *; }
+-keep class io.github.evan1230.antilink.ui.TutorialTopicId { *; }
+-keep class io.github.evan1230.antilink.ui.ReferencedOpenSourceProject { *; }
+-keep class io.github.evan1230.antilink.ui.theme.LiquidGlassLevel { *; }
+-keep class io.github.evan1230.antilink.ui.theme.LiquidGlassConfig { *; }
 
 # Keep synthetic Parcelable / CREATOR if added in future
 -keepclassmembers class * implements android.os.Parcelable {

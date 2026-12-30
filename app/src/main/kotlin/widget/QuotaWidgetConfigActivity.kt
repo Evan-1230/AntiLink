@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.widget
+package io.github.evan1230.antilink.widget
 
 import android.app.Activity
 import android.appwidget.AppWidgetManager
@@ -56,15 +56,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.data.AccountRepository
-import com.antigravity.remote.shell.data.RemoteAccount
-import com.antigravity.remote.shell.data.TokenCipherException
-import com.antigravity.remote.shell.i18n.AppLanguageRegistry
-import com.antigravity.remote.shell.i18n.AppLanguageRepository
-import com.antigravity.remote.shell.i18n.LocalAppResources
-import com.antigravity.remote.shell.i18n.appString
-import com.antigravity.remote.shell.ui.theme.AntigravityRemoteTheme
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.data.AccountRepository
+import io.github.evan1230.antilink.data.RemoteAccount
+import io.github.evan1230.antilink.data.TokenCipherException
+import io.github.evan1230.antilink.i18n.AppLanguageRegistry
+import io.github.evan1230.antilink.i18n.AppLanguageRepository
+import io.github.evan1230.antilink.i18n.LocalAppResources
+import io.github.evan1230.antilink.i18n.appString
+import io.github.evan1230.antilink.ui.theme.AntigravityRemoteTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

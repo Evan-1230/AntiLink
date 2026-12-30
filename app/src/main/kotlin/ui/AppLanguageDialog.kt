@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
 import android.content.res.Resources
 import androidx.compose.foundation.BorderStroke
@@ -26,12 +26,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.i18n.AppLanguageRegistry
-import com.antigravity.remote.shell.i18n.BuiltInPluginL10n
-import com.antigravity.remote.shell.i18n.appString
-import com.antigravity.remote.shell.ui.theme.LiquidGlassLevel
-import com.antigravity.remote.shell.ui.theme.LiquidGlassSurface
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.i18n.AppLanguageRegistry
+import io.github.evan1230.antilink.i18n.BuiltInPluginL10n
+import io.github.evan1230.antilink.i18n.appString
+import io.github.evan1230.antilink.ui.theme.LiquidGlassLevel
+import io.github.evan1230.antilink.ui.theme.LiquidGlassSurface
 import java.util.Locale
 
 @Composable
@@ -42,11 +42,11 @@ fun AppLanguageSelectionContent(
   showHeader: Boolean = true,
 ) {
   val context = androidx.compose.ui.platform.LocalContext.current
-  val sysLocale = com.antigravity.remote.shell.i18n.AppLanguageRepository.readTrueSystemLocale(context)
+  val sysLocale = io.github.evan1230.antilink.i18n.AppLanguageRepository.readTrueSystemLocale(context)
   val resolvedSystemTag = AppLanguageRegistry.resolveEffectiveTag(AppLanguageRegistry.TAG_SYSTEM, sysLocale)
   val resolvedSystemName = BuiltInPluginL10n.languageShortLabel(
     resolvedSystemTag,
-    com.antigravity.remote.shell.i18n.LocalAppResources.current,
+    io.github.evan1230.antilink.i18n.LocalAppResources.current,
     sysLocale,
   )
 

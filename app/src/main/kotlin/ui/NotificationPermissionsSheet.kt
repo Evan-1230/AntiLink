@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -55,7 +55,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import com.antigravity.remote.shell.data.TelemetrySnapshot
+import io.github.evan1230.antilink.data.TelemetrySnapshot
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -66,18 +66,18 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.i18n.LocalAppResources
-import com.antigravity.remote.shell.i18n.appString
-import com.antigravity.remote.shell.notification.AgentEventType
-import com.antigravity.remote.shell.notification.AppPermissionHelper
-import com.antigravity.remote.shell.notification.AppRuntimePermissionKind
-import com.antigravity.remote.shell.notification.NotificationMode
-import com.antigravity.remote.shell.notification.NotificationPreferences
-import com.antigravity.remote.shell.notification.PermissionGrantState
-import com.antigravity.remote.shell.ui.theme.LiquidGlassLevel
-import com.antigravity.remote.shell.ui.theme.LiquidGlassModalBottomSheet
-import com.antigravity.remote.shell.ui.theme.LiquidGlassSurface
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.i18n.LocalAppResources
+import io.github.evan1230.antilink.i18n.appString
+import io.github.evan1230.antilink.notification.AgentEventType
+import io.github.evan1230.antilink.notification.AppPermissionHelper
+import io.github.evan1230.antilink.notification.AppRuntimePermissionKind
+import io.github.evan1230.antilink.notification.NotificationMode
+import io.github.evan1230.antilink.notification.NotificationPreferences
+import io.github.evan1230.antilink.notification.PermissionGrantState
+import io.github.evan1230.antilink.ui.theme.LiquidGlassLevel
+import io.github.evan1230.antilink.ui.theme.LiquidGlassModalBottomSheet
+import io.github.evan1230.antilink.ui.theme.LiquidGlassSurface
 
 internal data class NotificationModeAccentStyle(
   val container: Color,

@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui.theme
+package io.github.evan1230.antilink.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -6,7 +6,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import com.antigravity.remote.shell.data.PluginThemeSpec
+import io.github.evan1230.antilink.data.PluginThemeSpec
 
 private val DarkColorScheme = darkColorScheme(
   primary = AccentBlueDark,

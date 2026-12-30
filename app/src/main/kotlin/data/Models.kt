@@ -1,7 +1,7 @@
-package com.antigravity.remote.shell.data
+package io.github.evan1230.antilink.data
 
 import android.content.res.Resources
-import com.antigravity.remote.shell.R
+import io.github.evan1230.antilink.R
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream

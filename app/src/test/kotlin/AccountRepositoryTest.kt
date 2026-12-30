@@ -1,10 +1,10 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.AccountRepository
-import com.antigravity.remote.shell.data.NoOpTokenCipher
-import com.antigravity.remote.shell.data.RemoteAccount
-import com.antigravity.remote.shell.data.TokenCipher
-import com.antigravity.remote.shell.data.TokenCipherException
+import io.github.evan1230.antilink.data.AccountRepository
+import io.github.evan1230.antilink.data.NoOpTokenCipher
+import io.github.evan1230.antilink.data.RemoteAccount
+import io.github.evan1230.antilink.data.TokenCipher
+import io.github.evan1230.antilink.data.TokenCipherException
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

@@ -40,12 +40,12 @@
     <string name="tutorial_rail_python">Python</string>
     <string name="tutorial_title_python">Python Bridge Compatibility Mode</string>
     <string name="tutorial_sub_python">Zero-dependency Python script pairing &amp; supported scope</string>
-    <string name="tutorial_caption_python">To connect companion/antigravity_bridge.py, import &amp; enable the Demo Plugin via Plugins → bottom-right + → Fill Demo Template, then expand pairing management in PC Connection.</string>
-    <string name="tutorial_body_python">1. Start `python companion/antigravity_bridge.py` on PC (if port 18765 is blocked on Windows, the server automatically falls back to another free port and updates the pairing QR &amp; PIN).\n2. On Android, open Manage Plugins → bottom-right + → Fill Demo Template to install and enable Python Bridge.\n3. Open PC Connection (or tap the manager button inside plugin settings), enable Python Bridge Compatibility Mode, and pair via 6-digit PIN or LAN QR.\n4. Supported in this mode: Token stats, Dual-Pool Model Quota, and Floating HUD (excluding remote permission switching, Sidecar files, PC Google account switching, and remote wake).</string>
+    <string name="tutorial_caption_python">To connect python-bridge/antigravity_bridge.py, import &amp; enable the Demo Plugin via Plugins → bottom-right + → Fill Demo Template, then expand pairing management in PC Connection.</string>
+    <string name="tutorial_body_python">1. Start `python python-bridge/antigravity_bridge.py` on PC (if port 18765 is blocked on Windows, the server automatically falls back to another free port and updates the pairing QR &amp; PIN).\n2. On Android, open Manage Plugins → bottom-right + → Fill Demo Template to install and enable Python Bridge.\n3. Open PC Connection (or tap the manager button inside plugin settings), enable Python Bridge Compatibility Mode, and pair via 6-digit PIN or LAN QR.\n4. Supported in this mode: Token stats, Dual-Pool Model Quota, and Floating HUD (excluding remote permission switching, Sidecar files, PC Google account switching, and remote wake).</string>
     <string name="tutorial_tip_python">If LAN QR scanning times out across strict Wi-Fi routers, enter the 6-digit PIN from `/pair` or switch to AntiLink Bridge on PC.</string>
     <string name="tutorial_preview_py_ok">Tokens · Quota · HUD</string>
     <string name="tutorial_preview_py_no">No Perms / Files / Switch</string>
-    <string name="tutorial_preview_py_footer">companion/antigravity_bridge.py</string>
+    <string name="tutorial_preview_py_footer">python-bridge/antigravity_bridge.py</string>
 
     <!-- Legacy Python Bridge Demo Plugin (905–916) -->
     <string name="builtin_legacy_py_name">Legacy Python Bridge (Demo Plugin)</string>

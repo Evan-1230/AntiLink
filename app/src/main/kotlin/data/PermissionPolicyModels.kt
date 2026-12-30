@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.data
+package io.github.evan1230.antilink.data
 
 import androidx.annotation.WorkerThread
 import kotlinx.coroutines.CancellationException
@@ -82,7 +82,7 @@ data class PermissionPolicyTelemetry(
 
 data class PermissionControlPrefs(
   val enabled: Boolean = true,
-  val injectComposerPill: Boolean = true,
+  val injectComposerPill: Boolean = false,
   val turboSkipBiometric: Boolean = false,
 )
 
@@ -131,7 +131,7 @@ class PermissionControlPrefsRepository(private val storageDir: File) {
       lastLoadError = null
       PermissionControlPrefs(
         enabled = obj.optBoolean("enabled", true),
-        injectComposerPill = obj.optBoolean("injectComposerPill", true),
+        injectComposerPill = obj.optBoolean("injectComposerPill", false),
         turboSkipBiometric = obj.optBoolean("turboSkipBiometric", false),
       )
     } catch (e: JSONException) {

@@ -1,15 +1,15 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.ApiValueQuotaTelemetry
-import com.antigravity.remote.shell.data.ObservedQuotaBucket
-import com.antigravity.remote.shell.data.ObservedQuotaMerger
-import com.antigravity.remote.shell.data.ObservedQuotaParser
-import com.antigravity.remote.shell.data.ObservedQuotaRepository
-import com.antigravity.remote.shell.data.ObservedQuotaSnapshot
-import com.antigravity.remote.shell.data.ObservedQuotaWindow
-import com.antigravity.remote.shell.data.TelemetrySnapshot
-import com.antigravity.remote.shell.data.WeeklyQuotaBucketTelemetry
-import com.antigravity.remote.shell.plugin.PluginWebInjector
+import io.github.evan1230.antilink.data.ApiValueQuotaTelemetry
+import io.github.evan1230.antilink.data.ObservedQuotaBucket
+import io.github.evan1230.antilink.data.ObservedQuotaMerger
+import io.github.evan1230.antilink.data.ObservedQuotaParser
+import io.github.evan1230.antilink.data.ObservedQuotaRepository
+import io.github.evan1230.antilink.data.ObservedQuotaSnapshot
+import io.github.evan1230.antilink.data.ObservedQuotaWindow
+import io.github.evan1230.antilink.data.TelemetrySnapshot
+import io.github.evan1230.antilink.data.WeeklyQuotaBucketTelemetry
+import io.github.evan1230.antilink.plugin.PluginWebInjector
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -758,5 +758,75 @@ class ObservedQuotaTest {
     assertNotNull(reloadedWithCountdown?.claudeGpt?.fiveHour)
     assertEquals(now + 3_600_000L, reloadedWithCountdown!!.claudeGpt.fiveHour!!.nextResetEpochMs)
     assertNull(reloadedWithCountdown.claudeGpt.weekly)
+  }
+
+  @Test
+  fun resolveQuotaProbeUrlNormalizesGoogleHostAndFallsBackFromAuthHost() {
+    assertEquals(
+      "https://antigravity.google.com/",
+      PluginWebInjector.resolveQuotaProbeUrl(
+        currentUrl = "https://antigravity.google.com/conversation/abc?x=1",
+        fallbackRemoteUrl = "https://antigravity.google.com",
+      ),
+    )
+    assertEquals(
+      "https://antigravity.google.com/",
+      PluginWebInjector.resolveQuotaProbeUrl(
+        currentUrl = "https://accounts.google.com/v3/signin",
+        fallbackRemoteUrl = "https://antigravity.google.com/conv/1",
+      ),
+    )
+    assertEquals(
+      "https://proxy.example.com/subpath/chat",
+      PluginWebInjector.resolveQuotaProbeUrl(
+        currentUrl = "https://proxy.example.com/subpath/chat",
+        fallbackRemoteUrl = "https://proxy.example.com",
+      ),
+    )
+    assertEquals(
+      "",
+      PluginWebInjector.resolveQuotaProbeUrl(
+        currentUrl = "https://accounts.google.com/v3/signin",
+        fallbackRemoteUrl = "https://myaccount.google.com/",
+      ),
+    )
+  }
+
+  @Test
+  fun silentQuotaProbeSupportsUsageMenuGuardsAuthHostEarlyAndAvoidsBareSvgCircle() {
+    val probeJs = PluginWebInjector.buildSilentQuotaProbeBootstrap("tok_usage_probe")
+    assertBalancedJsDelimiters(probeJs, "SilentQuotaProbeUsage")
+    val authCheckIdx = probeJs.indexOf("if (isExcludedAuthHost()) {")
+    val runningSetIdx = probeJs.indexOf("window.__agSilentProbeRunning = true;")
+    val attachShadowIdx = probeJs.indexOf("Element.prototype.attachShadow = function")
+    assertTrue(authCheckIdx >= 0 && runningSetIdx >= 0 && attachShadowIdx >= 0)
+    assertTrue("Auth host check must run BEFORE setting __agSilentProbeRunning", authCheckIdx < runningSetIdx)
+    assertTrue("Auth host check must run BEFORE hooking attachShadow", authCheckIdx < attachShadowIdx)
+    assertTrue(probeJs.contains("function findClickableUsageItem()"))
+    assertTrue(probeJs.contains("function findClickableModelsItem()"))
+    assertTrue(probeJs.contains("function findClickableBackToHomeButton()"))
+    val settingsFnStart = probeJs.indexOf("function findClickableSettingsButton()")
+    val settingsFnEnd = probeJs.indexOf("function findClickableSettingsBackButton()", settingsFnStart)
+    assertTrue(settingsFnStart >= 0 && settingsFnEnd > settingsFnStart)
+    val settingsFnBody = probeJs.substring(settingsFnStart, settingsFnEnd)
+    assertFalse(
+      "findClickableSettingsButton must not use bare 'svg circle' selector that matches Search icon",
+      settingsFnBody.contains("svg.lucide-settings, svg.lucide-cog, svg circle"),
+    )
+    assertTrue(settingsFnBody.contains("search"))
+    assertTrue(settingsFnBody.contains("dAttr.length >= 75"))
+    assertTrue(settingsFnBody.contains("mdAttr.length >= 200"))
+    assertTrue(settingsFnBody.contains("material-symbols-outlined"))
+    assertFalse(probeJs.contains("function collectProbeTimeoutDiag()"))
+    assertFalse(probeJs.contains("Quota probe diag: "))
+    val scopedProbeJs = PluginWebInjector.buildSilentQuotaProbeBootstrap(
+      hostToken = "tok_scoped_probe",
+      allowedOriginRules = setOf("https://antigravity.google.com"),
+    )
+    assertBalancedJsDelimiters(scopedProbeJs, "ScopedSilentQuotaProbe")
+    assertTrue(scopedProbeJs.contains("function isAllowedFrameContext()"))
+    assertTrue(scopedProbeJs.contains("if (!isAllowedFrameContext()) return;"))
+    assertTrue(scopedProbeJs.contains("reasonStr === 'captured' || reasonStr === 'partial_captured'"))
+    assertFalse(scopedProbeJs.contains("collectProbeTimeoutDiag"))
   }
 }

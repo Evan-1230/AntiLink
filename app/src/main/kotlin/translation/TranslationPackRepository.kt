@@ -1,9 +1,9 @@
-package com.antigravity.remote.shell.translation
+package io.github.evan1230.antilink.translation
 
 import android.content.Context
 import androidx.annotation.WorkerThread
-import com.antigravity.remote.shell.data.AtomicJsonStore
-import com.antigravity.remote.shell.data.DiskReadResult
+import io.github.evan1230.antilink.data.AtomicJsonStore
+import io.github.evan1230.antilink.data.DiskReadResult
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject

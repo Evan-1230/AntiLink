@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
 import android.app.Application
 import android.content.ClipData
@@ -21,89 +21,89 @@ import android.widget.Toast
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.webkit.WebViewFeature
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.bridge.BridgeDiscoverySource
-import com.antigravity.remote.shell.bridge.BridgeHealthResult
-import com.antigravity.remote.shell.bridge.BridgePairResult
-import com.antigravity.remote.shell.bridge.BridgeTransportKind
-import com.antigravity.remote.shell.bridge.BridgeWakeResult
-import com.antigravity.remote.shell.bridge.CompanionBridgeClient
-import com.antigravity.remote.shell.bridge.DiscoveredBridge
-import com.antigravity.remote.shell.bridge.PcAccountCommandResult
-import com.antigravity.remote.shell.bridge.RelayWebSocketClient
-import com.antigravity.remote.shell.data.AccountRepository
-import com.antigravity.remote.shell.data.AgentPermissionPreset
-import com.antigravity.remote.shell.data.ApiValueQuotaTelemetry
-import com.antigravity.remote.shell.data.BiometricPolicyEvaluator
-import com.antigravity.remote.shell.data.BridgeUrlNormalizer
-import com.antigravity.remote.shell.data.GalleryImageItem
-import com.antigravity.remote.shell.data.GalleryViewerState
-import com.antigravity.remote.shell.data.InstalledPlugin
-import com.antigravity.remote.shell.data.TokenFormatter
-import com.antigravity.remote.shell.data.LegacyBridgePrefs
-import com.antigravity.remote.shell.data.LegacyBridgePrefsRepository
-import com.antigravity.remote.shell.data.ObservedQuotaMerger
-import com.antigravity.remote.shell.data.ObservedQuotaParser
-import com.antigravity.remote.shell.data.ObservedQuotaRepository
-import com.antigravity.remote.shell.data.ObservedQuotaSnapshot
-import com.antigravity.remote.shell.data.PcAccountProfile
-import com.antigravity.remote.shell.data.PendingPermissionSwitchRequest
-import com.antigravity.remote.shell.data.PermissionControlPrefs
-import com.antigravity.remote.shell.data.PermissionControlPrefsRepository
-import com.antigravity.remote.shell.data.PermissionPolicyTelemetry
-import com.antigravity.remote.shell.data.PluginCategory
-import com.antigravity.remote.shell.data.PluginLogEntry
-import com.antigravity.remote.shell.data.PluginLogLevel
-import com.antigravity.remote.shell.data.PluginOverlayType
-import com.antigravity.remote.shell.data.PluginPermission
-import com.antigravity.remote.shell.data.RemoteAccount
-import com.antigravity.remote.shell.data.RemoteSurfaceKind
-import com.antigravity.remote.shell.data.SidecarFilesUiState
-import com.antigravity.remote.shell.data.SidecarLocation
-import com.antigravity.remote.shell.data.PluginThemeSpec
-import com.antigravity.remote.shell.data.SidecarNavHistory
-import com.antigravity.remote.shell.data.SidecarReadResult
-import com.antigravity.remote.shell.data.SidecarRecentFile
-import com.antigravity.remote.shell.data.SidecarRecentFilesRepository
-import com.antigravity.remote.shell.data.SidecarRpcResult
-import com.antigravity.remote.shell.data.SidecarTab
-import com.antigravity.remote.shell.data.TelemetrySnapshot
-import com.antigravity.remote.shell.data.TokenScope
-import com.antigravity.remote.shell.data.WeeklyQuotaBucketTelemetry
-import com.antigravity.remote.shell.hud.FloatingHudService
-import com.antigravity.remote.shell.hud.FloatingHudSnapshot
-import com.antigravity.remote.shell.hud.FloatingHudStateStore
-import com.antigravity.remote.shell.hud.HudCustomMetricRow
-import com.antigravity.remote.shell.i18n.AppLanguageRegistry
-import com.antigravity.remote.shell.i18n.AppLanguageRepository
-import com.antigravity.remote.shell.i18n.BuiltInPluginL10n
-import com.antigravity.remote.shell.notification.AgentEventDeduplicator
-import com.antigravity.remote.shell.notification.AgentEventType
-import com.antigravity.remote.shell.notification.AgentNotificationClassifier
-import com.antigravity.remote.shell.notification.AgentNotificationDispatcher
-import com.antigravity.remote.shell.notification.NotificationMode
-import com.antigravity.remote.shell.notification.NotificationPreferences
-import com.antigravity.remote.shell.notification.NotificationPreferencesRepository
-import com.antigravity.remote.shell.notification.QuotaAlertTracker
-import com.antigravity.remote.shell.plugin.AntigravityHostJsBridge
-import com.antigravity.remote.shell.plugin.BuiltInPlugins
-import com.antigravity.remote.shell.plugin.CustomHudMetricModel
-import com.antigravity.remote.shell.plugin.CustomPullCardModel
-import com.antigravity.remote.shell.plugin.CustomStatusBarSlotModel
-import com.antigravity.remote.shell.plugin.PluginActionDispatchEvent
-import com.antigravity.remote.shell.plugin.PluginImportResult
-import com.antigravity.remote.shell.plugin.PluginNetworkClient
-import com.antigravity.remote.shell.plugin.PluginPanelJsBridge
-import com.antigravity.remote.shell.plugin.PluginRepository
-import com.antigravity.remote.shell.plugin.PluginStorageRepository
-import com.antigravity.remote.shell.plugin.PluginUiDslParser
-import com.antigravity.remote.shell.plugin.PluginWebInjector
-import com.antigravity.remote.shell.translation.TranslationPackBatchImportResult
-import com.antigravity.remote.shell.translation.TranslationPackImportResult
-import com.antigravity.remote.shell.translation.TranslationPackMeta
-import com.antigravity.remote.shell.translation.TranslationPackRepository
-import com.antigravity.remote.shell.widget.QuotaAppWidgetProvider
-import com.antigravity.remote.shell.widget.QuotaWidgetCache
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.bridge.BridgeDiscoverySource
+import io.github.evan1230.antilink.bridge.BridgeHealthResult
+import io.github.evan1230.antilink.bridge.BridgePairResult
+import io.github.evan1230.antilink.bridge.BridgeTransportKind
+import io.github.evan1230.antilink.bridge.BridgeWakeResult
+import io.github.evan1230.antilink.bridge.CompanionBridgeClient
+import io.github.evan1230.antilink.bridge.DiscoveredBridge
+import io.github.evan1230.antilink.bridge.PcAccountCommandResult
+import io.github.evan1230.antilink.bridge.RelayWebSocketClient
+import io.github.evan1230.antilink.data.AccountRepository
+import io.github.evan1230.antilink.data.AgentPermissionPreset
+import io.github.evan1230.antilink.data.ApiValueQuotaTelemetry
+import io.github.evan1230.antilink.data.BiometricPolicyEvaluator
+import io.github.evan1230.antilink.data.BridgeUrlNormalizer
+import io.github.evan1230.antilink.data.GalleryImageItem
+import io.github.evan1230.antilink.data.GalleryViewerState
+import io.github.evan1230.antilink.data.InstalledPlugin
+import io.github.evan1230.antilink.data.TokenFormatter
+import io.github.evan1230.antilink.data.LegacyBridgePrefs
+import io.github.evan1230.antilink.data.LegacyBridgePrefsRepository
+import io.github.evan1230.antilink.data.ObservedQuotaMerger
+import io.github.evan1230.antilink.data.ObservedQuotaParser
+import io.github.evan1230.antilink.data.ObservedQuotaRepository
+import io.github.evan1230.antilink.data.ObservedQuotaSnapshot
+import io.github.evan1230.antilink.data.PcAccountProfile
+import io.github.evan1230.antilink.data.PendingPermissionSwitchRequest
+import io.github.evan1230.antilink.data.PermissionControlPrefs
+import io.github.evan1230.antilink.data.PermissionControlPrefsRepository
+import io.github.evan1230.antilink.data.PermissionPolicyTelemetry
+import io.github.evan1230.antilink.data.PluginCategory
+import io.github.evan1230.antilink.data.PluginLogEntry
+import io.github.evan1230.antilink.data.PluginLogLevel
+import io.github.evan1230.antilink.data.PluginOverlayType
+import io.github.evan1230.antilink.data.PluginPermission
+import io.github.evan1230.antilink.data.RemoteAccount
+import io.github.evan1230.antilink.data.RemoteSurfaceKind
+import io.github.evan1230.antilink.data.SidecarFilesUiState
+import io.github.evan1230.antilink.data.SidecarLocation
+import io.github.evan1230.antilink.data.PluginThemeSpec
+import io.github.evan1230.antilink.data.SidecarNavHistory
+import io.github.evan1230.antilink.data.SidecarReadResult
+import io.github.evan1230.antilink.data.SidecarRecentFile
+import io.github.evan1230.antilink.data.SidecarRecentFilesRepository
+import io.github.evan1230.antilink.data.SidecarRpcResult
+import io.github.evan1230.antilink.data.SidecarTab
+import io.github.evan1230.antilink.data.TelemetrySnapshot
+import io.github.evan1230.antilink.data.TokenScope
+import io.github.evan1230.antilink.data.WeeklyQuotaBucketTelemetry
+import io.github.evan1230.antilink.hud.FloatingHudService
+import io.github.evan1230.antilink.hud.FloatingHudSnapshot
+import io.github.evan1230.antilink.hud.FloatingHudStateStore
+import io.github.evan1230.antilink.hud.HudCustomMetricRow
+import io.github.evan1230.antilink.i18n.AppLanguageRegistry
+import io.github.evan1230.antilink.i18n.AppLanguageRepository
+import io.github.evan1230.antilink.i18n.BuiltInPluginL10n
+import io.github.evan1230.antilink.notification.AgentEventDeduplicator
+import io.github.evan1230.antilink.notification.AgentEventType
+import io.github.evan1230.antilink.notification.AgentNotificationClassifier
+import io.github.evan1230.antilink.notification.AgentNotificationDispatcher
+import io.github.evan1230.antilink.notification.NotificationMode
+import io.github.evan1230.antilink.notification.NotificationPreferences
+import io.github.evan1230.antilink.notification.NotificationPreferencesRepository
+import io.github.evan1230.antilink.notification.QuotaAlertTracker
+import io.github.evan1230.antilink.plugin.AntigravityHostJsBridge
+import io.github.evan1230.antilink.plugin.BuiltInPlugins
+import io.github.evan1230.antilink.plugin.CustomHudMetricModel
+import io.github.evan1230.antilink.plugin.CustomPullCardModel
+import io.github.evan1230.antilink.plugin.CustomStatusBarSlotModel
+import io.github.evan1230.antilink.plugin.PluginActionDispatchEvent
+import io.github.evan1230.antilink.plugin.PluginImportResult
+import io.github.evan1230.antilink.plugin.PluginNetworkClient
+import io.github.evan1230.antilink.plugin.PluginPanelJsBridge
+import io.github.evan1230.antilink.plugin.PluginRepository
+import io.github.evan1230.antilink.plugin.PluginStorageRepository
+import io.github.evan1230.antilink.plugin.PluginUiDslParser
+import io.github.evan1230.antilink.plugin.PluginWebInjector
+import io.github.evan1230.antilink.translation.TranslationPackBatchImportResult
+import io.github.evan1230.antilink.translation.TranslationPackImportResult
+import io.github.evan1230.antilink.translation.TranslationPackMeta
+import io.github.evan1230.antilink.translation.TranslationPackRepository
+import io.github.evan1230.antilink.widget.QuotaAppWidgetProvider
+import io.github.evan1230.antilink.widget.QuotaWidgetCache
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -1110,8 +1110,8 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
   private val cachedAppVersion: String by lazy {
     runCatching {
       val app = getApplication<Application>()
-      app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty().ifBlank { "1.0.0" }
-    }.getOrDefault("1.0.0")
+      app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty().ifBlank { "0.2.5" }
+    }.getOrDefault("0.2.5")
   }
 
   private val sharedJsBridge: AntigravityHostJsBridge by lazy {
@@ -1840,8 +1840,8 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
     if (state.safeMode || state.apiValueQuotaPlugin == null || !isForegroundActive) return false
     val active = state.activeAccount
     if (!state.isEffectiveBridgeEnabled && state.bridgeStatus == BridgeSyncStatus.DISABLED) return false
-    val targetUrl = state.currentUrl.takeIf { it.isNotBlank() } ?: active.normalizedRemoteUrl()
-    if (PluginWebInjector.isExcludedAuthOrInternalUrl(targetUrl)) return false
+    val targetUrl = PluginWebInjector.resolveQuotaProbeUrl(state.currentUrl, active.normalizedRemoteUrl())
+    if (targetUrl.isBlank()) return false
 
     val now = System.currentTimeMillis()
     if (!force) {
@@ -1881,8 +1881,18 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
   }
 
   fun onQuotaProbeDone(reason: String) {
+    val safeReason = reason.trim().replace(Regex("[^a-zA-Z0-9_-]"), "").ifBlank { "done" }.take(32)
+    val shouldLog = safeReason != "captured" || manualQuotaRefreshJob?.isActive == true
+    if (shouldLog) {
+      val level = if (safeReason == "captured" || safeReason == "partial_captured") {
+        PluginLogLevel.INFO
+      } else {
+        PluginLogLevel.WARN
+      }
+      appendLog("quota", level, "Silent quota probe finished: $safeReason")
+    }
     viewModelScope.launch {
-      stopSilentQuotaProbe(reason)
+      stopSilentQuotaProbe(safeReason)
     }
   }
 
@@ -4385,7 +4395,7 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
         wsPayload = JSONObject(),
         parser = { obj -> bridgeClient.parseSidecarRoots(obj) },
         onNetworkErr = { code, msg ->
-          com.antigravity.remote.shell.data.SidecarRootsResult(ok = false, error = code, message = msg)
+          io.github.evan1230.antilink.data.SidecarRootsResult(ok = false, error = code, message = msg)
         },
       )
       if (!isSidecarContextValid(requestAccountId, reqNonce)) return@launch
@@ -4565,7 +4575,7 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
         wsPayload = payload,
         parser = { obj -> bridgeClient.parseSidecarList(obj) },
         onNetworkErr = { code, msg ->
-          com.antigravity.remote.shell.data.SidecarListResult(ok = false, error = code, message = msg)
+          io.github.evan1230.antilink.data.SidecarListResult(ok = false, error = code, message = msg)
         },
       )
       if (!isSidecarContextValid(requestAccountId, reqNonce)) return@launch
@@ -4825,7 +4835,7 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
         wsPayload = payload,
         parser = { obj -> bridgeClient.parseSidecarSearch(obj) },
         onNetworkErr = { code, msg ->
-          com.antigravity.remote.shell.data.SidecarSearchResult(ok = false, error = code, message = msg)
+          io.github.evan1230.antilink.data.SidecarSearchResult(ok = false, error = code, message = msg)
         },
       )
       if (!isSidecarContextValid(requestAccountId, reqNonce)) return@launch
@@ -4857,7 +4867,7 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
         wsPayload = JSONObject().put("root", rootId),
         parser = { obj -> bridgeClient.parseSidecarGitStatus(obj) },
         onNetworkErr = { code, msg ->
-          com.antigravity.remote.shell.data.SidecarGitStatusResult(ok = false, error = code, message = msg)
+          io.github.evan1230.antilink.data.SidecarGitStatusResult(ok = false, error = code, message = msg)
         },
       )
       if (res.ok) {
@@ -4914,7 +4924,7 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
         wsPayload = JSONObject().put("root", rootId),
         parser = { obj -> bridgeClient.parseSidecarGitStatus(obj) },
         onNetworkErr = { code, msg ->
-          com.antigravity.remote.shell.data.SidecarGitStatusResult(ok = false, error = code, message = msg)
+          io.github.evan1230.antilink.data.SidecarGitStatusResult(ok = false, error = code, message = msg)
         },
       )
       if (!isSidecarContextValid(requestAccountId, reqNonce)) return@launch
@@ -4977,7 +4987,7 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
         wsPayload = payload,
         parser = { obj -> bridgeClient.parseSidecarGitDiff(obj) },
         onNetworkErr = { code, msg ->
-          com.antigravity.remote.shell.data.SidecarGitDiffResult(ok = false, error = code, message = msg)
+          io.github.evan1230.antilink.data.SidecarGitDiffResult(ok = false, error = code, message = msg)
         },
       )
       if (!isSidecarContextValid(requestAccountId, reqNonce)) return@launch
@@ -5457,8 +5467,8 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
   fun resetBuiltInPlugin(pluginId: String) {
     val overrides = if (pluginId == BuiltInPlugins.ID_AGY_POWERTOOLS) {
       mapOf(
-        com.antigravity.remote.shell.plugin.PowertoolsShortcuts.SETTING_SHORTCUTS_JSON to
-          com.antigravity.remote.shell.plugin.PowertoolsShortcuts.defaultJsonForResources(localizedResources()),
+        io.github.evan1230.antilink.plugin.PowertoolsShortcuts.SETTING_SHORTCUTS_JSON to
+          io.github.evan1230.antilink.plugin.PowertoolsShortcuts.defaultJsonForResources(localizedResources()),
       )
     } else {
       emptyMap()

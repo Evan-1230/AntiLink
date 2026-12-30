@@ -1,6 +1,6 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.QuotaHeaderFitCalculator
+import io.github.evan1230.antilink.data.QuotaHeaderFitCalculator
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

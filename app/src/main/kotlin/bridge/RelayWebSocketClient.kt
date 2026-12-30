@@ -1,7 +1,7 @@
-package com.antigravity.remote.shell.bridge
+package io.github.evan1230.antilink.bridge
 
-import com.antigravity.remote.shell.data.BridgeUrlNormalizer
-import com.antigravity.remote.shell.data.TokenScope
+import io.github.evan1230.antilink.data.BridgeUrlNormalizer
+import io.github.evan1230.antilink.data.TokenScope
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.BufferedInputStream

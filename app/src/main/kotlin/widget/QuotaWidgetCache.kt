@@ -1,8 +1,8 @@
-package com.antigravity.remote.shell.widget
+package io.github.evan1230.antilink.widget
 
 import android.content.Context
 import android.util.Log
-import com.antigravity.remote.shell.data.TelemetrySnapshot
+import io.github.evan1230.antilink.data.TelemetrySnapshot
 import org.json.JSONException
 import org.json.JSONObject
 

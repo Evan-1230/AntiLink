@@ -1,8 +1,8 @@
-package com.antigravity.remote.shell.hud
+package io.github.evan1230.antilink.hud
 
-import com.antigravity.remote.shell.data.AgentPermissionPreset
-import com.antigravity.remote.shell.data.RemoteSurfaceKind
-import com.antigravity.remote.shell.data.WeeklyQuotaBucketTelemetry
+import io.github.evan1230.antilink.data.AgentPermissionPreset
+import io.github.evan1230.antilink.data.RemoteSurfaceKind
+import io.github.evan1230.antilink.data.WeeklyQuotaBucketTelemetry
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

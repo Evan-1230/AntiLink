@@ -1,20 +1,20 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.PluginFormat
-import com.antigravity.remote.shell.data.PluginOverlayType
-import com.antigravity.remote.shell.data.StatusBarCompressionTier
-import com.antigravity.remote.shell.data.StatusBarIconEstimate
-import com.antigravity.remote.shell.data.StatusBarLayoutCalculator
-import com.antigravity.remote.shell.plugin.BuiltInPlugins
-import com.antigravity.remote.shell.plugin.ManifestErrorCode
-import com.antigravity.remote.shell.plugin.ManifestParseResult
-import com.antigravity.remote.shell.plugin.PluginImportResult
-import com.antigravity.remote.shell.plugin.PluginManifestCodec
-import com.antigravity.remote.shell.plugin.PluginNetworkValidator
-import com.antigravity.remote.shell.plugin.PluginRepository
-import com.antigravity.remote.shell.plugin.PluginStorageRepository
-import com.antigravity.remote.shell.plugin.PluginUiBlock
-import com.antigravity.remote.shell.plugin.PluginUiDslParser
+import io.github.evan1230.antilink.data.PluginFormat
+import io.github.evan1230.antilink.data.PluginOverlayType
+import io.github.evan1230.antilink.data.StatusBarCompressionTier
+import io.github.evan1230.antilink.data.StatusBarIconEstimate
+import io.github.evan1230.antilink.data.StatusBarLayoutCalculator
+import io.github.evan1230.antilink.plugin.BuiltInPlugins
+import io.github.evan1230.antilink.plugin.ManifestErrorCode
+import io.github.evan1230.antilink.plugin.ManifestParseResult
+import io.github.evan1230.antilink.plugin.PluginImportResult
+import io.github.evan1230.antilink.plugin.PluginManifestCodec
+import io.github.evan1230.antilink.plugin.PluginNetworkValidator
+import io.github.evan1230.antilink.plugin.PluginRepository
+import io.github.evan1230.antilink.plugin.PluginStorageRepository
+import io.github.evan1230.antilink.plugin.PluginUiBlock
+import io.github.evan1230.antilink.plugin.PluginUiDslParser
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -530,7 +530,7 @@ class OpenSourcePluginExtensionTest {
     assertNotNull(perfSpec)
     assertEquals("false", perfSpec!!.defaultValue)
 
-    val bootstrap = com.antigravity.remote.shell.plugin.PluginWebInjector.buildDocumentStartBootstrap()
+    val bootstrap = io.github.evan1230.antilink.plugin.PluginWebInjector.buildDocumentStartBootstrap()
     assertTrue(bootstrap.trim().startsWith("(function()"))
     assertTrue(bootstrap.trim().endsWith("})();"))
     val codeOnly = stripJsComments(bootstrap)

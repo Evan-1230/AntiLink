@@ -1,9 +1,9 @@
-package com.antigravity.remote.shell.notification
+package io.github.evan1230.antilink.notification
 
 import android.content.Context
 import androidx.annotation.WorkerThread
-import com.antigravity.remote.shell.data.AtomicJsonStore
-import com.antigravity.remote.shell.data.DiskReadResult
+import io.github.evan1230.antilink.data.AtomicJsonStore
+import io.github.evan1230.antilink.data.DiskReadResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -101,7 +101,7 @@ class QuotaAlertTracker {
 
   fun evaluate(
     accountId: String,
-    telemetry: com.antigravity.remote.shell.data.TelemetrySnapshot,
+    telemetry: io.github.evan1230.antilink.data.TelemetrySnapshot,
     prefs: NotificationPreferences,
     isAppInForeground: Boolean,
   ): List<QuotaLowAlertEvent> = synchronized(lock) {

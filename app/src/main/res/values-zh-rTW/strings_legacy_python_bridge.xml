@@ -40,12 +40,12 @@
     <string name="tutorial_rail_python">Python</string>
     <string name="tutorial_title_python">Python Bridge 相容模式</string>
     <string name="tutorial_sub_python">零依賴 Python 腳本配對流程與功能範圍</string>
-    <string name="tutorial_caption_python">使用 companion/antigravity_bridge.py 時，需先於「外掛程式管理平台 → 右下角 + → 填入示範範本」匯入並啟用示範外掛，再於電腦連線展開配對管理。</string>
-    <string name="tutorial_body_python">1. 於電腦執行 `python companion/antigravity_bridge.py`（若 Windows 預設埠遭佔用，腳本會自動切換可用埠並同步更新 QR 與 6 位驗證碼）。\n2. 手機端前往「管理外掛程式 → 右下角 + → 填入示範範本」匯入並開啟 Python Bridge 示範外掛。\n3. 進入「電腦連線」（或外掛設定中的管理鈕）開啟全域相容模式，輸入 6 位碼或掃描 QR 綁定。\n4. 此模式支援功能：Token 消耗統計、雙池模型用量及懸浮球基本狀態（不含遠端權限切換、Sidecar 本機檔案檢視、電腦切號與遠端喚醒）。</string>
+    <string name="tutorial_caption_python">使用 python-bridge/antigravity_bridge.py 時，需先於「外掛程式管理平台 → 右下角 + → 填入示範範本」匯入並啟用示範外掛，再於電腦連線展開配對管理。</string>
+    <string name="tutorial_body_python">1. 於電腦執行 `python python-bridge/antigravity_bridge.py`（若 Windows 預設埠遭佔用，腳本會自動切換可用埠並同步更新 QR 與 6 位驗證碼）。\n2. 手機端前往「管理外掛程式 → 右下角 + → 填入示範範本」匯入並開啟 Python Bridge 示範外掛。\n3. 進入「電腦連線」（或外掛設定中的管理鈕）開啟全域相容模式，輸入 6 位碼或掃描 QR 綁定。\n4. 此模式支援功能：Token 消耗統計、雙池模型用量及懸浮球基本狀態（不含遠端權限切換、Sidecar 本機檔案檢視、電腦切號與遠端喚醒）。</string>
     <string name="tutorial_tip_python">若跨網段掃描 QR Code 逾時，請直接使用網頁 `/pair` 上顯示的 6 位驗證碼配對，或改用電腦端 AntiLink Bridge。</string>
     <string name="tutorial_preview_py_ok">Token · 模型用量 · 懸浮球</string>
     <string name="tutorial_preview_py_no">不含權限／檔案／切號</string>
-    <string name="tutorial_preview_py_footer">companion/antigravity_bridge.py</string>
+    <string name="tutorial_preview_py_footer">python-bridge/antigravity_bridge.py</string>
 
     <!-- Legacy Python Bridge Demo Plugin (905–916) -->
     <string name="builtin_legacy_py_name">Python Bridge 舊版相容（示範外掛）</string>

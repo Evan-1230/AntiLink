@@ -1,19 +1,19 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.bridge.CompanionBridgeClient
-import com.antigravity.remote.shell.data.InstalledPlugin
-import com.antigravity.remote.shell.data.PluginLogLevel
-import com.antigravity.remote.shell.data.PluginPermission
-import com.antigravity.remote.shell.data.PluginSettingActionKind
-import com.antigravity.remote.shell.data.TelemetrySnapshot
-import com.antigravity.remote.shell.data.TokenScope
-import com.antigravity.remote.shell.i18n.BuiltInPluginL10n
-import com.antigravity.remote.shell.plugin.AntigravityHostJsBridge
-import com.antigravity.remote.shell.plugin.ManifestErrorCode
-import com.antigravity.remote.shell.plugin.ManifestParseResult
-import com.antigravity.remote.shell.plugin.PluginManifestCodec
-import com.antigravity.remote.shell.plugin.PluginUiDslParser
-import com.antigravity.remote.shell.plugin.PluginWebInjector
+import io.github.evan1230.antilink.bridge.CompanionBridgeClient
+import io.github.evan1230.antilink.data.InstalledPlugin
+import io.github.evan1230.antilink.data.PluginLogLevel
+import io.github.evan1230.antilink.data.PluginPermission
+import io.github.evan1230.antilink.data.PluginSettingActionKind
+import io.github.evan1230.antilink.data.TelemetrySnapshot
+import io.github.evan1230.antilink.data.TokenScope
+import io.github.evan1230.antilink.i18n.BuiltInPluginL10n
+import io.github.evan1230.antilink.plugin.AntigravityHostJsBridge
+import io.github.evan1230.antilink.plugin.ManifestErrorCode
+import io.github.evan1230.antilink.plugin.ManifestParseResult
+import io.github.evan1230.antilink.plugin.PluginManifestCodec
+import io.github.evan1230.antilink.plugin.PluginUiDslParser
+import io.github.evan1230.antilink.plugin.PluginWebInjector
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -553,7 +553,7 @@ class PluginSpecV11Test {
     // CSS_INJECT / JS_INJECT / urlMatches gates in PluginWebInjector
     val noCssOrJsPlugin = InstalledPlugin(
       manifest = manifest.copy(
-        category = com.antigravity.remote.shell.data.PluginCategory.UTILITY,
+        category = io.github.evan1230.antilink.data.PluginCategory.UTILITY,
         permissions = setOf(PluginPermission.OVERLAY_HUD),
         css = ".blocked { color: red; }",
       ),
@@ -604,7 +604,7 @@ class PluginSpecV11Test {
           isLegacyBridgeMode = legacyFlag,
           plugins = activeList,
           telemetry = TelemetrySnapshot(),
-          permissionPrefs = com.antigravity.remote.shell.data.PermissionControlPrefs(enabled = permEnabled),
+          permissionPrefs = io.github.evan1230.antilink.data.PermissionControlPrefs(enabled = permEnabled),
           allowRemotePermissionSwitch = allowRemotePerm,
         )
       },
@@ -662,9 +662,22 @@ class PluginSpecV11Test {
     assertTrue(PluginWebInjector.isExcludedAuthOrInternalUrl("http://[bad url"))
     assertTrue(PluginWebInjector.isExcludedAuthOrInternalUrl("https://sub.accounts.google.com/signin"))
     assertTrue(PluginWebInjector.buildAllowedOriginRules("https://accounts.google.com/signin").isEmpty())
-    val agOrigins = PluginWebInjector.buildAllowedOriginRules("https://antigravity.google.com/app")
-    assertFalse(agOrigins.contains("*"))
-    assertFalse(agOrigins.contains("https://*.google.com"))
-    assertTrue(agOrigins.contains("https://antigravity.google.com"))
+    val agComOrigins = PluginWebInjector.buildAllowedOriginRules("https://antigravity.google.com/app")
+    val agOrigins = PluginWebInjector.buildAllowedOriginRules("https://antigravity.google/chat")
+    val expectedAgFamily = setOf(
+      "https://antigravity.google",
+      "https://*.antigravity.google",
+      "https://antigravity.google.com",
+      "https://*.antigravity.google.com",
+    )
+    assertFalse(agComOrigins.contains("*"))
+    assertFalse(agComOrigins.contains("https://*.google.com"))
+    assertTrue(agComOrigins.containsAll(expectedAgFamily))
+    assertTrue(agOrigins.containsAll(expectedAgFamily))
+    assertTrue(agComOrigins.intersect(PluginWebInjector.buildAllowedOriginRules("https://antigravity.google/chat")).isNotEmpty())
+    assertTrue(agComOrigins.intersect(PluginWebInjector.buildAllowedOriginRules("https://remote.antigravity.google/c/1")).isNotEmpty())
+    assertTrue(agComOrigins.intersect(PluginWebInjector.buildAllowedOriginRules("https://accounts.google.com/signin")).isEmpty())
+    assertTrue(agComOrigins.intersect(PluginWebInjector.buildAllowedOriginRules("https://mail.google.com")).isEmpty())
+    assertTrue(agComOrigins.intersect(PluginWebInjector.buildAllowedOriginRules("https://evil.example")).isEmpty())
   }
 }

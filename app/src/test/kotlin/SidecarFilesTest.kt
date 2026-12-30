@@ -1,16 +1,16 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.bridge.CompanionBridgeClient
-import com.antigravity.remote.shell.bridge.WsChunkReassembler
-import com.antigravity.remote.shell.data.PluginOverlayType
-import com.antigravity.remote.shell.data.SidecarLocation
-import com.antigravity.remote.shell.data.SidecarNavHistory
-import com.antigravity.remote.shell.data.SidecarRecentFile
-import com.antigravity.remote.shell.data.SidecarRecentFilesRepository
-import com.antigravity.remote.shell.data.TokenScope
-import com.antigravity.remote.shell.plugin.BuiltInPlugins
-import com.antigravity.remote.shell.plugin.PluginRepository
-import com.antigravity.remote.shell.plugin.PluginWebInjector
+import io.github.evan1230.antilink.bridge.CompanionBridgeClient
+import io.github.evan1230.antilink.bridge.WsChunkReassembler
+import io.github.evan1230.antilink.data.PluginOverlayType
+import io.github.evan1230.antilink.data.SidecarLocation
+import io.github.evan1230.antilink.data.SidecarNavHistory
+import io.github.evan1230.antilink.data.SidecarRecentFile
+import io.github.evan1230.antilink.data.SidecarRecentFilesRepository
+import io.github.evan1230.antilink.data.TokenScope
+import io.github.evan1230.antilink.plugin.BuiltInPlugins
+import io.github.evan1230.antilink.plugin.PluginRepository
+import io.github.evan1230.antilink.plugin.PluginWebInjector
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -695,6 +695,9 @@ class SidecarFilesTest {
     assertTrue(executableJs.contains("function isDockedBannerCard("))
     assertTrue(executableJs.contains("function deepestBannerHitAt("))
     assertTrue(executableJs.contains("function findBannerTopAbove("))
+    assertTrue(executableJs.contains("function hasInteractiveControlMatch("))
+    assertTrue(executableJs.contains("el.querySelector('article, [data-message-id], .prose, .rendered-markdown')"))
+    assertTrue(executableJs.contains("lifted_banner_fallback"))
     assertTrue(executableJs.contains("findBannerTopAbove("))
     assertTrue(executableJs.contains("deepestBannerHitAt("))
   }

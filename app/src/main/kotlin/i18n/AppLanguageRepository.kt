@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.i18n
+package io.github.evan1230.antilink.i18n
 
 import android.app.LocaleManager
 import android.content.Context
@@ -6,8 +6,8 @@ import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
 import androidx.annotation.WorkerThread
-import com.antigravity.remote.shell.data.AtomicJsonStore
-import com.antigravity.remote.shell.data.DiskReadResult
+import io.github.evan1230.antilink.data.AtomicJsonStore
+import io.github.evan1230.antilink.data.DiskReadResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

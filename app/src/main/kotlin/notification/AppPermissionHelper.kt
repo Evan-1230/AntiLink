@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.notification
+package io.github.evan1230.antilink.notification
 
 import android.Manifest
 import android.annotation.SuppressLint

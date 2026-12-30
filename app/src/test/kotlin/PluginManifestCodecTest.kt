@@ -1,20 +1,20 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.InstalledPlugin
-import com.antigravity.remote.shell.data.LegacyBridgePrefs
-import com.antigravity.remote.shell.data.PluginCategory
-import com.antigravity.remote.shell.data.PluginFormat
-import com.antigravity.remote.shell.data.PluginOverlayType
-import com.antigravity.remote.shell.data.PluginPermission
-import com.antigravity.remote.shell.data.PluginSettingType
-import com.antigravity.remote.shell.plugin.BuiltInPlugins
-import com.antigravity.remote.shell.plugin.ManifestErrorCode
-import com.antigravity.remote.shell.plugin.ManifestParseResult
-import com.antigravity.remote.shell.plugin.PluginImportResult
-import com.antigravity.remote.shell.plugin.PluginManifestCodec
-import com.antigravity.remote.shell.plugin.PluginRepository
-import com.antigravity.remote.shell.plugin.PluginWebInjector
-import com.antigravity.remote.shell.ui.ShellUiState
+import io.github.evan1230.antilink.data.InstalledPlugin
+import io.github.evan1230.antilink.data.LegacyBridgePrefs
+import io.github.evan1230.antilink.data.PluginCategory
+import io.github.evan1230.antilink.data.PluginFormat
+import io.github.evan1230.antilink.data.PluginOverlayType
+import io.github.evan1230.antilink.data.PluginPermission
+import io.github.evan1230.antilink.data.PluginSettingType
+import io.github.evan1230.antilink.plugin.BuiltInPlugins
+import io.github.evan1230.antilink.plugin.ManifestErrorCode
+import io.github.evan1230.antilink.plugin.ManifestParseResult
+import io.github.evan1230.antilink.plugin.PluginImportResult
+import io.github.evan1230.antilink.plugin.PluginManifestCodec
+import io.github.evan1230.antilink.plugin.PluginRepository
+import io.github.evan1230.antilink.plugin.PluginWebInjector
+import io.github.evan1230.antilink.ui.ShellUiState
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -307,7 +307,7 @@ class PluginManifestCodecTest {
       assertTrue(seeded.previousPullMenuOrder.isEmpty())
 
       val imp = repo.importPluginFromJson(testCustomPluginJson)
-      assertTrue(imp is com.antigravity.remote.shell.plugin.PluginImportResult.Success)
+      assertTrue(imp is io.github.evan1230.antilink.plugin.PluginImportResult.Success)
 
       val afterImport = repo.loadOrSeed()
       assertEquals(8, afterImport.plugins.size)

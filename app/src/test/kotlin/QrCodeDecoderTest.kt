@@ -1,10 +1,10 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.qr.QrCodeDecoder
-import com.antigravity.remote.shell.qr.QrRouteError
-import com.antigravity.remote.shell.qr.QrRouteOutcome
-import com.antigravity.remote.shell.qr.QrScanResultRouter
-import com.antigravity.remote.shell.qr.QrScanTarget
+import io.github.evan1230.antilink.qr.QrCodeDecoder
+import io.github.evan1230.antilink.qr.QrRouteError
+import io.github.evan1230.antilink.qr.QrRouteOutcome
+import io.github.evan1230.antilink.qr.QrScanResultRouter
+import io.github.evan1230.antilink.qr.QrScanTarget
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
@@ -214,10 +214,13 @@ class QrCodeDecoderTest {
 
   @Test
   fun decodesPurePythonBridgeQrPngAndRoutesTunnelUri() {
-    val overridePath = System.getProperty("antigravity.companionDir")?.takeIf { it.isNotBlank() }?.let(::File)
-    val foundDir = listOfNotNull(overridePath, File("companion"), File("../companion"))
+    val overridePath = (
+      System.getProperty("antigravity.pythonBridgeDir")?.takeIf { it.isNotBlank() }
+        ?: System.getProperty("antigravity.companionDir")?.takeIf { it.isNotBlank() }
+      )?.let(::File)
+    val foundDir = listOfNotNull(overridePath, File("python-bridge"), File("../python-bridge"))
       .firstOrNull { File(it, "qr_encoder.py").isFile }
-    assumeTrue("companion/qr_encoder.py not found in workspace", foundDir != null)
+    assumeTrue("python-bridge/qr_encoder.py not found in workspace", foundDir != null)
     val companionDir = foundDir!!
     val foundPython = resolvePythonCommand()
     assumeTrue("Python 3 executable not available for cross-language QR test", foundPython != null)

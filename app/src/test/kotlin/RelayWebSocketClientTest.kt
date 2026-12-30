@@ -1,8 +1,8 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.bridge.RelayWebSocketClient
-import com.antigravity.remote.shell.bridge.WsChunkReassembler
-import com.antigravity.remote.shell.data.TokenScope
+import io.github.evan1230.antilink.bridge.RelayWebSocketClient
+import io.github.evan1230.antilink.bridge.WsChunkReassembler
+import io.github.evan1230.antilink.data.TokenScope
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

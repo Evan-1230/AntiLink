@@ -1,8 +1,8 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.StatusBarCompressionTier
-import com.antigravity.remote.shell.data.StatusBarIconEstimate
-import com.antigravity.remote.shell.data.StatusBarLayoutCalculator
+import io.github.evan1230.antilink.data.StatusBarCompressionTier
+import io.github.evan1230.antilink.data.StatusBarIconEstimate
+import io.github.evan1230.antilink.data.StatusBarLayoutCalculator
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

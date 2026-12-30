@@ -1,7 +1,7 @@
-package com.antigravity.remote.shell.plugin
+package io.github.evan1230.antilink.plugin
 
 import androidx.annotation.WorkerThread
-import com.antigravity.remote.shell.data.UrlPatternMatcher
+import io.github.evan1230.antilink.data.UrlPatternMatcher
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.io.IOException

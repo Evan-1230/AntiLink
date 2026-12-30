@@ -1,22 +1,22 @@
-package com.antigravity.remote.shell
+package io.github.evan1230.antilink
 
-import com.antigravity.remote.shell.data.InstalledPlugin
-import com.antigravity.remote.shell.data.PluginOverlayType
-import com.antigravity.remote.shell.data.TelemetrySnapshot
-import com.antigravity.remote.shell.hud.FloatingHudSnapshot
-import com.antigravity.remote.shell.hud.FloatingHudStateStore
-import com.antigravity.remote.shell.plugin.AntigravityHostJsBridge
-import com.antigravity.remote.shell.plugin.BuiltInPlugins
-import com.antigravity.remote.shell.plugin.PluginRepository
-import com.antigravity.remote.shell.plugin.PluginWebInjector
-import com.antigravity.remote.shell.ui.theme.LIQUID_GLASS_AMBIENT_MESH_AGSL
-import com.antigravity.remote.shell.ui.theme.LIQUID_GLASS_BACKDROP_REFRACT_AGSL
-import com.antigravity.remote.shell.ui.theme.LIQUID_GLASS_CHROME_AGSL
-import com.antigravity.remote.shell.ui.theme.LIQUID_GLASS_WATER_OVERLAY_AGSL
-import com.antigravity.remote.shell.ui.theme.LiquidGlassConfig
-import com.antigravity.remote.shell.ui.theme.LiquidGlassLevel
-import com.antigravity.remote.shell.ui.theme.computeSafeDialogMaxHeightDp
-import com.antigravity.remote.shell.ui.theme.toLiquidGlassConfig
+import io.github.evan1230.antilink.data.InstalledPlugin
+import io.github.evan1230.antilink.data.PluginOverlayType
+import io.github.evan1230.antilink.data.TelemetrySnapshot
+import io.github.evan1230.antilink.hud.FloatingHudSnapshot
+import io.github.evan1230.antilink.hud.FloatingHudStateStore
+import io.github.evan1230.antilink.plugin.AntigravityHostJsBridge
+import io.github.evan1230.antilink.plugin.BuiltInPlugins
+import io.github.evan1230.antilink.plugin.PluginRepository
+import io.github.evan1230.antilink.plugin.PluginWebInjector
+import io.github.evan1230.antilink.ui.theme.LIQUID_GLASS_AMBIENT_MESH_AGSL
+import io.github.evan1230.antilink.ui.theme.LIQUID_GLASS_BACKDROP_REFRACT_AGSL
+import io.github.evan1230.antilink.ui.theme.LIQUID_GLASS_CHROME_AGSL
+import io.github.evan1230.antilink.ui.theme.LIQUID_GLASS_WATER_OVERLAY_AGSL
+import io.github.evan1230.antilink.ui.theme.LiquidGlassConfig
+import io.github.evan1230.antilink.ui.theme.LiquidGlassLevel
+import io.github.evan1230.antilink.ui.theme.computeSafeDialogMaxHeightDp
+import io.github.evan1230.antilink.ui.theme.toLiquidGlassConfig
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -582,6 +582,26 @@ class LiquidGlassPluginTest {
       settingsValues = mapOf("showComposerShortcut" to "true"),
     )
 
+    val defaultNonLegacyBridge = AntigravityHostJsBridge(
+      stateProvider = {
+        AntigravityHostJsBridge.BridgeHostState(
+          accountLabel = "Primary",
+          safeMode = false,
+          isLegacyBridgeMode = false,
+          plugins = listOf(sidecarPlugin),
+          telemetry = TelemetrySnapshot(),
+        )
+      },
+      onLog = { _, _, _ -> },
+    )
+    val defaultNonLegacyJson = JSONObject(defaultNonLegacyBridge.getTranslatorRuntimeStateJson())
+    assertTrue(defaultNonLegacyJson.getJSONObject("permission").getBoolean("enabled"))
+    assertFalse(defaultNonLegacyJson.getJSONObject("permission").getBoolean("injectComposerPill"))
+
+    val explicitPillPrefs = io.github.evan1230.antilink.data.PermissionControlPrefs(
+      enabled = true,
+      injectComposerPill = true,
+    )
     val legacyBridge = AntigravityHostJsBridge(
       stateProvider = {
         AntigravityHostJsBridge.BridgeHostState(
@@ -590,6 +610,7 @@ class LiquidGlassPluginTest {
           isLegacyBridgeMode = true,
           plugins = listOf(sidecarPlugin),
           telemetry = TelemetrySnapshot(),
+          permissionPrefs = explicitPillPrefs,
         )
       },
       onLog = { _, _, _ -> },
@@ -608,6 +629,7 @@ class LiquidGlassPluginTest {
           isLegacyBridgeMode = false,
           plugins = listOf(sidecarPlugin),
           telemetry = TelemetrySnapshot(),
+          permissionPrefs = explicitPillPrefs,
         )
       },
       onLog = { _, _, _ -> },

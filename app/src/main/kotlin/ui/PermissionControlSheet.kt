@@ -1,4 +1,4 @@
-package com.antigravity.remote.shell.ui
+package io.github.evan1230.antilink.ui
 
 import android.app.Activity
 import android.content.Context
@@ -40,10 +40,10 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.WarningAmber
-import com.antigravity.remote.shell.ui.theme.LiquidGlassAlertDialog
-import com.antigravity.remote.shell.ui.theme.LiquidGlassLevel
-import com.antigravity.remote.shell.ui.theme.LiquidGlassModalBottomSheet
-import com.antigravity.remote.shell.ui.theme.LiquidGlassSurface
+import io.github.evan1230.antilink.ui.theme.LiquidGlassAlertDialog
+import io.github.evan1230.antilink.ui.theme.LiquidGlassLevel
+import io.github.evan1230.antilink.ui.theme.LiquidGlassModalBottomSheet
+import io.github.evan1230.antilink.ui.theme.LiquidGlassSurface
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -80,16 +80,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.delay
-import com.antigravity.remote.shell.R
-import com.antigravity.remote.shell.data.AgentPermissionPreset
-import com.antigravity.remote.shell.data.BiometricPolicyEvaluator
-import com.antigravity.remote.shell.data.PermissionControlPrefs
-import com.antigravity.remote.shell.data.PermissionPolicyTelemetry
-import com.antigravity.remote.shell.data.RemoteSurfaceKind
-import com.antigravity.remote.shell.i18n.LocalAppResources
-import com.antigravity.remote.shell.i18n.appString
-import com.antigravity.remote.shell.security.BiometricAuthGate
-import com.antigravity.remote.shell.security.BiometricOutcome
+import io.github.evan1230.antilink.R
+import io.github.evan1230.antilink.data.AgentPermissionPreset
+import io.github.evan1230.antilink.data.BiometricPolicyEvaluator
+import io.github.evan1230.antilink.data.PermissionControlPrefs
+import io.github.evan1230.antilink.data.PermissionPolicyTelemetry
+import io.github.evan1230.antilink.data.RemoteSurfaceKind
+import io.github.evan1230.antilink.i18n.LocalAppResources
+import io.github.evan1230.antilink.i18n.appString
+import io.github.evan1230.antilink.security.BiometricAuthGate
+import io.github.evan1230.antilink.security.BiometricOutcome
 import java.util.concurrent.atomic.AtomicBoolean
 
 // Semantic mode tints without matching entries in Theme.kt / Color.kt (outside this batch).
@@ -832,7 +832,7 @@ fun PermissionControlSheet(
             Spacer(Modifier.width(10.dp))
             Switch(
               checked = prefs.injectComposerPill,
-              enabled = prefs.enabled && canRemoteSwitch && !busy && !isLegacyBridgeMode && !isAuthenticating,
+              enabled = prefs.enabled && !busy && !isLegacyBridgeMode && !isAuthenticating,
               onCheckedChange = onToggleComposerPill,
             )
           }
